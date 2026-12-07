@@ -1,0 +1,63 @@
+@startuml 03-audit-state-machine
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+
+skinparam state {
+    BackgroundColor #F8FAFC
+    BorderColor #1B365D
+    ArrowColor #334155
+    FontColor #1E293B
+    StartColor #1B365D
+    EndColor #1B365D
+}
+
+title Diagram maszyny stanów — cykl życia audytu (AuditStatus)
+
+[*] --> PLANNED : Utworzenie audytu\n[rola: MANAGER\n&& SoD: leadAuditor.dept != audit.dept]
+
+state PLANNED {
+    PLANNED : Przypisanie zespołu i procedur finansowych
+    PLANNED : Możliwa edycja harmonogramu
+}
+
+PLANNED --> IN_PROGRESS : Rozpoczęcie audytu\n[rola: AUDITOR lub MANAGER\n&& przypisano >= 1 procedurę]
+
+state IN_PROGRESS {
+    IN_PROGRESS : Weryfikacja list kontrolnych (FinancialProcedure)
+    IN_PROGRESS : Rejestrowanie niezgodności (AuditFinding)
+    IN_PROGRESS : Gromadzenie dowodów (SHA-256)
+}
+
+IN_PROGRESS --> REVIEW : Przekazanie do przeglądu\n[rola: AUDITOR\n&& wszystkie procedury zweryfikowane]
+
+state REVIEW {
+    REVIEW : Weryfikacja kompletności ustaleń
+    REVIEW : Blokada edycji procedur dla audytora
+}
+
+REVIEW --> IN_PROGRESS : Zwrot do poprawek\n[rola: MANAGER\n&& SoD: reviewer != leadAuditor]
+
+REVIEW --> COMPLETED : Zatwierdzenie audytu\n[rola: MANAGER\n&& SoD: approvedBy != leadAuditor]
+
+state COMPLETED {
+    COMPLETED : Ustawienie actualEndDate
+    COMPLETED : Generowanie oficjalnego raportu PDF
+    COMPLETED : Brak możliwości modyfikacji ustaleń
+}
+
+COMPLETED --> ARCHIVED : Archiwizacja\n[rola: ADMIN lub MANAGER]
+
+state ARCHIVED {
+    ARCHIVED : Stan końcowy (tylko do odczytu)
+    ARCHIVED : Pełna historia dostępna w Hibernate Envers
+}
+
+ARCHIVED --> [*]
+
+note right of REVIEW
+  Każda zmiana stanu obiektu Audit
+  automatycznie generuje nową rewizję
+  w tabeli audytowej (Hibernate Envers)
+  wraz z identyfikatorem użytkownika.
+end note
+@enduml

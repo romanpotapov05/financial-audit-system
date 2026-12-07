@@ -1,0 +1,77 @@
+@startuml 01-use-case
+skinparam backgroundColor #FEFEFE
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+
+skinparam usecase {
+    BackgroundColor #F8FAFC
+    BorderColor #1B365D
+    ArrowColor #334155
+    FontColor #1E293B
+}
+
+actor "Administrator\n(ADMIN)" as Admin
+actor "Menedżer audytu\n(MANAGER)" as Manager
+actor "Audytor\n(AUDITOR)" as Auditor
+actor "Pracownik audytowany\n(AUDITEE)" as Auditee
+
+rectangle "System wspomagający audyt wewnętrzny procedur finansowych" {
+
+    ' --- Uwierzytelnianie ---
+    usecase "Logowanie do systemu\n(uwierzytelnianie JWT)" as UC_Login
+
+    ' --- Administracja ---
+    usecase "Zarządzanie użytkownikami\ni rolami (RBAC)" as UC_Users
+    usecase "Zarządzanie strukturą\ndziałów przedsiębiorstwa" as UC_Depts
+
+    ' --- Planowanie i nadzór ---
+    usecase "Planowanie audytu\ni przypisywanie zespołu" as UC_PlanAudit
+    usecase "Weryfikacja konfliktu\ninteresów (SoD)" as UC_SoD
+    usecase "Zatwierdzanie i zamykanie\naudytu" as UC_ApproveAudit
+    usecase "Generowanie raportu\naudytowego (PDF)" as UC_PdfReport
+    usecase "Przegląd historii zmian\n(Audit Trail)" as UC_AuditTrail
+
+    ' --- Realizacja audytu ---
+    usecase "Weryfikacja procedur finansowych\n(listy kontrolne)" as UC_Procedures
+    usecase "Rejestrowanie niezgodności\ni rekomendacji" as UC_Findings
+    usecase "Weryfikacja integralności\ndowodów (SHA-256)" as UC_VerifyEvidence
+    usecase "Weryfikacja wdrożenia\nrekomendacji naprawczych" as UC_VerifyRemediation
+
+    ' --- Obsługa po stronie audytowanego ---
+    usecase "Przegląd przypisanych\nniezgodności" as UC_ViewFindings
+    usecase "Przesyłanie dowodów\naudytowych" as UC_UploadEvidence
+    usecase "Obliczenie skrótu\nkryptograficznego SHA-256" as UC_HashEvidence
+    usecase "Zgłaszanie realizacji\nrekomendacji naprawczych" as UC_UpdateRemediation
+}
+
+' --- Relacje aktorów ---
+Admin --> UC_Login
+Admin --> UC_Users
+Admin --> UC_Depts
+Admin --> UC_AuditTrail
+
+Manager --> UC_Login
+Manager --> UC_PlanAudit
+Manager --> UC_ApproveAudit
+Manager --> UC_PdfReport
+Manager --> UC_AuditTrail
+
+Auditor --> UC_Login
+Auditor --> UC_Procedures
+Auditor --> UC_Findings
+Auditor --> UC_VerifyEvidence
+Auditor --> UC_VerifyRemediation
+Auditor --> UC_PdfReport
+
+Auditee --> UC_Login
+Auditee --> UC_ViewFindings
+Auditee --> UC_UploadEvidence
+Auditee --> UC_UpdateRemediation
+
+' --- Relacje <<include>> ---
+UC_PlanAudit ..> UC_SoD : <<include>>
+UC_ApproveAudit ..> UC_SoD : <<include>>
+UC_UploadEvidence ..> UC_HashEvidence : <<include>>
+@enduml

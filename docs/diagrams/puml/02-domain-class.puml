@@ -1,0 +1,155 @@
+@startuml 02-domain-class
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+
+skinparam class {
+    BackgroundColor #F8FAFC
+    BorderColor #1B365D
+    ArrowColor #334155
+    FontColor #1E293B
+    HeaderBackgroundColor #E2E8F0
+}
+
+skinparam enum {
+    BackgroundColor #FFFBEB
+    BorderColor #B45309
+    FontColor #1E293B
+}
+
+title Diagram klas domenowych systemu audytu wewnętrznego
+
+' --- Enumy ---
+enum RoleName {
+    ADMIN
+    MANAGER
+    AUDITOR
+    AUDITEE
+}
+
+enum AuditStatus {
+    PLANNED
+    IN_PROGRESS
+    REVIEW
+    COMPLETED
+    ARCHIVED
+}
+
+enum RiskLevel {
+    LOW
+    MEDIUM
+    HIGH
+    CRITICAL
+}
+
+enum FindingStatus {
+    OPEN
+    IN_REMEDIATION
+    PENDING_VERIFICATION
+    CLOSED
+}
+
+' --- Moduł user ---
+class Department {
+    - id : Long
+    - code : String
+    - name : String
+}
+
+class Role {
+    - id : Long
+    - name : RoleName
+}
+
+class User {
+    - id : Long
+    - username : String
+    - email : String
+    - passwordHash : String
+    - firstName : String
+    - lastName : String
+    - enabled : boolean
+}
+
+' --- Moduł audit / procedure / finding ---
+class Audit <<@Audited>> {
+    - id : Long
+    - title : String
+    - description : String
+    - status : AuditStatus
+    - plannedStartDate : LocalDate
+    - plannedEndDate : LocalDate
+    - actualEndDate : LocalDate
+    - totalAuditedAmount : BigDecimal
+}
+
+class FinancialProcedure <<@Audited>> {
+    - id : Long
+    - code : String
+    - name : String
+    - description : String
+    - riskLevel : RiskLevel
+    - verified : boolean
+    - verifiedAmount : BigDecimal
+}
+
+class AuditFinding <<@Audited>> {
+    - id : Long
+    - title : String
+    - description : String
+    - severity : RiskLevel
+    - status : FindingStatus
+    - financialImpact : BigDecimal
+    - recommendation : String
+    - dueDate : LocalDate
+}
+
+class AuditEvidence <<@Audited>> {
+    - id : Long
+    - fileName : String
+    - contentType : String
+    - fileSize : Long
+    - storagePath : String
+    - sha256Hash : String
+    - uploadedAt : Instant
+}
+
+' --- Moduł common (Hibernate Envers) ---
+class CustomRevisionEntity <<Hibernate Envers>> {
+    - id : int
+    - timestamp : long
+    - username : String
+}
+
+' --- Relacje ---
+User "0..*" --> "1..*" Role : posiada >
+Department "1" <-- "0..*" User : należy do <
+
+Department "1" <-- "0..*" Audit : dotyczy działu <
+User "1" <-- "0..*" Audit : leadAuditor (SoD) <
+User "0..1" <-- "0..*" Audit : approvedBy (SoD) <
+
+Audit "1" *-- "1..*" FinancialProcedure : zawiera >
+FinancialProcedure "1" *-- "0..*" AuditFinding : generuje >
+AuditFinding "1" *-- "0..*" AuditEvidence : potwierdzona przez >
+
+User "1" <-- "0..*" AuditFinding : reportedBy <
+User "0..1" <-- "0..*" AuditFinding : assignedTo <
+User "1" <-- "0..*" AuditEvidence : uploadedBy <
+
+Audit ..> AuditStatus
+FinancialProcedure ..> RiskLevel
+AuditFinding ..> RiskLevel
+AuditFinding ..> FindingStatus
+Role ..> RoleName
+
+CustomRevisionEntity ..> Audit : rejestruje rewizje
+CustomRevisionEntity ..> AuditFinding : rejestruje rewizje
+
+note bottom of Audit
+  Reguły Segregation of Duties (SoD):
+  1. leadAuditor.department != audit.department
+  2. approvedBy != leadAuditor
+end note
+@enduml

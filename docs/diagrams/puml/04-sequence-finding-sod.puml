@@ -1,0 +1,69 @@
+@startuml 04-sequence-audit-approval-sod
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+skinparam participant {
+    BackgroundColor #F8FAFC
+    BorderColor #1B365D
+    FontColor #1E293B
+}
+
+skinparam actor {
+    BackgroundColor #F8FAFC
+    BorderColor #1B365D
+}
+
+title Diagram sekwencji — zatwierdzenie audytu z kontrolą SoD i zapisem Audit Trail
+
+actor "Menedżer\n(Angular SPA)" as Client
+participant "SecurityFilterChain\n(JWT / RBAC)" as Security
+participant "AuditController" as Controller
+participant "AuditService" as Service
+participant "GlobalExceptionHandler\n(RFC 7807)" as ExHandler
+participant "AuditRepository &\nHibernate Envers" as Envers
+database "PostgreSQL 17" as DB
+
+Client -> Security : PATCH /api/audits/{id}/approve\nAuthorization: Bearer <JWT>
+activate Security
+
+Security -> Security : Walidacja podpisu JWT\ni weryfikacja roli ROLE_MANAGER
+Security -> Controller : Przekazanie żądania\n(SecurityContext z username)
+deactivate Security
+activate Controller
+
+Controller -> Service : approveAudit(auditId, currentUsername)
+activate Service
+
+Service -> Envers : findById(auditId)
+activate Envers
+Envers -> DB : SELECT * FROM audits WHERE id = ?
+DB --> Envers : Audit (status = REVIEW, leadAuditor)
+Envers --> Service : Audit
+deactivate Envers
+
+Service -> Service : Weryfikacja stanu (status == REVIEW)\noraz reguły SoD (currentUser != leadAuditor)
+
+alt Naruszenie reguły SoD (currentUser == leadAuditor)
+    Service --> ExHandler : throw BusinessRuleViolationException
+    activate ExHandler
+    ExHandler --> Client : 409 Conflict (application/problem+json)\nRFC 7807 ProblemDetail
+    deactivate ExHandler
+else Weryfikacja SoD poprawna
+    Service -> Service : audit.setStatus(COMPLETED)\naudit.setApprovedBy(currentUser)\naudit.setActualEndDate(now)
+
+    Service -> Envers : save(audit)
+    activate Envers
+    Envers -> DB : UPDATE audits SET status = 'COMPLETED', ...
+    Envers -> Envers : CustomRevisionListener\n(odczyt username z SecurityContextHolder)
+    Envers -> DB : INSERT INTO revinfo (timestamp, username)\nINSERT INTO audits_aud (rev, revtype, ...)
+    DB --> Envers : Commit transakcji
+    Envers --> Service : Zapisany obiekt Audit
+    deactivate Envers
+
+    Service --> Controller : AuditResponseDto (MapStruct)
+    deactivate Service
+    Controller --> Client : 200 OK (JSON)
+    deactivate Controller
+end
+@enduml

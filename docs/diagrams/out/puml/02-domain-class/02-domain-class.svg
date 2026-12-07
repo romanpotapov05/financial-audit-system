@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1560px" preserveAspectRatio="none" style="width:1241px;height:1560px;background:#FEFEFE;" version="1.1" viewBox="0 0 1241 1560" width="1241px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacing" textLength="501" x="363.5" y="19.2419">Diagram klas domenowych systemu audytu wewnętrznego</text><!--MD5=[faba9a5d9413488db8058d22964c429b]
+class RoleName--><rect codeLine="23" fill="#FFFBEB" height="107.9276" id="RoleName" style="stroke:#1B365D;stroke-width:1.5;" width="90" x="775" y="838.0558"/><rect fill="#E2E8F0" height="32" style="stroke:#1B365D;stroke-width:1.5;" width="90" x="775" y="838.0558"/><ellipse cx="790" cy="854.0558" fill="#EB937F" rx="11" ry="11" style="stroke:#1B365D;stroke-width:1.0;"/><path d="M786.3594,860.5558 L786.3594,848.4152 L794.0156,848.4152 L794.0156,850.5402 L788.7344,850.5402 L788.7344,853.1965 L793.75,853.1965 L793.75,855.3215 L788.7344,855.3215 L788.7344,858.4308 L794.0156,858.4308 L794.0156,860.5558 L786.3594,860.5558 Z " fill="#000000"/><text fill="#1E293B" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="58" x="804" y="858.7119">RoleName</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="776" x2="864" y1="870.0558" y2="870.0558"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="37" x="781" y="885.8148">ADMIN</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="53" x="781" y="900.7966">MANAGER</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="49" x="781" y="915.7785">AUDITOR</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="45" x="781" y="930.7604">AUDITEE</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="776" x2="864" y1="937.9834" y2="937.9834"/><!--MD5=[a19b6adf17f19af856df1371c2ee35b9]
+class AuditStatus--><rect codeLine="30" fill="#FFFBEB" height="122.9094" id="AuditStatus" style="stroke:#1B365D;stroke-width:1.5;" width="96" x="59" y="830.5658"/><rect fill="#E2E8F0" height="32" style="stroke:#1B365D;stroke-width:1.5;" width="96" x="59" y="830.5658"/><ellipse cx="74" cy="846.5658" fill="#EB937F" rx="11" ry="11" style="stroke:#1B365D;stroke-width:1.0;"/><path d="M70.3594,853.0658 L70.3594,840.9252 L78.0156,840.9252 L78.0156,843.0502 L72.7344,843.0502 L72.7344,845.7065 L77.75,845.7065 L77.75,847.8315 L72.7344,847.8315 L72.7344,850.9408 L78.0156,850.9408 L78.0156,853.0658 L70.3594,853.0658 Z " fill="#000000"/><text fill="#1E293B" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="64" x="88" y="851.2219">AuditStatus</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="60" x2="154" y1="862.5658" y2="862.5658"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="50" x="65" y="878.3248">PLANNED</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="73" x="65" y="893.3066">IN_PROGRESS</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="40" x="65" y="908.2885">REVIEW</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="65" x="65" y="923.2704">COMPLETED</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="54" x="65" y="938.2523">ARCHIVED</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="60" x2="154" y1="945.4753" y2="945.4753"/><!--MD5=[d0077c36045599a727e43a3ef5bbe636]
+class RiskLevel--><rect codeLine="38" fill="#FFFBEB" height="107.9276" id="RiskLevel" style="stroke:#1B365D;stroke-width:1.5;" width="83" x="255.5" y="1417.0558"/><rect fill="#E2E8F0" height="32" style="stroke:#1B365D;stroke-width:1.5;" width="83" x="255.5" y="1417.0558"/><ellipse cx="270.5" cy="1433.0558" fill="#EB937F" rx="11" ry="11" style="stroke:#1B365D;stroke-width:1.0;"/><path d="M266.8594,1439.5558 L266.8594,1427.4152 L274.5156,1427.4152 L274.5156,1429.5402 L269.2344,1429.5402 L269.2344,1432.1965 L274.25,1432.1965 L274.25,1434.3215 L269.2344,1434.3215 L269.2344,1437.4308 L274.5156,1437.4308 L274.5156,1439.5558 L266.8594,1439.5558 Z " fill="#000000"/><text fill="#1E293B" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="51" x="284.5" y="1437.7119">RiskLevel</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="256.5" x2="337.5" y1="1449.0558" y2="1449.0558"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="25" x="261.5" y="1464.8148">LOW</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="46" x="261.5" y="1479.7966">MEDIUM</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="28" x="261.5" y="1494.7785">HIGH</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="48" x="261.5" y="1509.7604">CRITICAL</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="256.5" x2="337.5" y1="1516.9834" y2="1516.9834"/><!--MD5=[ff647d4ebfee6d406b0bc4a33463b8c8]
+class FindingStatus--><rect codeLine="45" fill="#FFFBEB" height="107.9276" id="FindingStatus" style="stroke:#1B365D;stroke-width:1.5;" width="141" x="705.5" y="1417.0558"/><rect fill="#E2E8F0" height="32" style="stroke:#1B365D;stroke-width:1.5;" width="141" x="705.5" y="1417.0558"/><ellipse cx="735.8" cy="1433.0558" fill="#EB937F" rx="11" ry="11" style="stroke:#1B365D;stroke-width:1.0;"/><path d="M732.1594,1439.5558 L732.1594,1427.4152 L739.8156,1427.4152 L739.8156,1429.5402 L734.5344,1429.5402 L734.5344,1432.1965 L739.55,1432.1965 L739.55,1434.3215 L734.5344,1434.3215 L734.5344,1437.4308 L739.8156,1437.4308 L739.8156,1439.5558 L732.1594,1439.5558 Z " fill="#000000"/><text fill="#1E293B" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="75" x="753.2" y="1437.7119">FindingStatus</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="706.5" x2="845.5" y1="1449.0558" y2="1449.0558"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="30" x="711.5" y="1464.8148">OPEN</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="92" x="711.5" y="1479.7966">IN_REMEDIATION</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="129" x="711.5" y="1494.7785">PENDING_VERIFICATION</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="42" x="711.5" y="1509.7604">CLOSED</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="706.5" x2="845.5" y1="1516.9834" y2="1516.9834"/><!--MD5=[c50d89439a12e948b363c4efab1c487c]
+class Department--><rect codeLine="53" fill="#F8FAFC" height="92.9457" id="Department" style="stroke:#1B365D;stroke-width:1.5;" width="100" x="408" y="31.5158"/><rect fill="#E2E8F0" height="32" style="stroke:#1B365D;stroke-width:1.5;" width="100" x="408" y="31.5158"/><ellipse cx="423" cy="47.5158" fill="#ADD1B2" rx="11" ry="11" style="stroke:#1B365D;stroke-width:1.0;"/><path d="M422.4688,54.4377 Q420.7188,54.4377 419.5781,53.7033 Q418.4531,52.9533 417.8906,51.6096 Q417.3438,50.2502 417.3438,48.4533 Q417.3438,46.4221 418,44.969 Q418.6563,43.5158 419.9375,42.7346 Q421.2188,41.9533 423.0938,41.9533 Q423.9844,41.9533 424.6563,42.1408 Q425.3281,42.3127 426.0156,42.6565 L425.2031,44.6721 Q424.5781,44.3596 424.0313,44.2346 Q423.5,44.1096 423.0156,44.1096 Q421.8438,44.1096 421.1406,44.6408 Q420.4375,45.1721 420.1406,46.1252 Q419.8438,47.0783 419.8438,48.344 Q419.8438,50.3596 420.5625,51.3283 Q421.2813,52.2815 422.875,52.2815 Q423.4688,52.2815 424.0938,52.1252 Q424.7188,51.969 425.5469,51.594 L425.5469,53.8127 Q424.8125,54.1252 424.0156,54.2815 Q423.2344,54.4377 422.4688,54.4377 Z " fill="#000000"/><text fill="#1E293B" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="68" x="437" y="52.1719">Department</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="409" x2="507" y1="63.5158" y2="63.5158"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="50" x="414" y="79.2748">-id : Long</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="70" x="414" y="94.2566">-code : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="74" x="414" y="109.2385">-name : String</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="409" x2="507" y1="116.4615" y2="116.4615"/><!--MD5=[a3638c1e5b65d287ecad7f06f5c0f212]
+class Role--><rect codeLine="59" fill="#F8FAFC" height="77.9638" id="Role" style="stroke:#1B365D;stroke-width:1.5;" width="107" x="733.5" y="564.0158"/><rect fill="#E2E8F0" height="32" style="stroke:#1B365D;stroke-width:1.5;" width="107" x="733.5" y="564.0158"/><ellipse cx="771.45" cy="580.0158" fill="#ADD1B2" rx="11" ry="11" style="stroke:#1B365D;stroke-width:1.0;"/><path d="M770.9188,586.9377 Q769.1688,586.9377 768.0281,586.2033 Q766.9031,585.4533 766.3406,584.1096 Q765.7938,582.7502 765.7938,580.9533 Q765.7938,578.9221 766.45,577.469 Q767.1063,576.0158 768.3875,575.2346 Q769.6688,574.4533 771.5438,574.4533 Q772.4344,574.4533 773.1063,574.6408 Q773.7781,574.8127 774.4656,575.1565 L773.6531,577.1721 Q773.0281,576.8596 772.4813,576.7346 Q771.95,576.6096 771.4656,576.6096 Q770.2938,576.6096 769.5906,577.1408 Q768.8875,577.6721 768.5906,578.6252 Q768.2938,579.5783 768.2938,580.844 Q768.2938,582.8596 769.0125,583.8283 Q769.7313,584.7815 771.325,584.7815 Q771.9188,584.7815 772.5438,584.6252 Q773.1688,584.469 773.9969,584.094 L773.9969,586.3127 Q773.2625,586.6252 772.4656,586.7815 Q771.6844,586.9377 770.9188,586.9377 Z " fill="#000000"/><text fill="#1E293B" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="24" x="790.55" y="584.6719">Role</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="734.5" x2="839.5" y1="596.0158" y2="596.0158"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="50" x="739.5" y="611.7748">-id : Long</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="95" x="739.5" y="626.7566">-name : RoleName</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="734.5" x2="839.5" y1="633.9796" y2="633.9796"/><!--MD5=[3fd616f346a44cd59a91eb10b19e157c]
+class User--><rect codeLine="64" fill="#F8FAFC" height="152.8732" id="User" style="stroke:#1B365D;stroke-width:1.5;" width="134" x="743" y="242.5158"/><rect fill="#E2E8F0" height="32" style="stroke:#1B365D;stroke-width:1.5;" width="134" x="743" y="242.5158"/><ellipse cx="792.25" cy="258.5158" fill="#ADD1B2" rx="11" ry="11" style="stroke:#1B365D;stroke-width:1.0;"/><path d="M791.7188,265.4377 Q789.9688,265.4377 788.8281,264.7033 Q787.7031,263.9533 787.1406,262.6096 Q786.5938,261.2502 786.5938,259.4533 Q786.5938,257.4221 787.25,255.969 Q787.9063,254.5158 789.1875,253.7346 Q790.4688,252.9533 792.3438,252.9533 Q793.2344,252.9533 793.9063,253.1408 Q794.5781,253.3127 795.2656,253.6565 L794.4531,255.6721 Q793.8281,255.3596 793.2813,255.2346 Q792.75,255.1096 792.2656,255.1096 Q791.0938,255.1096 790.3906,255.6408 Q789.6875,256.1721 789.3906,257.1252 Q789.0938,258.0783 789.0938,259.344 Q789.0938,261.3596 789.8125,262.3283 Q790.5313,263.2815 792.125,263.2815 Q792.7188,263.2815 793.3438,263.1252 Q793.9688,262.969 794.7969,262.594 L794.7969,264.8127 Q794.0625,265.1252 793.2656,265.2815 Q792.4844,265.4377 791.7188,265.4377 Z " fill="#000000"/><text fill="#1E293B" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="27" x="812.75" y="263.1719">User</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="744" x2="876" y1="274.5158" y2="274.5158"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="50" x="749" y="290.2748">-id : Long</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="97" x="749" y="305.2566">-username : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="73" x="749" y="320.2385">-email : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="122" x="749" y="335.2204">-passwordHash : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="96" x="749" y="350.2023">-firstName : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="93" x="749" y="365.1842">-lastName : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="98" x="749" y="380.1661">-enabled : boolean</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="744" x2="876" y1="387.3891" y2="387.3891"/><!--MD5=[f09905fc32078a6fe8a07188ed33b541]
+class Audit--><rect codeLine="75" fill="#F8FAFC" height="178.5433" id="Audit" style="stroke:#1B365D;stroke-width:1.5;" width="190" x="334" y="513.5158"/><rect fill="#E2E8F0" height="42.6882" style="stroke:#1B365D;stroke-width:1.5;" width="190" x="334" y="513.5158"/><ellipse cx="395.25" cy="534.86" fill="#ADD1B2" rx="11" ry="11" style="stroke:#1B365D;stroke-width:1.0;"/><path d="M394.7188,541.7818 Q392.9688,541.7818 391.8281,541.0475 Q390.7031,540.2975 390.1406,538.9537 Q389.5938,537.5943 389.5938,535.7975 Q389.5938,533.7662 390.25,532.3131 Q390.9063,530.86 392.1875,530.0787 Q393.4688,529.2975 395.3438,529.2975 Q396.2344,529.2975 396.9063,529.485 Q397.5781,529.6568 398.2656,530.0006 L397.4531,532.0162 Q396.8281,531.7037 396.2813,531.5787 Q395.75,531.4537 395.2656,531.4537 Q394.0938,531.4537 393.3906,531.985 Q392.6875,532.5162 392.3906,533.4693 Q392.0938,534.4225 392.0938,535.6881 Q392.0938,537.7037 392.8125,538.6725 Q393.5313,539.6256 395.125,539.6256 Q395.7188,539.6256 396.3438,539.4693 Q396.9688,539.3131 397.7969,538.9381 L397.7969,541.1568 Q397.0625,541.4693 396.2656,541.6256 Q395.4844,541.7818 394.7188,541.7818 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="63" x="413.75" y="531.3439">«@Audited»</text><text fill="#1E293B" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="29" x="430.75" y="547.6881">Audit</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="335" x2="523" y1="556.2041" y2="556.2041"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="50" x="340" y="571.963">-id : Long</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="65" x="340" y="586.9449">-title : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="104" x="340" y="601.9268">-description : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="104" x="340" y="616.9087">-status : AuditStatus</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="156" x="340" y="631.8905">-plannedStartDate : LocalDate</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="151" x="340" y="646.8724">-plannedEndDate : LocalDate</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="139" x="340" y="661.8543">-actualEndDate : LocalDate</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="178" x="340" y="676.8362">-totalAuditedAmount : BigDecimal</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="335" x2="523" y1="684.0592" y2="684.0592"/><!--MD5=[c6d2b30006f5ade9b5ffece15a04c2f8]
+class FinancialProcedure--><rect codeLine="86" fill="#F8FAFC" height="163.5614" id="FinancialProcedure" style="stroke:#1B365D;stroke-width:1.5;" width="165" x="550.5" y="810.5158"/><rect fill="#E2E8F0" height="42.6882" style="stroke:#1B365D;stroke-width:1.5;" width="165" x="550.5" y="810.5158"/><ellipse cx="577.2" cy="831.86" fill="#ADD1B2" rx="11" ry="11" style="stroke:#1B365D;stroke-width:1.0;"/><path d="M576.6688,838.7818 Q574.9188,838.7818 573.7781,838.0475 Q572.6531,837.2975 572.0906,835.9537 Q571.5438,834.5943 571.5438,832.7975 Q571.5438,830.7662 572.2,829.3131 Q572.8563,827.86 574.1375,827.0787 Q575.4188,826.2975 577.2938,826.2975 Q578.1844,826.2975 578.8563,826.485 Q579.5281,826.6568 580.2156,827.0006 L579.4031,829.0162 Q578.7781,828.7037 578.2313,828.5787 Q577.7,828.4537 577.2156,828.4537 Q576.0438,828.4537 575.3406,828.985 Q574.6375,829.5162 574.3406,830.4693 Q574.0438,831.4225 574.0438,832.6881 Q574.0438,834.7037 574.7625,835.6725 Q575.4813,836.6256 577.075,836.6256 Q577.6688,836.6256 578.2938,836.4693 Q578.9188,836.3131 579.7469,835.9381 L579.7469,838.1568 Q579.0125,838.4693 578.2156,838.6256 Q577.4344,838.7818 576.6688,838.7818 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="63" x="615.8" y="828.3439">«@Audited»</text><text fill="#1E293B" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="107" x="593.8" y="844.6881">FinancialProcedure</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="551.5" x2="714.5" y1="853.2041" y2="853.2041"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="50" x="556.5" y="868.963">-id : Long</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="70" x="556.5" y="883.9449">-code : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="74" x="556.5" y="898.9268">-name : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="104" x="556.5" y="913.9087">-description : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="107" x="556.5" y="928.8905">-riskLevel : RiskLevel</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="96" x="556.5" y="943.8724">-verified : boolean</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="153" x="556.5" y="958.8543">-verifiedAmount : BigDecimal</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="551.5" x2="714.5" y1="966.0773" y2="966.0773"/><!--MD5=[f111c9b8941d1e0bfc8e69c98d825bac]
+class AuditFinding--><rect codeLine="96" fill="#F8FAFC" height="178.5433" id="AuditFinding" style="stroke:#1B365D;stroke-width:1.5;" width="163" x="694.5" y="1092.5158"/><rect fill="#E2E8F0" height="42.6882" style="stroke:#1B365D;stroke-width:1.5;" width="163" x="694.5" y="1092.5158"/><ellipse cx="737.4" cy="1113.86" fill="#ADD1B2" rx="11" ry="11" style="stroke:#1B365D;stroke-width:1.0;"/><path d="M736.8688,1120.7818 Q735.1188,1120.7818 733.9781,1120.0475 Q732.8531,1119.2975 732.2906,1117.9537 Q731.7438,1116.5943 731.7438,1114.7975 Q731.7438,1112.7662 732.4,1111.3131 Q733.0563,1109.86 734.3375,1109.0787 Q735.6188,1108.2975 737.4938,1108.2975 Q738.3844,1108.2975 739.0563,1108.485 Q739.7281,1108.6568 740.4156,1109.0006 L739.6031,1111.0162 Q738.9781,1110.7037 738.4313,1110.5787 Q737.9,1110.4537 737.4156,1110.4537 Q736.2438,1110.4537 735.5406,1110.985 Q734.8375,1111.5162 734.5406,1112.4693 Q734.2438,1113.4225 734.2438,1114.6881 Q734.2438,1116.7037 734.9625,1117.6725 Q735.6813,1118.6256 737.275,1118.6256 Q737.8688,1118.6256 738.4938,1118.4693 Q739.1188,1118.3131 739.9469,1117.9381 L739.9469,1120.1568 Q739.2125,1120.4693 738.4156,1120.6256 Q737.6344,1120.7818 736.8688,1120.7818 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="63" x="760.6" y="1110.3439">«@Audited»</text><text fill="#1E293B" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="69" x="757.6" y="1126.6881">AuditFinding</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="695.5" x2="856.5" y1="1135.2041" y2="1135.2041"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="50" x="700.5" y="1150.963">-id : Long</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="65" x="700.5" y="1165.9449">-title : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="104" x="700.5" y="1180.9268">-description : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="102" x="700.5" y="1195.9087">-severity : RiskLevel</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="116" x="700.5" y="1210.8905">-status : FindingStatus</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="151" x="700.5" y="1225.8724">-financialImpact : BigDecimal</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="135" x="700.5" y="1240.8543">-recommendation : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="108" x="700.5" y="1255.8362">-dueDate : LocalDate</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="695.5" x2="856.5" y1="1263.0592" y2="1263.0592"/><!--MD5=[7e1ee114c60f5215781d264850052ada]
+class AuditEvidence--><rect codeLine="107" fill="#F8FAFC" height="163.5614" id="AuditEvidence" style="stroke:#1B365D;stroke-width:1.5;" width="123" x="995.5" y="1389.5158"/><rect fill="#E2E8F0" height="42.6882" style="stroke:#1B365D;stroke-width:1.5;" width="123" x="995.5" y="1389.5158"/><ellipse cx="1015.9" cy="1410.86" fill="#ADD1B2" rx="11" ry="11" style="stroke:#1B365D;stroke-width:1.0;"/><path d="M1015.3688,1417.7818 Q1013.6188,1417.7818 1012.4781,1417.0475 Q1011.3531,1416.2975 1010.7906,1414.9537 Q1010.2438,1413.5943 1010.2438,1411.7975 Q1010.2438,1409.7662 1010.9,1408.3131 Q1011.5563,1406.86 1012.8375,1406.0787 Q1014.1188,1405.2975 1015.9938,1405.2975 Q1016.8844,1405.2975 1017.5563,1405.485 Q1018.2281,1405.6568 1018.9156,1406.0006 L1018.1031,1408.0162 Q1017.4781,1407.7037 1016.9313,1407.5787 Q1016.4,1407.4537 1015.9156,1407.4537 Q1014.7438,1407.4537 1014.0406,1407.985 Q1013.3375,1408.5162 1013.0406,1409.4693 Q1012.7438,1410.4225 1012.7438,1411.6881 Q1012.7438,1413.7037 1013.4625,1414.6725 Q1014.1813,1415.6256 1015.775,1415.6256 Q1016.3688,1415.6256 1016.9938,1415.4693 Q1017.6188,1415.3131 1018.4469,1414.9381 L1018.4469,1417.1568 Q1017.7125,1417.4693 1016.9156,1417.6256 Q1016.1344,1417.7818 1015.3688,1417.7818 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="63" x="1039.1" y="1407.3439">«@Audited»</text><text fill="#1E293B" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="79" x="1031.1" y="1423.6881">AuditEvidence</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="996.5" x2="1117.5" y1="1432.2041" y2="1432.2041"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="50" x="1001.5" y="1447.963">-id : Long</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="91" x="1001.5" y="1462.9449">-fileName : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="110" x="1001.5" y="1477.9268">-contentType : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="76" x="1001.5" y="1492.9087">-fileSize : Long</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="109" x="1001.5" y="1507.8905">-storagePath : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="107" x="1001.5" y="1522.8724">-sha256Hash : String</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="111" x="1001.5" y="1537.8543">-uploadedAt : Instant</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="996.5" x2="1117.5" y1="1545.0773" y2="1545.0773"/><!--MD5=[8c50f5d3ff75129acc05d3ab17379093]
+class CustomRevisionEntity--><rect codeLine="118" fill="#F8FAFC" height="103.6339" id="CustomRevisionEntity" style="stroke:#1B365D;stroke-width:1.5;" width="152" x="80" y="266.6958"/><rect fill="#E2E8F0" height="42.6882" style="stroke:#1B365D;stroke-width:1.5;" width="152" x="80" y="266.6958"/><ellipse cx="95" cy="288.04" fill="#ADD1B2" rx="11" ry="11" style="stroke:#1B365D;stroke-width:1.0;"/><path d="M94.4688,294.9618 Q92.7188,294.9618 91.5781,294.2275 Q90.4531,293.4775 89.8906,292.1337 Q89.3438,290.7743 89.3438,288.9775 Q89.3438,286.9462 90,285.4931 Q90.6563,284.04 91.9375,283.2587 Q93.2188,282.4775 95.0938,282.4775 Q95.9844,282.4775 96.6563,282.665 Q97.3281,282.8368 98.0156,283.1806 L97.2031,285.1962 Q96.5781,284.8837 96.0313,284.7587 Q95.5,284.6337 95.0156,284.6337 Q93.8438,284.6337 93.1406,285.165 Q92.4375,285.6962 92.1406,286.6493 Q91.8438,287.6025 91.8438,288.8681 Q91.8438,290.8837 92.5625,291.8525 Q93.2813,292.8056 94.875,292.8056 Q95.4688,292.8056 96.0938,292.6493 Q96.7188,292.4931 97.5469,292.1181 L97.5469,294.3368 Q96.8125,294.6493 96.0156,294.8056 Q95.2344,294.9618 94.4688,294.9618 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="103" x="117.5" y="284.5239">«Hibernate Envers»</text><text fill="#1E293B" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="120" x="109" y="300.8681">CustomRevisionEntity</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="81" x2="231" y1="309.3841" y2="309.3841"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="37" x="86" y="325.143">-id : int</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="92" x="86" y="340.1249">-timestamp : long</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="97" x="86" y="355.1068">-username : String</text><line style="stroke:#1B365D;stroke-width:1.5;" x1="81" x2="231" y1="362.3297" y2="362.3297"/><path d="M190,860.4558 L190,923.5739 A0,0 0 0 0 190,923.5739 L492,923.5739 A0,0 0 0 0 492,923.5739 L492,870.4558 L482,860.4558 L435.33,860.4558 L431.33,691.3458 L427.33,860.4558 L190,860.4558 A0,0 0 0 0 190,860.4558 " fill="#FBFB77" style="stroke:#A80036;stroke-width:1.0;"/><path d="M482,860.4558 L482,870.4558 L492,870.4558 L482,860.4558 " fill="#FBFB77" style="stroke:#A80036;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="211" x="196" y="879.3529">Reguły Segregation of Duties (SoD):</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="281" x="196" y="897.0589">1. leadAuditor.department != audit.department</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="173" x="196" y="914.7649">2. approvedBy != leadAuditor</text><!--MD5=[70c37dc9bfbc8656942103c36f1181e4]
+link User to Role--><path codeLine="125" d="M791.75,394.2458 C791.75,394.2458 791.75,557.8858 791.75,557.8858 " fill="none" id="User-to-Role" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="791.75,562.8858,795.75,553.8858,791.75,557.8858,787.75,553.8858,791.75,562.8858" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#000000" points="815,459.3689,817.9389,450.3238,812.0611,450.3238,815,459.3689" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="47" x="824" y="459.4129">posiada</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="760.6266" y="417.5818">0..*</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="770.7164" y="552.1011">1..*</text><!--MD5=[a89484b335c86f4b519de99e77d8adb4]
+reverse link Department to User--><path codeLine="126" d="M482.67,129.6658 C482.67,129.6658 482.67,244.5158 482.67,244.5158 C482.67,244.5158 647.66,244.5158 743.36,244.5158 " fill="none" id="Department-backto-User" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="482.67,124.6658,478.67,133.6658,482.67,129.6658,486.67,133.6658,482.67,124.6658" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#000000" points="648.4244,181.353,655.5169,187.6892,657.8866,182.3102,648.4244,181.353" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="57" x="662" y="188.4129">należy do</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="490.7536" y="146.4126">1</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="714.9775" y="232.3803">0..*</text><!--MD5=[4d820c6d82e198ddc89adf154f789a88]
+reverse link Department to Audit--><path codeLine="128" d="M433.33,129.7058 C433.33,129.7058 433.33,513.6958 433.33,513.6958 " fill="none" id="Department-backto-Audit" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="433.33,124.7058,429.33,133.7058,433.33,129.7058,437.33,133.7058,433.33,124.7058" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#000000" points="434,313.8689,431.0611,322.9139,436.9389,322.9139,434,313.8689" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="85" x="443" y="323.9129">dotyczy działu</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="406.2589" y="146.4811">1</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="412.8073" y="501.6287">0..*</text><!--MD5=[4e90d0390f77991311422c0e5e3b12e0]
+reverse link User to Audit--><path codeLine="129" d="M736.78,385.5158 C736.78,385.5158 537.33,385.5158 537.33,385.5158 C537.33,385.5158 537.33,595.7858 537.33,602.3558 " fill="none" id="User-backto-Audit" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="741.78,385.5158,732.78,381.5158,736.78,385.5158,732.78,389.5158,741.78,385.5158" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#000000" points="658.3849,450.6888,650.0985,455.3565,654.4246,459.3356,658.3849,450.6888" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="105" x="664" y="459.4129">leadAuditor (SoD)</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="728.1831" y="389.1673">1</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="537.33" y="599.2529">0..*</text><!--MD5=[4e90d0390f77991311422c0e5e3b12e0]
+reverse link User to Audit--><path codeLine="130" d="M803.44,399.5158 C803.44,399.5158 542.67,399.5158 542.67,399.5158 C542.67,399.5158 542.67,596.2258 542.67,602.3658 " fill="none" id="User-backto-Audit-1" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="808.44,399.5158,799.44,395.5158,803.44,399.5158,799.44,403.5158,808.44,399.5158" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#000000" points="495.9465,451.2989,487.0027,454.5328,490.6117,459.1722,495.9465,451.2989" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="108" x="501" y="459.4129">approvedBy (SoD)</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="789.526" y="417.1851">0..1</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="542.67" y="616.2629">0..*</text><!--MD5=[4ae4488b9751d571d46d3d7b35dc42ed]
+reverse link Audit to FinancialProcedure--><path codeLine="132" d="M537.25,617.0858 C537.25,617.0858 537.25,891.9658 537.25,891.9658 " fill="none" id="Audit-backto-FinancialProcedure" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="537.25,604.0858,533.25,610.0858,537.25,616.0858,541.25,610.0858,537.25,604.0858" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#000000" points="525,756.3689,527.9389,747.3238,522.0611,747.3238,525,756.3689" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="45" x="534" y="756.4129">zawiera</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="532.0504" y="599.319">1</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="517.25" y="888.8629">1..*</text><!--MD5=[b9de7ab9b2974b19b083f6368e411048]
+reverse link FinancialProcedure to AuditFinding--><path codeLine="133" d="M705,987.9458 C705,987.9458 705,1092.5958 705,1092.5958 " fill="none" id="FinancialProcedure-backto-AuditFinding" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="705,974.9458,701,980.9458,705,986.9458,709,980.9458,705,974.9458" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#000000" points="709,1038.3689,711.9389,1029.3238,706.0611,1029.3238,709,1038.3689" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="53" x="718" y="1038.4129">generuje</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="722.4031" y="996.3228">1</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="677.7859" y="1080.8236">0..*</text><!--MD5=[0a80add6fb178d3a400f814e605e87b9]
+reverse link AuditFinding to AuditEvidence--><path codeLine="134" d="M864,1196.1858 C864,1196.1858 864,1401.5158 864,1401.5158 C864,1401.5158 939.16,1401.5158 995.67,1401.5158 " fill="none" id="AuditFinding-backto-AuditEvidence" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="864,1183.1858,860,1189.1858,864,1195.1858,868,1189.1858,864,1183.1858" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#000000" points="920.699,1334.5778,918.2904,1325.3773,913.3425,1328.5502,920.699,1334.5778" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="118" x="927" y="1335.4129">potwierdzona przez</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="865.7141" y="1177.7212">1</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="967.4225" y="1389.4025">0..*</text><!--MD5=[886069fbc4d6dfcc5d70c3d549e0d861]
+reverse link User to AuditFinding--><path codeLine="136" d="M870.5,400.8558 C870.5,400.8558 870.5,1181.4058 870.5,1181.4058 " fill="none" id="User-backto-AuditFinding" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="870.5,395.8558,866.5,404.8558,870.5,400.8558,874.5,404.8558,870.5,395.8558" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#000000" points="923,746.3689,920.0611,755.4139,925.9389,755.4139,923,746.3689" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="68" x="932" y="756.4129">reportedBy</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="885.2313" y="416.8805">1</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="870.5" y="1178.3029">0..*</text><!--MD5=[886069fbc4d6dfcc5d70c3d549e0d861]
+reverse link User to AuditFinding--><path codeLine="137" d="M876,400.8558 C876,400.8558 876,1181.4058 876,1181.4058 " fill="none" id="User-backto-AuditFinding-1" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="876,395.8558,872,404.8558,876,400.8558,880,404.8558,876,395.8558" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#000000" points="1046,746.3689,1043.0611,755.4139,1048.9389,755.4139,1046,746.3689" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="68" x="1055" y="756.4129">assignedTo</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="862.125" y="417.4573">0..1</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="876" y="1195.3029">0..*</text><!--MD5=[2e87af80f2b3659af9bfd77b7d818f19]
+reverse link User to AuditEvidence--><path codeLine="138" d="M891.25,325.0758 C891.25,325.0758 891.25,1385.5158 891.25,1385.5158 C891.25,1385.5158 1051.86,1385.5158 1056.88,1385.5158 " fill="none" id="User-backto-AuditEvidence" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="891.25,320.0758,887.25,329.0758,891.25,325.0758,895.25,329.0758,891.25,320.0758" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#000000" points="1151.2284,887.4287,1149.7205,896.819,1155.528,895.912,1151.2284,887.4287" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="72" x="1161" y="897.4129">uploadedBy</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="885.1004" y="315.3695">1</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="20" x="1036.3582" y="1377.5697">0..*</text><!--MD5=[a02bea5666d3abd12b4774bbecee1bfe]
+link Audit to AuditStatus--><path codeLine="140" d="M370.67,691.2758 C370.67,760.6958 370.67,845.5158 370.67,845.5158 C370.67,845.5158 161.87,845.5158 161.87,845.5158 " fill="none" id="Audit-to-AuditStatus" style="stroke:#334155;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="156.87,845.5158,165.87,849.5158,161.87,845.5158,165.87,841.5158,156.87,845.5158" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[122723e0be1e990a0e505ec90a43ab77]
+link FinancialProcedure to RiskLevel--><path codeLine="141" d="M550.81,973.5158 C451.33,973.5158 297,973.5158 297,973.5158 C297,973.5158 297,1410.3158 297,1410.3158 " fill="none" id="FinancialProcedure-to-RiskLevel" style="stroke:#334155;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="297,1415.3158,301,1406.3158,297,1410.3158,293,1406.3158,297,1415.3158" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[b2e1822c5418fe17c9a48ed19eb620ee]
+link AuditFinding to RiskLevel--><path codeLine="142" d="M688,1181.5658 C688,1186.0158 688,1470.5158 688,1470.5158 C688,1470.5158 345.36,1470.5158 345.36,1470.5158 " fill="none" id="AuditFinding-to-RiskLevel" style="stroke:#334155;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="340.36,1470.5158,349.36,1474.5158,345.36,1470.5158,349.36,1466.5158,340.36,1470.5158" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[1767859a7d755dd1ba4235204f4fa6fd]
+link AuditFinding to FindingStatus--><path codeLine="143" d="M776,1270.3458 C776,1270.3458 776,1410.3658 776,1410.3658 " fill="none" id="AuditFinding-to-FindingStatus" style="stroke:#334155;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="776,1415.3658,780,1406.3658,776,1410.3658,772,1406.3658,776,1415.3658" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[e813cf8de8d0d96ce94ce810ffb3f4df]
+link Role to RoleName--><path codeLine="144" d="M819.75,640.9558 C819.75,640.9558 819.75,831.0858 819.75,831.0858 " fill="none" id="Role-to-RoleName" style="stroke:#334155;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="819.75,836.0858,823.75,827.0858,819.75,831.0858,815.75,827.0858,819.75,836.0858" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[fec81374b266cfcd5083d44f8044a8ae]
+link CustomRevisionEntity to Audit--><path codeLine="146" d="M232.31,318.5158 C285.51,318.5158 347,318.5158 347,318.5158 C347,318.5158 347,507.3158 347,507.3158 " fill="none" id="CustomRevisionEntity-to-Audit" style="stroke:#334155;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="347,512.3158,351,503.3158,347,507.3158,343,503.3158,347,512.3158" style="stroke:#334155;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="100" x="231" y="459.4129">rejestruje rewizje</text><!--MD5=[6966f1046a4e79332cccf934b62a8324]
+link CustomRevisionEntity to AuditFinding--><path codeLine="147" d="M172.5,370.5558 C172.5,557.1358 172.5,1181.5158 172.5,1181.5158 C172.5,1181.5158 688.1,1181.5158 688.1,1181.5158 " fill="none" id="CustomRevisionEntity-to-AuditFinding" style="stroke:#334155;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="693.1,1181.5158,684.1,1177.5158,688.1,1181.5158,684.1,1185.5158,693.1,1181.5158" style="stroke:#334155;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="100" x="7" y="756.4129">rejestruje rewizje</text><!--MD5=[35270bd9d1f0ea0af9ac2e9ab7a22587]
+@startuml 02-domain-class
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+
+skinparam class {
+    BackgroundColor #F8FAFC
+    BorderColor #1B365D
+    ArrowColor #334155
+    FontColor #1E293B
+    HeaderBackgroundColor #E2E8F0
+}
+
+skinparam enum {
+    BackgroundColor #FFFBEB
+    BorderColor #B45309
+    FontColor #1E293B
+}
+
+title Diagram klas domenowych systemu audytu wewnętrznego
+
+' - - - Enumy - - -
+enum RoleName {
+    ADMIN
+    MANAGER
+    AUDITOR
+    AUDITEE
+}
+
+enum AuditStatus {
+    PLANNED
+    IN_PROGRESS
+    REVIEW
+    COMPLETED
+    ARCHIVED
+}
+
+enum RiskLevel {
+    LOW
+    MEDIUM
+    HIGH
+    CRITICAL
+}
+
+enum FindingStatus {
+    OPEN
+    IN_REMEDIATION
+    PENDING_VERIFICATION
+    CLOSED
+}
+
+' - - - Moduł user - - -
+class Department {
+    - id : Long
+    - code : String
+    - name : String
+}
+
+class Role {
+    - id : Long
+    - name : RoleName
+}
+
+class User {
+    - id : Long
+    - username : String
+    - email : String
+    - passwordHash : String
+    - firstName : String
+    - lastName : String
+    - enabled : boolean
+}
+
+' - - - Moduł audit / procedure / finding - - -
+class Audit <<@Audited>> {
+    - id : Long
+    - title : String
+    - description : String
+    - status : AuditStatus
+    - plannedStartDate : LocalDate
+    - plannedEndDate : LocalDate
+    - actualEndDate : LocalDate
+    - totalAuditedAmount : BigDecimal
+}
+
+class FinancialProcedure <<@Audited>> {
+    - id : Long
+    - code : String
+    - name : String
+    - description : String
+    - riskLevel : RiskLevel
+    - verified : boolean
+    - verifiedAmount : BigDecimal
+}
+
+class AuditFinding <<@Audited>> {
+    - id : Long
+    - title : String
+    - description : String
+    - severity : RiskLevel
+    - status : FindingStatus
+    - financialImpact : BigDecimal
+    - recommendation : String
+    - dueDate : LocalDate
+}
+
+class AuditEvidence <<@Audited>> {
+    - id : Long
+    - fileName : String
+    - contentType : String
+    - fileSize : Long
+    - storagePath : String
+    - sha256Hash : String
+    - uploadedAt : Instant
+}
+
+' - - - Moduł common (Hibernate Envers) - - -
+class CustomRevisionEntity <<Hibernate Envers>> {
+    - id : int
+    - timestamp : long
+    - username : String
+}
+
+' - - - Relacje - - -
+User "0..*" - -> "1..*" Role : posiada >
+Department "1" <- - "0..*" User : należy do <
+
+Department "1" <- - "0..*" Audit : dotyczy działu <
+User "1" <- - "0..*" Audit : leadAuditor (SoD) <
+User "0..1" <- - "0..*" Audit : approvedBy (SoD) <
+
+Audit "1" *- - "1..*" FinancialProcedure : zawiera >
+FinancialProcedure "1" *- - "0..*" AuditFinding : generuje >
+AuditFinding "1" *- - "0..*" AuditEvidence : potwierdzona przez >
+
+User "1" <- - "0..*" AuditFinding : reportedBy <
+User "0..1" <- - "0..*" AuditFinding : assignedTo <
+User "1" <- - "0..*" AuditEvidence : uploadedBy <
+
+Audit ..> AuditStatus
+FinancialProcedure ..> RiskLevel
+AuditFinding ..> RiskLevel
+AuditFinding ..> FindingStatus
+Role ..> RoleName
+
+CustomRevisionEntity ..> Audit : rejestruje rewizje
+CustomRevisionEntity ..> AuditFinding : rejestruje rewizje
+
+note bottom of Audit
+  Reguły Segregation of Duties (SoD):
+  1. leadAuditor.department != audit.department
+  2. approvedBy != leadAuditor
+end note
+@enduml
+
+@startuml 02-domain-class
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+
+skinparam class {
+    BackgroundColor #F8FAFC
+    BorderColor #1B365D
+    ArrowColor #334155
+    FontColor #1E293B
+    HeaderBackgroundColor #E2E8F0
+}
+
+skinparam enum {
+    BackgroundColor #FFFBEB
+    BorderColor #B45309
+    FontColor #1E293B
+}
+
+title Diagram klas domenowych systemu audytu wewnętrznego
+
+enum RoleName {
+    ADMIN
+    MANAGER
+    AUDITOR
+    AUDITEE
+}
+
+enum AuditStatus {
+    PLANNED
+    IN_PROGRESS
+    REVIEW
+    COMPLETED
+    ARCHIVED
+}
+
+enum RiskLevel {
+    LOW
+    MEDIUM
+    HIGH
+    CRITICAL
+}
+
+enum FindingStatus {
+    OPEN
+    IN_REMEDIATION
+    PENDING_VERIFICATION
+    CLOSED
+}
+
+class Department {
+    - id : Long
+    - code : String
+    - name : String
+}
+
+class Role {
+    - id : Long
+    - name : RoleName
+}
+
+class User {
+    - id : Long
+    - username : String
+    - email : String
+    - passwordHash : String
+    - firstName : String
+    - lastName : String
+    - enabled : boolean
+}
+
+class Audit <<@Audited>> {
+    - id : Long
+    - title : String
+    - description : String
+    - status : AuditStatus
+    - plannedStartDate : LocalDate
+    - plannedEndDate : LocalDate
+    - actualEndDate : LocalDate
+    - totalAuditedAmount : BigDecimal
+}
+
+class FinancialProcedure <<@Audited>> {
+    - id : Long
+    - code : String
+    - name : String
+    - description : String
+    - riskLevel : RiskLevel
+    - verified : boolean
+    - verifiedAmount : BigDecimal
+}
+
+class AuditFinding <<@Audited>> {
+    - id : Long
+    - title : String
+    - description : String
+    - severity : RiskLevel
+    - status : FindingStatus
+    - financialImpact : BigDecimal
+    - recommendation : String
+    - dueDate : LocalDate
+}
+
+class AuditEvidence <<@Audited>> {
+    - id : Long
+    - fileName : String
+    - contentType : String
+    - fileSize : Long
+    - storagePath : String
+    - sha256Hash : String
+    - uploadedAt : Instant
+}
+
+class CustomRevisionEntity <<Hibernate Envers>> {
+    - id : int
+    - timestamp : long
+    - username : String
+}
+
+User "0..*" - -> "1..*" Role : posiada >
+Department "1" <- - "0..*" User : należy do <
+
+Department "1" <- - "0..*" Audit : dotyczy działu <
+User "1" <- - "0..*" Audit : leadAuditor (SoD) <
+User "0..1" <- - "0..*" Audit : approvedBy (SoD) <
+
+Audit "1" *- - "1..*" FinancialProcedure : zawiera >
+FinancialProcedure "1" *- - "0..*" AuditFinding : generuje >
+AuditFinding "1" *- - "0..*" AuditEvidence : potwierdzona przez >
+
+User "1" <- - "0..*" AuditFinding : reportedBy <
+User "0..1" <- - "0..*" AuditFinding : assignedTo <
+User "1" <- - "0..*" AuditEvidence : uploadedBy <
+
+Audit ..> AuditStatus
+FinancialProcedure ..> RiskLevel
+AuditFinding ..> RiskLevel
+AuditFinding ..> FindingStatus
+Role ..> RoleName
+
+CustomRevisionEntity ..> Audit : rejestruje rewizje
+CustomRevisionEntity ..> AuditFinding : rejestruje rewizje
+
+note bottom of Audit
+  Reguły Segregation of Duties (SoD):
+  1. leadAuditor.department != audit.department
+  2. approvedBy != leadAuditor
+end note
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 11:25:05 CET 2021)
+(MIT source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

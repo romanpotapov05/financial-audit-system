@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="705px" preserveAspectRatio="none" style="width:1278px;height:705px;background:#FEFEFE;" version="1.1" viewBox="0 0 1278 705" width="1278px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacing" textLength="504" x="380.5" y="19.2419">Diagram maszyny stanów — cykl życia audytu (AuditStatus)</text><ellipse cx="857.5" cy="40.5158" fill="#1B365D" rx="10" ry="10" style="stroke:none;stroke-width:1.0;"/><ellipse cx="138.5" cy="689.1958" fill="none" rx="10" ry="10" style="stroke:#1B365D;stroke-width:1.0;"/><ellipse cx="139" cy="689.6958" fill="#1B365D" rx="6" ry="6" style="stroke:none;stroke-width:1.0;"/><path d="M1024,165.5158 L1024,246.3399 L1271,246.3399 L1271,175.5158 L1261,165.5158 L1024,165.5158 " fill="#FBFB77" style="stroke:#A80036;stroke-width:1.0;"/><path d="M1261,165.5158 L1261,175.5158 L1271,175.5158 L1261,165.5158 " fill="#FBFB77" style="stroke:#A80036;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="203" x="1030" y="184.4129">Każda zmiana stanu obiektu Audit</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="225" x="1030" y="202.1189">automatycznie generuje nową rewizję</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="226" x="1030" y="219.8249">w tabeli audytowej (Hibernate Envers)</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="218" x="1030" y="237.5309">wraz z identyfikatorem użytkownika.</text><g id="PLANNED"><rect fill="#F8FAFC" height="71.7561" rx="12.5" ry="12.5" style="stroke:#1B365D;stroke-width:1.5;" width="262" x="726.5" y="170.0458"/><line style="stroke:#1B365D;stroke-width:1.5;" x1="726.5" x2="988.5" y1="199.1138" y2="199.1138"/><text fill="#1E293B" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="64" x="825.5" y="190.0118">PLANNED</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="242" x="731.5" y="216.9419">Przypisanie zespołu i procedur finansowych</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="176" x="731.5" y="233.286">Możliwa edycja harmonogramu</text></g><g id="IN_PROGRESS"><rect fill="#F8FAFC" height="88.1003" rx="12.5" ry="12.5" style="stroke:#1B365D;stroke-width:1.5;" width="290" x="535.5" y="361.3358"/><line style="stroke:#1B365D;stroke-width:1.5;" x1="535.5" x2="825.5" y1="390.4038" y2="390.4038"/><text fill="#1E293B" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="93" x="634" y="381.3018">IN_PROGRESS</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="270" x="540.5" y="408.2319">Weryfikacja list kontrolnych (FinancialProcedure)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="235" x="540.5" y="424.576">Rejestrowanie niezgodności (AuditFinding)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="192" x="540.5" y="440.9201">Gromadzenie dowodów (SHA-256)</text></g><g id="REVIEW"><rect fill="#F8FAFC" height="71.7561" rx="12.5" ry="12.5" style="stroke:#1B365D;stroke-width:1.5;" width="227" x="404" y="170.0458"/><line style="stroke:#1B365D;stroke-width:1.5;" x1="404" x2="631" y1="199.1138" y2="199.1138"/><text fill="#1E293B" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="51" x="492" y="190.0118">REVIEW</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="186" x="409" y="216.9419">Weryfikacja kompletności ustaleń</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="207" x="409" y="233.286">Blokada edycji procedur dla audytora</text></g><g id="COMPLETED"><rect fill="#F8FAFC" height="88.1003" rx="12.5" ry="12.5" style="stroke:#1B365D;stroke-width:1.5;" width="229" x="24" y="361.3358"/><line style="stroke:#1B365D;stroke-width:1.5;" x1="24" x2="253" y1="390.4038" y2="390.4038"/><text fill="#1E293B" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="82" x="97.5" y="381.3018">COMPLETED</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="147" x="29" y="408.2319">Ustawienie actualEndDate</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="209" x="29" y="424.576">Generowanie oficjalnego raportu PDF</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="200" x="29" y="440.9201">Brak możliwości modyfikacji ustaleń</text></g><g id="ARCHIVED"><rect fill="#F8FAFC" height="71.7561" rx="12.5" ry="12.5" style="stroke:#1B365D;stroke-width:1.5;" width="263" x="7" y="546.4358"/><line style="stroke:#1B365D;stroke-width:1.5;" x1="7" x2="270" y1="575.5038" y2="575.5038"/><text fill="#1E293B" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="68" x="104.5" y="566.4018">ARCHIVED</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="176" x="12" y="593.3319">Stan końcowy (tylko do odczytu)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="243" x="12" y="609.676">Pełna historia dostępna w Hibernate Envers</text></g><!--MD5=[94110d306b593b32c99484ffa77962c5]
+link *start to PLANNED--><path d="M857.5,50.7658 C857.5,72.0258 857.5,125.4158 857.5,163.3958 " fill="none" id="*start-to-PLANNED" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="857.5,168.3058,861.5,159.3058,857.5,163.3058,853.5,159.3058,857.5,168.3058" style="stroke:#334155;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="115" x="919.5" y="95.4129">Utworzenie audytu</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="95" x="929.5" y="113.1189">[rola: MANAGER</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="237" x="858.5" y="130.8249">&amp;&amp; SoD: leadAuditor.dept != audit.dept]</text><!--MD5=[cef4e6fce993d41a83c55cfe4f3c3d8d]
+link PLANNED to IN_PROGRESS--><path d="M874.04,242.1558 C883.93,268.8958 891.45,305.3558 873.5,331.3358 C862.62,347.0958 847.86,359.4558 831.33,369.1558 " fill="none" id="PLANNED-to-IN_PROGRESS" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="826.97,371.6058,836.7765,370.6935,831.3313,369.1607,832.8642,363.7154,826.97,371.6058" style="stroke:#334155;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="119" x="918.35" y="291.2329">Rozpoczęcie audytu</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="176" x="889.85" y="308.9389">[rola: AUDITOR lub MANAGER</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="185" x="885.35" y="326.6449">&amp;&amp; przypisano &gt;= 1 procedurę]</text><!--MD5=[79eeb544b3ad7c09d14289ff36027f75]
+link IN_PROGRESS to REVIEW--><path d="M535.38,384.1058 C474.21,372.3058 412.89,355.0158 394.5,331.3358 C379.51,312.0358 382.17,297.4458 394.5,276.3358 C401.47,264.4058 411.33,254.3558 422.48,245.9558 " fill="none" id="IN_PROGRESS-to-REVIEW" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="426.45,243.0858,416.8114,245.1101,422.3959,246.0123,421.4937,251.5967,426.45,243.0858" style="stroke:#334155;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="153" x="439.5" y="291.2329">Przekazanie do przeglądu</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="89" x="471.5" y="308.9389">[rola: AUDITOR</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="241" x="395.5" y="326.6449">&amp;&amp; wszystkie procedury zweryfikowane]</text><!--MD5=[9378cb0b938734f5cd50b05263854539]
+link REVIEW to IN_PROGRESS--><path d="M601.28,242.1058 C616.28,251.4458 630.59,262.7958 641.5,276.3358 C659.52,298.7058 669.23,329.3258 674.45,355.0058 " fill="none" id="REVIEW-to-IN_PROGRESS" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="675.34,359.5958,677.5456,349.9971,674.3841,354.6881,669.6932,351.5265,675.34,359.5958" style="stroke:#334155;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="117" x="708.54" y="291.2329">Zwrot do poprawek</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="95" x="719.54" y="308.9389">[rola: MANAGER</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="195" x="669.54" y="326.6449">&amp;&amp; SoD: reviewer != leadAuditor]</text><!--MD5=[20e5ae4614c191ef83859a030611166b]
+link REVIEW to COMPLETED--><path d="M403.64,214.7358 C311.2,223.5458 190.9,241.4558 157.5,276.3358 C137.93,296.7758 133.01,328.0858 133.07,354.6258 " fill="none" id="REVIEW-to-COMPLETED" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="133.15,359.3958,136.9951,350.3286,133.0643,354.3966,128.9963,350.4657,133.15,359.3958" style="stroke:#334155;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="129" x="202.5" y="291.2329">Zatwierdzenie audytu</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="95" x="219.5" y="308.9389">[rola: MANAGER</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="217" x="158.5" y="326.6449">&amp;&amp; SoD: approvedBy != leadAuditor]</text><!--MD5=[152dacd7b7d2adc24310e956ead6f194]
+link COMPLETED to ARCHIVED--><path d="M138.5,449.6258 C138.5,477.1658 138.5,512.6458 138.5,539.8358 " fill="none" id="COMPLETED-to-ARCHIVED" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="138.5,544.6858,142.5257,535.6973,138.5143,539.6859,134.5257,535.6745,138.5,544.6858" style="stroke:#334155;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="72" x="187" y="494.3329">Archiwizacja</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="167" x="139.5" y="512.0389">[rola: ADMIN lub MANAGER]</text><!--MD5=[12d262e55b825f3afa3de36937eb9936]
+link ARCHIVED to *end--><path d="M138.5,618.5358 C138.5,636.9458 138.5,658.5358 138.5,672.7458 " fill="none" id="ARCHIVED-to-*end" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="138.5,677.5758,142.5,668.5758,138.5,672.5758,134.5,668.5758,138.5,677.5758" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[872e231a12bf5ac9f1f49f2086be9e34]
+link REVIEW to GMN16--><path d="M576.55,169.6158 C616.98,146.9458 672.72,119.9058 726,108.0158 C840.08,82.5658 876.56,76.0858 989,108.0158 C1028.67,119.2758 1068.14,143.6158 1097.77,165.1958 " fill="none" id="REVIEW-GMN16" style="stroke:#334155;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><!--MD5=[5a3e158cbfa3a2f1a13504a404e6a32b]
+@startuml 03-audit-state-machine
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+
+skinparam state {
+    BackgroundColor #F8FAFC
+    BorderColor #1B365D
+    ArrowColor #334155
+    FontColor #1E293B
+    StartColor #1B365D
+    EndColor #1B365D
+}
+
+title Diagram maszyny stanów — cykl życia audytu (AuditStatus)
+
+[*] - -> PLANNED : Utworzenie audytu\n[rola: MANAGER\n&& SoD: leadAuditor.dept != audit.dept]
+
+state PLANNED {
+    PLANNED : Przypisanie zespołu i procedur finansowych
+    PLANNED : Możliwa edycja harmonogramu
+}
+
+PLANNED - -> IN_PROGRESS : Rozpoczęcie audytu\n[rola: AUDITOR lub MANAGER\n&& przypisano >= 1 procedurę]
+
+state IN_PROGRESS {
+    IN_PROGRESS : Weryfikacja list kontrolnych (FinancialProcedure)
+    IN_PROGRESS : Rejestrowanie niezgodności (AuditFinding)
+    IN_PROGRESS : Gromadzenie dowodów (SHA-256)
+}
+
+IN_PROGRESS - -> REVIEW : Przekazanie do przeglądu\n[rola: AUDITOR\n&& wszystkie procedury zweryfikowane]
+
+state REVIEW {
+    REVIEW : Weryfikacja kompletności ustaleń
+    REVIEW : Blokada edycji procedur dla audytora
+}
+
+REVIEW - -> IN_PROGRESS : Zwrot do poprawek\n[rola: MANAGER\n&& SoD: reviewer != leadAuditor]
+
+REVIEW - -> COMPLETED : Zatwierdzenie audytu\n[rola: MANAGER\n&& SoD: approvedBy != leadAuditor]
+
+state COMPLETED {
+    COMPLETED : Ustawienie actualEndDate
+    COMPLETED : Generowanie oficjalnego raportu PDF
+    COMPLETED : Brak możliwości modyfikacji ustaleń
+}
+
+COMPLETED - -> ARCHIVED : Archiwizacja\n[rola: ADMIN lub MANAGER]
+
+state ARCHIVED {
+    ARCHIVED : Stan końcowy (tylko do odczytu)
+    ARCHIVED : Pełna historia dostępna w Hibernate Envers
+}
+
+ARCHIVED - -> [*]
+
+note right of REVIEW
+  Każda zmiana stanu obiektu Audit
+  automatycznie generuje nową rewizję
+  w tabeli audytowej (Hibernate Envers)
+  wraz z identyfikatorem użytkownika.
+end note
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 11:25:05 CET 2021)
+(MIT source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>
