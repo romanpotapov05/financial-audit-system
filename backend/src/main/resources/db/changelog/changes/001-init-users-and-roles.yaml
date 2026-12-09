@@ -177,3 +177,25 @@ databaseChangeLog:
               - column:
                   name: username
                   type: VARCHAR(255)
+  - changeSet:
+      id: 005-seed-departments
+      author: roman
+      changes:
+        - insert:
+            tableName: departments
+            columns:
+              - column: { name: code, value: FIN }
+              - column: { name: name, value: Finance }
+              - column: { name: cost_center, value: CC-100 }
+        - insert:
+            tableName: departments
+            columns:
+              - column: { name: code, value: IT }
+              - column: { name: name, value: Information Technology }
+              - column: { name: cost_center, value: CC-200 }
+        - insert:
+            tableName: departments
+            columns:
+              - column: { name: code, value: OPS }
+              - column: { name: name, value: Operations }
+              - column: { name: cost_center, value: CC-300 }
