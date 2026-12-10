@@ -2,3 +2,6 @@ databaseChangeLog:
   - include:
       file: changes/001-init-users-and-roles.yaml
       relativeToChangelogFile: true
+  - include:
+      file: changes/002-create-audits.yaml
+      relativeToChangelogFile: true

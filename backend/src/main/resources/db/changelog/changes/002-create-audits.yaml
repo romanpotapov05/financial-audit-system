@@ -1,0 +1,209 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-create-audits
+      author: roman
+      changes:
+        - createTable:
+            tableName: audits
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: reference_code
+                  type: VARCHAR(32)
+                  constraints:
+                    unique: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: department_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_audits_department
+                    references: departments(id)
+              - column:
+                  name: lead_auditor_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_audits_lead_auditor
+                    references: users(id)
+              - column:
+                  name: approver_id
+                  type: BIGINT
+                  constraints:
+                    foreignKeyName: fk_audits_approver
+                    references: users(id)
+              - column:
+                  name: status
+                  type: VARCHAR(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: fiscal_year
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: planned_start_date
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: planned_end_date
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: actual_start_date
+                  type: DATE
+              - column:
+                  name: actual_end_date
+                  type: DATE
+              - column:
+                  name: version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: audits
+            indexName: idx_audits_department_id
+            columns:
+              - column:
+                  name: department_id
+        - createIndex:
+            tableName: audits
+            indexName: idx_audits_lead_auditor_id
+            columns:
+              - column:
+                  name: lead_auditor_id
+        - createIndex:
+            tableName: audits
+            indexName: idx_audits_approver_id
+            columns:
+              - column:
+                  name: approver_id
+        - createIndex:
+            tableName: audits
+            indexName: idx_audits_status
+            columns:
+              - column:
+                  name: status
+        - sql:
+            sql: >
+              ALTER TABLE audits
+              ADD CONSTRAINT chk_audits_status
+              CHECK (status IN ('PLANNED', 'IN_PROGRESS', 'REVIEW', 'COMPLETED', 'ARCHIVED'));
+        - sql:
+            sql: >
+              ALTER TABLE audits
+              ADD CONSTRAINT chk_audits_planned_dates
+              CHECK (planned_end_date >= planned_start_date);
+        - sql:
+            sql: >
+              ALTER TABLE audits
+              ADD CONSTRAINT chk_audits_actual_dates
+              CHECK (actual_end_date IS NULL OR actual_start_date IS NULL OR actual_end_date >= actual_start_date);
+        - sql:
+            sql: >
+              ALTER TABLE audits
+              ADD CONSTRAINT chk_audits_sod_approver
+              CHECK (approver_id IS NULL OR approver_id <> lead_auditor_id);
+
+  - changeSet:
+      id: 007-create-audits-aud
+      author: roman
+      changes:
+        - createTable:
+            tableName: audits_aud
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rev
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_audits_aud_rev
+                    references: revinfo(rev)
+              - column:
+                  name: revtype
+                  type: SMALLINT
+              - column:
+                  name: reference_code
+                  type: VARCHAR(32)
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: department_id
+                  type: BIGINT
+              - column:
+                  name: lead_auditor_id
+                  type: BIGINT
+              - column:
+                  name: approver_id
+                  type: BIGINT
+              - column:
+                  name: status
+                  type: VARCHAR(32)
+              - column:
+                  name: fiscal_year
+                  type: INTEGER
+              - column:
+                  name: planned_start_date
+                  type: DATE
+              - column:
+                  name: planned_end_date
+                  type: DATE
+              - column:
+                  name: actual_start_date
+                  type: DATE
+              - column:
+                  name: actual_end_date
+                  type: DATE
+              - column:
+                  name: version
+                  type: BIGINT
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+        - addPrimaryKey:
+            tableName: audits_aud
+            columnNames: id, rev
+            constraintName: pk_audits_aud
