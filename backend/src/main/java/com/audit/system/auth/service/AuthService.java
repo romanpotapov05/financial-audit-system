@@ -39,8 +39,9 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
 
     public AuthResponse login(LoginRequest request) {
+        String email = request.email().trim().toLowerCase();
         Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.email(), request.password())
+                new UsernamePasswordAuthenticationToken(email, request.password())
         );
         return buildAuthResponse(authentication);
     }
@@ -49,10 +50,11 @@ public class AuthService {
         if (userRepository.existsByEmail(request.email())){
             throw new BusinessRuleViolationException("Email is already registered: " + request.email());
         }
+        String email = request.email().trim().toLowerCase();
         Department department = departmentRepository.findById(request.departmentId()).orElseThrow(() -> new EntityNotFoundException("Department not found with id: " + request.departmentId()));
         Role defaultRole = roleRepository.findByName(RoleName.AUDITEE).orElseThrow(() -> new IllegalStateException("Default role AUDITEE not found"));
         User user = User.builder()
-                .email(request.email())
+                .email(email)
                 .passwordHash(passwordEncoder.encode(request.password()))
                 .firstName(request.firstName())
                 .lastName(request.lastName())
