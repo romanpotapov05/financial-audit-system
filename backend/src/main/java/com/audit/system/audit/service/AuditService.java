@@ -99,16 +99,15 @@ public class AuditService {
     @Transactional
     public AuditResponse updateAudit(Long id, UpdateAuditRequest request, Authentication auth) {
         Audit audit = findAuditOrThrow(id);
+
         if (!hasRole(auth, "ADMIN") && !hasRole(auth, "MANAGER") && !isLeadAuditor(audit, auth)) {
             throw new AccessDeniedException("Only ADMIN, MANAGER, or the assigned lead auditor can edit this audit");
         }
-
+        if (audit.getStatus() == AuditStatus.COMPLETED || audit.getStatus() == AuditStatus.ARCHIVED || audit.getStatus() == AuditStatus.REVIEW) {
+            throw new BusinessRuleViolationException("Audit cannot be modified in status: " + audit.getStatus());
+        }
         if (!audit.getVersion().equals(request.version())) {
             throw new ObjectOptimisticLockingFailureException(Audit.class, id);
-        }
-
-        if (audit.getStatus() == AuditStatus.COMPLETED || audit.getStatus() == AuditStatus.ARCHIVED) {
-            throw new BusinessRuleViolationException("Audit cannot be modified in status: " + audit.getStatus());
         }
 
         validateDates(request.plannedStartDate(), request.plannedEndDate());
