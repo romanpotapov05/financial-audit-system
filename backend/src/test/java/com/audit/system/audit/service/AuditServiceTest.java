@@ -15,10 +15,16 @@ import com.audit.system.user.repository.DepartmentRepository;
 import com.audit.system.user.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -26,6 +32,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -163,6 +170,68 @@ class AuditServiceTest {
         assertThat(savedAudit.getReferenceCode()).isEqualTo("AUD-2026-0002");
     }
 
+    @Test
+    void startAudit_whenPlannedAndCalledByLeadAuditor_setsInProgressAndActualStartDate() {
+        User leadAuditor = User.builder()
+                .email("test@test.audit")
+                .build();
+
+        Audit audit = createAudit(leadAuditor, AuditStatus.PLANNED);
+        Authentication auth = createAuth("test@test.audit", RoleName.AUDITOR);
+        AuditResponse expectedResponse = mock(AuditResponse.class);
+
+        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.saveAndFlush(audit)).thenReturn(audit);
+        when(auditMapper.toResponse(audit)).thenReturn(expectedResponse);
+
+        AuditResponse actual = auditService.startAudit(1L, auth);
+
+        assertThat(actual).isSameAs(expectedResponse);
+        assertThat(audit.getStatus()).isEqualTo(AuditStatus.IN_PROGRESS);
+        assertThat(audit.getActualStartDate()).isEqualTo(LocalDate.now());
+
+        verify(auditRepository).saveAndFlush(audit);
+    }
+
+    @Test
+    void startAudit_whenCalledByAnotherAuditor_throwsAccessDenied() {
+        User leadAuditor = User.builder()
+                .email("test@test.audit")
+                .build();
+
+        Audit audit = createAudit(leadAuditor, AuditStatus.PLANNED);
+        Authentication auth = createAuth("test1@test.audit", RoleName.AUDITOR);
+
+        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+
+        assertThatThrownBy(() -> auditService.startAudit(1L, auth))
+                .isInstanceOf(AccessDeniedException.class)
+                .hasMessageContaining("Only ADMIN, MANAGER, or the assigned lead auditor can start this audit");
+
+        verify(auditRepository, never()).saveAndFlush(any());
+        verifyNoInteractions(auditMapper);
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = AuditStatus.class, names = "PLANNED", mode = EnumSource.Mode.EXCLUDE)
+    void startAudit_whenStatusIsNotPlanned_throwsBusinessRuleViolation(AuditStatus status) {
+        User leadAuditor = User.builder()
+                .email("test@test.audit")
+                .build();
+
+        Audit audit = createAudit(leadAuditor, status);
+        Authentication auth = createAuth("test@test.audit", RoleName.AUDITOR);
+
+        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+
+        assertThatThrownBy(() -> auditService.startAudit(1L, auth))
+                .isInstanceOf(BusinessRuleViolationException.class)
+                .hasMessageContaining("Only PLANNED audits can be started. Current status: " + status);
+
+        verify(auditRepository, never()).saveAndFlush(any());
+        verifyNoInteractions(auditMapper);
+    }
+
     private User createUser(Long id, Department department, RoleName roleName, boolean active) {
         Role userRole = new Role();
         userRole.setName(roleName);
@@ -203,5 +272,20 @@ class AuditServiceTest {
                 LocalDate.of(2026, 6, 20),
                 LocalDate.of(2026, 6, 15)
         );
+    }
+
+    private Authentication createAuth(String email, RoleName role) {
+        return new UsernamePasswordAuthenticationToken(
+                email,
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_" + role.name()))
+        );
+    }
+
+    private Audit createAudit(User leadAuditor, AuditStatus auditStatus) {
+        return Audit.builder()
+                .status(auditStatus)
+                .leadAuditor(leadAuditor)
+                .build();
     }
 }
