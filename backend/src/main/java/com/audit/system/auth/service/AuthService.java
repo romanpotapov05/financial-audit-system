@@ -47,10 +47,10 @@ public class AuthService {
     }
     @Transactional
     public AuthResponse register(RegisterRequest request) {
-        if (userRepository.existsByEmail(request.email())){
+        String email = request.email().trim().toLowerCase();
+        if (userRepository.existsByEmail(email)){
             throw new BusinessRuleViolationException("Email is already registered: " + request.email());
         }
-        String email = request.email().trim().toLowerCase();
         Department department = departmentRepository.findById(request.departmentId()).orElseThrow(() -> new EntityNotFoundException("Department not found with id: " + request.departmentId()));
         Role defaultRole = roleRepository.findByName(RoleName.AUDITEE).orElseThrow(() -> new IllegalStateException("Default role AUDITEE not found"));
         User user = User.builder()
