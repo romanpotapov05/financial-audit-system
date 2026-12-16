@@ -62,7 +62,7 @@ public class AuthService {
                 .roles(new HashSet<>(Set.of(defaultRole)))
                 .build();
         userRepository.save(user);
-        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.email(), request.password()));
+        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, request.password()));
         return buildAuthResponse(authentication);
     }
     private AuthResponse buildAuthResponse(Authentication authentication) {
