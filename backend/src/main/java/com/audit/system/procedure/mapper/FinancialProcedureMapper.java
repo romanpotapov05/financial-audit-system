@@ -5,7 +5,7 @@ import com.audit.system.procedure.entity.FinancialProcedure;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface FinancialProcedureMapper {
     @Mapping(source = "audit.id", target = "auditId")
     @Mapping(source = "audit.referenceCode", target = "auditReferenceCode")
