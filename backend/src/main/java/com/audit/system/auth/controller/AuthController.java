@@ -5,6 +5,7 @@ import com.audit.system.auth.dto.CurrentUserResponse;
 import com.audit.system.auth.dto.LoginRequest;
 import com.audit.system.auth.dto.RegisterRequest;
 import com.audit.system.auth.service.AuthService;
+import com.audit.system.user.dto.UserResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -22,7 +23,7 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request){
+    public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest request){
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.register(request));
     }
     @PostMapping("/login")

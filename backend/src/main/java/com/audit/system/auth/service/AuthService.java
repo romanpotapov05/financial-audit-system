@@ -5,10 +5,12 @@ import com.audit.system.auth.dto.AuthResponse;
 import com.audit.system.auth.dto.LoginRequest;
 import com.audit.system.auth.dto.RegisterRequest;
 import com.audit.system.common.exception.BusinessRuleViolationException;
+import com.audit.system.user.dto.UserResponse;
 import com.audit.system.user.entity.Department;
 import com.audit.system.user.entity.Role;
 import com.audit.system.user.entity.RoleName;
 import com.audit.system.user.entity.User;
+import com.audit.system.user.mapper.UserMapper;
 import com.audit.system.user.repository.DepartmentRepository;
 import com.audit.system.user.repository.RoleRepository;
 import com.audit.system.user.repository.UserRepository;
@@ -38,6 +40,8 @@ public class AuthService {
     private final DepartmentRepository departmentRepository;
     private final PasswordEncoder passwordEncoder;
 
+    private final UserMapper userMapper;
+
     public AuthResponse login(LoginRequest request) {
         String email = request.email().trim().toLowerCase();
         Authentication authentication = authenticationManager.authenticate(
@@ -46,24 +50,24 @@ public class AuthService {
         return buildAuthResponse(authentication);
     }
     @Transactional
-    public AuthResponse register(RegisterRequest request) {
+    public UserResponse register(RegisterRequest request) {
         String email = request.email().trim().toLowerCase();
         if (userRepository.existsByEmail(email)){
-            throw new BusinessRuleViolationException("Email is already registered: " + request.email());
+            throw new BusinessRuleViolationException("Email is already registered: " + email);
         }
-        Department department = departmentRepository.findById(request.departmentId()).orElseThrow(() -> new EntityNotFoundException("Department not found with id: " + request.departmentId()));
         Role defaultRole = roleRepository.findByName(RoleName.AUDITEE).orElseThrow(() -> new IllegalStateException("Default role AUDITEE not found"));
         User user = User.builder()
                 .email(email)
                 .passwordHash(passwordEncoder.encode(request.password()))
                 .firstName(request.firstName())
                 .lastName(request.lastName())
-                .department(department)
                 .roles(new HashSet<>(Set.of(defaultRole)))
+                .active(false)
                 .build();
-        userRepository.save(user);
-        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, request.password()));
-        return buildAuthResponse(authentication);
+
+        User saved = userRepository.saveAndFlush(user);
+
+        return userMapper.toResponse(saved);
     }
     private AuthResponse buildAuthResponse(Authentication authentication) {
         String token = jwtService.generateToken(authentication);

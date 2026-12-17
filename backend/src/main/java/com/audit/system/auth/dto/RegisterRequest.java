@@ -21,9 +21,6 @@ public record RegisterRequest(
 
         @NotBlank
         @Size(max = 100)
-        String lastName,
-
-        @NotNull
-        Long departmentId
+        String lastName
 ) {
 }
