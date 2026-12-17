@@ -1,0 +1,191 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008-create-financial-procedures
+      author: roman
+      changes:
+        - createTable:
+            tableName: financial_procedures
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_financial_procedures
+                    nullable: false
+              - column:
+                  name: audit_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_financial_procedures_audit
+                    references: audits(id)
+              - column:
+                  name: code
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: risk_level
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: verified
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: verified_amount
+                  type: NUMERIC(19, 2)
+              - column:
+                  name: verified_by_id
+                  type: BIGINT
+                  constraints:
+                    foreignKeyName: fk_financial_procedures_verified_by
+                    references: users(id)
+              - column:
+                  name: verified_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+
+        - addUniqueConstraint:
+            tableName: financial_procedures
+            columnNames: audit_id, code
+            constraintName: uk_financial_procedures_audit_code
+
+        - createIndex:
+            tableName: financial_procedures
+            indexName: idx_financial_procedures_audit_id
+            columns:
+              - column:
+                  name: audit_id
+        - createIndex:
+            tableName: financial_procedures
+            indexName: idx_financial_procedures_risk_level
+            columns:
+              - column:
+                  name: risk_level
+        - createIndex:
+            tableName: financial_procedures
+            indexName: idx_financial_procedures_verified
+            columns:
+              - column:
+                  name: verified
+        - createIndex:
+            tableName: financial_procedures
+            indexName: idx_financial_procedures_verified_by_id
+            columns:
+              - column:
+                  name: verified_by_id
+
+        - sql:
+            sql: >
+              ALTER TABLE financial_procedures
+              ADD CONSTRAINT chk_financial_procedures_risk_level
+              CHECK (risk_level IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL'));
+        - sql:
+            sql: >
+              ALTER TABLE financial_procedures
+              ADD CONSTRAINT chk_financial_procedures_verified_amount
+              CHECK (verified_amount IS NULL OR verified_amount >= 0);
+        - sql:
+            sql: >
+              ALTER TABLE financial_procedures
+              ADD CONSTRAINT chk_financial_procedures_verified_consistency
+              CHECK (
+                (verified = FALSE AND verified_by_id IS NULL AND verified_at IS NULL)
+                OR
+                (verified = TRUE AND verified_by_id IS NOT NULL AND verified_at IS NOT NULL)
+              );
+
+  - changeSet:
+      id: 009-create-financial-procedures-aud
+      author: roman
+      changes:
+        - createTable:
+            tableName: financial_procedures_aud
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rev
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_financial_procedures_aud_revinfo
+                    references: revinfo(rev)
+              - column:
+                  name: revtype
+                  type: SMALLINT
+              - column:
+                  name: audit_id
+                  type: BIGINT
+              - column:
+                  name: code
+                  type: VARCHAR(50)
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: risk_level
+                  type: VARCHAR(20)
+              - column:
+                  name: verified
+                  type: BOOLEAN
+              - column:
+                  name: verified_amount
+                  type: NUMERIC(19, 2)
+              - column:
+                  name: verified_by_id
+                  type: BIGINT
+              - column:
+                  name: verified_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: version
+                  type: BIGINT
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+
+        - addPrimaryKey:
+            tableName: financial_procedures_aud
+            columnNames: id, rev
+            constraintName: pk_financial_procedures_aud
