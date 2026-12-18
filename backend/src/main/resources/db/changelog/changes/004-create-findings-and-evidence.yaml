@@ -1,0 +1,397 @@
+databaseChangeLog:
+  - changeSet:
+      id: 010-create-audit-findings
+      author: roman
+      changes:
+        - createTable:
+            tableName: audit_findings
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_audit_findings
+                    nullable: false
+              - column:
+                  name: audit_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_audit_findings_audit
+                    references: audits(id)
+              - column:
+                  name: procedure_id
+                  type: BIGINT
+                  constraints:
+                    nullable: true
+                    foreignKeyName: fk_audit_findings_procedure
+                    references: financial_procedures(id)
+              - column:
+                  name: reference_code
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: title
+                  type: VARCHAR(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: severity
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(30)
+                  defaultValue: OPEN
+                  constraints:
+                    nullable: false
+              - column:
+                  name: financial_impact
+                  type: NUMERIC(19, 2)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: remediation_plan
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: due_date
+                  type: DATE
+                  constraints:
+                    nullable: true
+              - column:
+                  name: assigned_to_id
+                  type: BIGINT
+                  constraints:
+                    nullable: true
+                    foreignKeyName: fk_audit_findings_assigned_to
+                    references: users(id)
+              - column:
+                  name: closed_by_id
+                  type: BIGINT
+                  constraints:
+                    nullable: true
+                    foreignKeyName: fk_audit_findings_closed_by
+                    references: users(id)
+              - column:
+                  name: closed_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: true
+              - column:
+                  name: version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: audit_findings
+            columnNames: audit_id, reference_code
+            constraintName: uk_audit_findings_audit_ref_code
+        - createIndex:
+            tableName: audit_findings
+            indexName: idx_audit_findings_audit_id
+            columns:
+              - column:
+                  name: audit_id
+        - createIndex:
+            tableName: audit_findings
+            indexName: idx_audit_findings_procedure_id
+            columns:
+              - column:
+                  name: procedure_id
+        - createIndex:
+            tableName: audit_findings
+            indexName: idx_audit_findings_status
+            columns:
+              - column:
+                  name: status
+        - createIndex:
+            tableName: audit_findings
+            indexName: idx_audit_findings_severity
+            columns:
+              - column:
+                  name: severity
+        - createIndex:
+            tableName: audit_findings
+            indexName: idx_audit_findings_assigned_to_id
+            columns:
+              - column:
+                  name: assigned_to_id
+        - createIndex:
+            tableName: audit_findings
+            indexName: idx_audit_findings_closed_by_id
+            columns:
+              - column:
+                  name: closed_by_id
+        - sql:
+            sql: >
+              ALTER TABLE audit_findings
+              ADD CONSTRAINT chk_audit_findings_severity
+              CHECK (severity IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL'));
+        - sql:
+            sql: >
+              ALTER TABLE audit_findings
+              ADD CONSTRAINT chk_audit_findings_status
+              CHECK (status IN ('OPEN', 'IN_REMEDIATION', 'RESOLVED', 'CLOSED', 'ACCEPTED_RISK'));
+        - sql:
+            sql: >
+              ALTER TABLE audit_findings
+              ADD CONSTRAINT chk_audit_findings_financial_impact
+              CHECK (financial_impact IS NULL OR financial_impact >= 0);
+        - sql:
+            sql: >
+              ALTER TABLE audit_findings
+              ADD CONSTRAINT chk_audit_findings_closed_consistency
+              CHECK (
+                (status IN ('CLOSED', 'ACCEPTED_RISK') AND closed_by_id IS NOT NULL AND closed_at IS NOT NULL)
+                OR
+                (status NOT IN ('CLOSED', 'ACCEPTED_RISK') AND closed_by_id IS NULL AND closed_at IS NULL)
+              );
+
+  - changeSet:
+      id: 011-create-audit-findings-aud
+      author: roman
+      changes:
+        - createTable:
+            tableName: audit_findings_aud
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rev
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_audit_findings_aud_revinfo
+                    references: revinfo(rev)
+              - column:
+                  name: revtype
+                  type: SMALLINT
+              - column:
+                  name: audit_id
+                  type: BIGINT
+              - column:
+                  name: procedure_id
+                  type: BIGINT
+              - column:
+                  name: reference_code
+                  type: VARCHAR(50)
+              - column:
+                  name: title
+                  type: VARCHAR(200)
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: severity
+                  type: VARCHAR(20)
+              - column:
+                  name: status
+                  type: VARCHAR(30)
+              - column:
+                  name: financial_impact
+                  type: NUMERIC(19, 2)
+              - column:
+                  name: remediation_plan
+                  type: TEXT
+              - column:
+                  name: due_date
+                  type: DATE
+              - column:
+                  name: assigned_to_id
+                  type: BIGINT
+              - column:
+                  name: closed_by_id
+                  type: BIGINT
+              - column:
+                  name: closed_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+        - addPrimaryKey:
+            tableName: audit_findings_aud
+            columnNames: id, rev
+            constraintName: pk_audit_findings_aud
+
+  - changeSet:
+      id: 012-create-audit-evidences
+      author: roman
+      changes:
+        - createTable:
+            tableName: audit_evidences
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_audit_evidences
+                    nullable: false
+              - column:
+                  name: finding_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_audit_evidences_finding
+                    references: audit_findings(id)
+              - column:
+                  name: file_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: content_type
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: file_size
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: storage_path
+                  type: VARCHAR(500)
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: uk_audit_evidences_storage_path
+              - column:
+                  name: sha256_checksum
+                  type: VARCHAR(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: VARCHAR(500)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: uploaded_by_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_audit_evidences_uploaded_by
+                    references: users(id)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: audit_evidences
+            indexName: idx_audit_evidences_finding_id
+            columns:
+              - column:
+                  name: finding_id
+        - createIndex:
+            tableName: audit_evidences
+            indexName: idx_audit_evidences_uploaded_by_id
+            columns:
+              - column:
+                  name: uploaded_by_id
+        - sql:
+            sql: >
+              ALTER TABLE audit_evidences
+              ADD CONSTRAINT chk_audit_evidences_file_size
+              CHECK (file_size > 0);
+        - sql:
+            sql: >
+              ALTER TABLE audit_evidences
+              ADD CONSTRAINT chk_audit_evidences_sha256_length
+              CHECK (char_length(sha256_checksum) = 64);
+
+  - changeSet:
+      id: 013-create-audit-evidences-aud
+      author: roman
+      changes:
+        - createTable:
+            tableName: audit_evidences_aud
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rev
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_audit_evidences_aud_revinfo
+                    references: revinfo(rev)
+              - column:
+                  name: revtype
+                  type: SMALLINT
+              - column:
+                  name: finding_id
+                  type: BIGINT
+              - column:
+                  name: file_name
+                  type: VARCHAR(255)
+              - column:
+                  name: content_type
+                  type: VARCHAR(100)
+              - column:
+                  name: file_size
+                  type: BIGINT
+              - column:
+                  name: storage_path
+                  type: VARCHAR(500)
+              - column:
+                  name: sha256_checksum
+                  type: VARCHAR(64)
+              - column:
+                  name: description
+                  type: VARCHAR(500)
+              - column:
+                  name: uploaded_by_id
+                  type: BIGINT
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+        - addPrimaryKey:
+            tableName: audit_evidences_aud
+            columnNames: id, rev
+            constraintName: pk_audit_evidences_aud
