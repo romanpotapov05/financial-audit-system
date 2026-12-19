@@ -1,5 +1,7 @@
 # Financial Audit System
 
+[![Backend CI](https://github.com/romanpotapov05/financial-audit-system/actions/workflows/backend-ci.yml/badge.svg?branch=main)](https://github.com/romanpotapov05/financial-audit-system/actions/workflows/backend-ci.yml)
+
 A Java REST API for managing internal audits of financial procedures. It tracks who leads each audit, who can approve it, and how the record changes over time.
 
 **Engineering thesis in progress** · Częstochowa University of Technology
