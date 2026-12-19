@@ -1,43 +1,83 @@
-# Financial Audit & Internal Control Management System
+# Financial Audit System
 
-![Java](https://img.shields.io/badge/Java-21-orange?style=flat-square&logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen?style=flat-square&logo=springboot)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-blue?style=flat-square&logo=postgresql)
-![Liquibase](https://img.shields.io/badge/Liquibase-Migrations-2962FF?style=flat-square)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker)
-![Testcontainers](https://img.shields.io/badge/Testing-Testcontainers-purple?style=flat-square)
+A Java REST API for managing internal audits of financial procedures. It tracks who leads each audit, who can approve it, and how the record changes over time.
 
-An enterprise-grade web application designed to digitize, standardize, and enforce internal financial audit workflows, control testing, and compliance tracking in corporate environments.
+**Engineering thesis in progress** · Częstochowa University of Technology
 
-> **Academic Context:**  
-> This project is developed as an Engineering Thesis (*Praca inżynierska*) at **Częstochowa University of Technology** (*Politechnika Częstochowska, Wydział Informatyki i Sztucznej Inteligencji*).  
-> - **Polish Title:** *Projekt i implementacja systemu informatycznego wspomagającego proces przeprowadzania audytu wewnętrznego w zakresie procedur finansowych w przedsiębiorstwie.*  
-> - **English Title:** *Design and implementation of an IT system supporting the internal audit process of financial procedures in an enterprise.*
+**Backend** · Java 21, Spring Boot 4, Spring Security, Spring Data JPA, Hibernate Envers, PostgreSQL 17, Liquibase
 
----
+## Can a manager approve an audit they led?
 
-## 🎯 Business Domain & Compliance Alignment
+No. A manager can normally approve an audit, but the service also checks their relationship to that specific audit. This is called **segregation of duties**.
 
-Financial audits in large enterprises require strict traceability, accountability, and adherence to internal control frameworks (such as **COSO**). This system replaces error-prone manual spreadsheets with an automated workflow featuring:
+For example, suppose a manager leads audit 42 and submits it for review. If the same manager calls `POST /api/audits/42/approve`, the service rejects the request. The API maps this business rule violation to **409 Conflict**. The audit stays in `REVIEW` until an eligible reviewer approves it or returns it for further work.
 
-* **End-to-End Audit Lifecycle:** Planning engagements, executing control tests on financial procedures, logging findings (non-conformities), and tracking Corrective and Preventive Actions (CAPA).
-* **Immutable Audit Trail:** Full entity-level revision history powered by **Hibernate Envers**, guaranteeing non-repudiation of every state transition and financial record modification.
-* **Segregation of Duties (SoD):** Enforced business rules preventing conflicts of interest (e.g., an auditor cannot approve their own findings or audit a department they manage).
-* **Automated Financial Rule Validation:** Server-side validation engine checking threshold anomalies, approval signatures, and procedural compliance.
+Follow the rule from the [REST controller](backend/src/main/java/com/audit/system/audit/controller/AuditController.java) to [AuditService.approveAudit](backend/src/main/java/com/audit/system/audit/service/AuditService.java) and the [unit tests](backend/src/test/java/com/audit/system/audit/service/AuditServiceTest.java). Search for `approveAudit_whenManagerIsLeadAuditor_throwsSoDViolation` to see the example in code.
 
----
+## Audit workflow
 
-## 🏗️ System Architecture
+Create an audit with `POST /api/audits`. Each subsequent action uses `POST /api/audits/{id}/{action}`.
 
-The backend follows a modular, domain-centric architecture designed for high maintainability and clear separation of business rules from infrastructure concerns.
+| Current status | Action | New status | Who can act |
+| --- | --- | --- | --- |
+| PLANNED | `start` | IN_PROGRESS | Admin, manager or assigned lead auditor |
+| IN_PROGRESS | `submit-review` | REVIEW | Admin or assigned lead auditor |
+| REVIEW | `return` | IN_PROGRESS | Admin or manager other than the lead auditor |
+| REVIEW | `approve` | COMPLETED | Active admin or manager outside the audited department who did not lead the audit |
+| COMPLETED | `archive` | ARCHIVED | Admin or manager |
 
-```mermaid
-flowchart LR
-    Client[Angular / React SPA] -->|HTTPS / REST + JWT| Gateway[Spring Security Filter Chain]
-    Gateway --> Controller[REST Controllers & DTO Validation]
-    Controller --> Service[Domain Services & State Machine]
-    Service --> Validation[Financial Rules Engine]
-    Service --> Repo[Spring Data JPA]
-    Repo --> Envers[Hibernate Envers Interceptor]
-    Repo --> DB[(PostgreSQL)]
-    Envers --> DB
+### Data integrity and access
+
+- **Concurrent edits.** Updates include a version number. If another user has already saved a newer version, the service rejects the stale update. Audits under review, completed audits and archived audits cannot be edited.
+- **Department access.** Users with only the auditee role can list and view audits for their own department. The service checks both list filters and direct lookups by ID.
+- **Revision history.** `GET /api/audits/{id}/history` returns revisions in chronological order. [AuditHistoryService](backend/src/main/java/com/audit/system/audit/service/AuditHistoryService.java) uses Hibernate Envers to retrieve earlier values, including the status, lead auditor and approver.
+
+## Project status
+
+| Area | Current scope |
+| --- | --- |
+| REST API | JWT authentication, users, departments, financial procedures, audit workflow and revision history |
+| Findings and evidence | Database schema, entities, repositories, DTOs and mappers. The REST workflow is still in development. |
+| Angular 19 frontend | Authentication service, route guard and HTTP interceptor. The audit screens are still in development. |
+
+See the [database migrations](backend/src/main/resources/db/changelog/changes/) and [design diagrams](docs/diagrams/) for more detail. The diagrams also cover planned functionality.
+
+## Run the unit tests
+
+With JDK 21 installed, run the following from the repository root. The Maven wrapper downloads dependencies on the first run. These four test classes do not require a running database or Docker.
+
+```bash
+cd backend
+./mvnw -Dtest=AuditServiceTest,AuditHistoryServiceTest,CustomUserDetailsServiceTest,JwtServiceTest test
+```
+
+The tests cover workflow transitions, conflicts of interest, department access, stale updates, revision mapping and authentication. To include the Spring application context test, start Docker and run `./mvnw test` from `backend/`. Testcontainers provisions PostgreSQL for that test.
+
+## Run the API locally
+
+Requirements include JDK 21, Docker with Compose and OpenSSL. From the repository root, start PostgreSQL and generate a local RSA key pair on the first run.
+
+```bash
+docker compose up -d postgres
+cd backend
+mkdir -p certs
+if [ ! -e certs/private.pem ] && [ ! -e certs/public.pem ]; then
+  openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out certs/private.pem
+  openssl pkey -in certs/private.pem -pubout -out certs/public.pem
+fi
+./mvnw spring-boot:run
+```
+
+Once PostgreSQL is ready and Liquibase has applied the migrations, open [Swagger UI](http://localhost:8080/swagger-ui.html) to explore the endpoints and request schemas. The OpenAPI document is available at [`/v3/api-docs`](http://localhost:8080/v3/api-docs).
+
+Keep private keys out of version control. To use an existing key pair, set `JWT_PRIVATE_KEY_PATH` and `JWT_PUBLIC_KEY_PATH` to Spring resource locations such as `file:/absolute/path/to/private.pem` and `file:/absolute/path/to/public.pem`.
+
+To stop PostgreSQL, run `docker compose down` from the repository root. The named volume retains local data.
+
+## Thesis
+
+Faculty of Computer Science and Artificial Intelligence, Częstochowa University of Technology (Politechnika Częstochowska).
+
+*Projekt i implementacja systemu informatycznego wspomagającego proces przeprowadzania audytu wewnętrznego w zakresie procedur finansowych w przedsiębiorstwie.*
+
+[MIT License](LICENSE)
