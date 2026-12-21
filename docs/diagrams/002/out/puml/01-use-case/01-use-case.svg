@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="2393px" preserveAspectRatio="none" style="width:1688px;height:2393px;background:#FEFEFE;" version="1.1" viewBox="0 0 1688 2393" width="1688px" zoomAndPan="magnify"><defs/><g><text fill="#163F58" font-family="DejaVu Sans" font-size="20" lengthAdjust="spacing" textLength="403" x="636.255" y="18.5645">01   /   Przypadki użycia systemu audytu</text><text fill="#497184" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="483" x="596.255" y="35.3481">Role i cele użytkowników  •  kolor bursztynowy oznacza zakres projektowany</text><!--MD5=[bf10f801e4a0ef474d373023a5ffccd8]
+cluster System audytu wewnętrznego--><rect fill="#F7FAFC" height="1747" rx="5" ry="5" style="stroke:#9CB6C7;stroke-width:1.5;" width="1131.51" x="551" y="316.2041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="242" x="995.755" y="331.1992">System audytu wewnętrznego</text><!--MD5=[d2dc5436d6f1caa7cf2192e1c29f5d2a]
+cluster Dostęp do systemu--><rect fill="#F7FAFC" height="241" rx="5" ry="5" style="stroke:#9CB6C7;stroke-width:1.5;" width="192.4" x="617.92" y="1507.2041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="153" x="637.62" y="1522.1992">Dostęp do systemu</text><!--MD5=[0736e11ead106a492c88d05216811f3b]
+cluster Administracja--><rect fill="#F7FAFC" height="267" rx="5" ry="5" style="stroke:#9CB6C7;stroke-width:1.5;" width="256.74" x="585.75" y="1772.2041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="106" x="661.12" y="1787.1992">Administracja</text><!--MD5=[874eaa34734bd66eaea6bbb1b3d8a82e]
+cluster Planowanie i nadzór--><rect fill="#F7FAFC" height="256" rx="5" ry="5" style="stroke:#9CB6C7;stroke-width:1.5;" width="1046.99" x="611.52" y="1227.2041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="159" x="1055.515" y="1242.1992">Planowanie i nadzór</text><!--MD5=[cdf588215314c29f19b72aa2a64c192f]
+cluster Realizacja audytu--><rect fill="#F7FAFC" height="447" rx="5" ry="5" style="stroke:#9CB6C7;stroke-width:1.5;" width="251.18" x="588.53" y="756.2041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="136" x="646.12" y="771.1992">Realizacja audytu</text><!--MD5=[ce11b20c6db5e6b2c0ce7ffb9c1a810c]
+cluster Niezgodności i działania naprawcze--><rect fill="#F7FAFC" height="373" rx="5" ry="5" style="stroke:#9CB6C7;stroke-width:1.5;" width="1075.07" x="575" y="359.2041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="280" x="972.535" y="374.1992">Niezgodności i działania naprawcze</text><!--MD5=[7356838e22b9b9a668209ad007e29a4a]
+cluster Raportowanie--><rect fill="#F7FAFC" height="93" rx="5" ry="5" style="stroke:#9CB6C7;stroke-width:1.5;" width="216.67" x="1118.13" y="1109.2041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="109" x="1171.965" y="1124.1992">Raportowanie</text><!--MD5=[9eecb807d8a7c1ba44cb916f191401d3]
+entity Guest--><ellipse cx="57" cy="52.4141" fill="#E3F4F0" rx="8" ry="8" style="stroke:#22796E;stroke-width:1.5;"/><path d="M57,60.4141 L57,87.4141 M44,68.4141 L70,68.4141 M57,87.4141 L44,102.4141 M57,87.4141 L70,102.4141 " fill="none" style="stroke:#22796E;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="78" x="6" y="117.9092">Użytkownik</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="102" x="6" y="134.2061">niezalogowany</text><!--MD5=[41c1a3e1f14c612cf337810c9d4f97ee]
+entity Member--><ellipse cx="714.12" cy="191.4141" fill="#E3F4F0" rx="8" ry="8" style="stroke:#22796E;stroke-width:1.5;"/><path d="M714.12,199.4141 L714.12,226.4141 M701.12,207.4141 L727.12,207.4141 M714.12,226.4141 L701.12,241.4141 M714.12,226.4141 L727.12,241.4141 " fill="none" style="stroke:#22796E;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="78" x="673.62" y="256.9092">Użytkownik</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="81" x="673.62" y="273.2061">zalogowany</text><!--MD5=[770389ab9df153645bc6ef28055eb2b5]
+entity A--><ellipse cx="57" cy="191.4141" fill="#E3F4F0" rx="8" ry="8" style="stroke:#22796E;stroke-width:1.5;"/><path d="M57,199.4141 L57,226.4141 M44,207.4141 L70,207.4141 M57,226.4141 L44,241.4141 M57,226.4141 L70,241.4141 " fill="none" style="stroke:#22796E;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="91" x="11.5" y="256.9092">Administrator</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="45" x="11.5" y="273.2061">ADMIN</text><!--MD5=[c72e14692f063a08d1023b5b76acc947]
+entity M--><ellipse cx="439.5" cy="69.4141" fill="#E3F4F0" rx="8" ry="8" style="stroke:#22796E;stroke-width:1.5;"/><path d="M439.5,77.4141 L439.5,104.4141 M426.5,85.4141 L452.5,85.4141 M439.5,104.4141 L426.5,119.4141 M439.5,104.4141 L452.5,119.4141 " fill="none" style="stroke:#22796E;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="121" x="379" y="134.9092">Menedżer audytu</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="70" x="379" y="151.2061">MANAGER</text><!--MD5=[ca4fca654d8994778fee589c6b3ae58e]
+entity R--><ellipse cx="714.12" cy="52.4141" fill="#E3F4F0" rx="8" ry="8" style="stroke:#22796E;stroke-width:1.5;"/><path d="M714.12,60.4141 L714.12,87.4141 M701.12,68.4141 L727.12,68.4141 M714.12,87.4141 L701.12,102.4141 M714.12,87.4141 L727.12,102.4141 " fill="none" style="stroke:#22796E;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="53" x="682.62" y="117.9092">Audytor</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="63" x="682.62" y="134.2061">AUDITOR</text><!--MD5=[68f82070d0aec4ff4b64d9b1102926da]
+entity E--><ellipse cx="1226.46" cy="191.4141" fill="#E3F4F0" rx="8" ry="8" style="stroke:#22796E;stroke-width:1.5;"/><path d="M1226.46,199.4141 L1226.46,226.4141 M1213.46,207.4141 L1239.46,207.4141 M1226.46,226.4141 L1213.46,241.4141 M1226.46,226.4141 L1239.46,241.4141 " fill="none" style="stroke:#22796E;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="156" x="1148.46" y="256.9092">Pracownik audytowany</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="60" x="1148.46" y="273.2061">AUDITEE</text><!--MD5=[2221b6e37e438b3d425eecb06c09d468]
+entity Boss--><ellipse cx="243.5" cy="207.5641" fill="#E3F4F0" rx="8" ry="8" style="stroke:#22796E;stroke-width:1.5;"/><path d="M243.5,215.5641 L243.5,242.5641 M230.5,223.5641 L256.5,223.5641 M243.5,242.5641 L230.5,257.5641 M243.5,242.5641 L256.5,257.5641 " fill="none" style="stroke:#22796E;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="133" x="177" y="273.0592">Osoba nadzorująca</text><!--MD5=[b827d33a3c445a26e0c61e12be7c0cb3]
+entity Team--><ellipse cx="439.5" cy="207.5641" fill="#E3F4F0" rx="8" ry="8" style="stroke:#22796E;stroke-width:1.5;"/><path d="M439.5,215.5641 L439.5,242.5641 M426.5,223.5641 L452.5,223.5641 M439.5,242.5641 L426.5,257.5641 M439.5,242.5641 L452.5,257.5641 " fill="none" style="stroke:#22796E;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="99" x="390" y="273.0592">Zespół audytu</text><ellipse cx="714.1163" cy="1639.2033" fill="#EAF3FA" rx="80.1963" ry="18.4393" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="119" x="653.0239" y="1642.562">Rejestracja konta</text><ellipse cx="714.1225" cy="1717.2026" fill="#EAF3FA" rx="63.3925" ry="15.0785" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="74" x="674.1225" y="1720.9501">Logowanie</text><ellipse cx="714.1204" cy="1559.2041" fill="#EAF3FA" rx="73.4504" ry="17.0901" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="102" x="660.1204" y="1562.9517">Podgląd profilu</text><ellipse cx="714.1217" cy="1832.2084" fill="#EAF3FA" rx="112.3717" ry="24.8743" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="191" x="618.6217" y="1835.0551">Aktywacja i blokowanie kont</text><ellipse cx="714.1235" cy="1919.2088" fill="#EAF3FA" rx="79.3735" ry="18.2747" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="117" x="653.7176" y="1922.6589">Przypisywanie ról</text><ellipse cx="714.1196" cy="2002.204" fill="#EAF3FA" rx="90.9996" ry="20.5999" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="144" x="642.1196" y="2005.0507">Zarządzanie działami</text><ellipse cx="714.1163" cy="1281.1993" fill="#EAF3FA" rx="84.4263" ry="19.2853" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="129" x="649.495" y="1284.0879">Planowanie audytu</text><ellipse cx="1226.4629" cy="1305.2086" fill="#EAF3FA" rx="93.2229" ry="21.0446" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="149" x="1151.9629" y="1308.0553">Wybór prowadzącego</text><ellipse cx="1546.5995" cy="1348.206" fill="#EAF3FA" rx="95.9095" ry="21.5819" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="155" x="1469.0995" y="1351.0526">Kontrola niezależności</text><ellipse cx="1226.4629" cy="1392.2086" fill="#EAF3FA" rx="93.2229" ry="21.0446" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="149" x="1151.9629" y="1395.0553">Zatwierdzenie audytu</text><ellipse cx="714.1198" cy="1364.204" fill="#EAF3FA" rx="86.5998" ry="19.72" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="134" x="647.1198" y="1367.0507">Zwrot do poprawek</text><ellipse cx="714.1198" cy="1447.204" fill="#EAF3FA" rx="86.5998" ry="19.72" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="134" x="647.1198" y="1450.0507">Archiwizacja audytu</text><ellipse cx="714.1235" cy="1163.2028" fill="#EAF3FA" rx="109.5935" ry="24.3187" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="185" x="621.6235" y="1166.0494">Przegląd audytu i procedur</text><ellipse cx="714.1228" cy="989.2086" fill="#EAF3FA" rx="89.6728" ry="20.3346" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="141" x="643.6228" y="992.0553">Rozpoczęcie audytu</text><ellipse cx="714.1193" cy="1074.2079" fill="#EAF3FA" rx="93.6693" ry="21.1339" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="150" x="639.1193" y="1077.0546">Weryfikacja procedury</text><ellipse cx="714.1176" cy="901.1996" fill="#EAF3FA" rx="106.8276" ry="23.7655" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="179" x="624.6176" y="904.0463">Przekazanie do przeglądu</text><ellipse cx="714.1204" cy="812.2061" fill="#EAF3FA" rx="95.4604" ry="21.4921" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="154" x="637.1204" y="815.0528">Przegląd historii zmian</text><ellipse cx="714.1151" cy="515.1991" fill="#FFF0CE" rx="104.0751" ry="23.215" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="173" x="627.6151" y="518.0458">Rejestracja niezgodności</text><ellipse cx="1226.4571" cy="515.1995" fill="#FFF0CE" rx="92.7771" ry="20.9554" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="148" x="1152.4571" y="518.0462">Przydzielenie zadania</text><ellipse cx="714.1205" cy="421.2082" fill="#FFF0CE" rx="123.1205" ry="27.0241" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="214" x="607.1205" y="424.0548">Zgłoszenie wykonania naprawy</text><ellipse cx="1226.4628" cy="420.2066" fill="#FFF0CE" rx="87.9128" ry="19.9826" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="137" x="1157.9628" y="423.0533">Dołączenie dowodu</text><ellipse cx="1546.6044" cy="420.2089" fill="#FFF0CE" rx="87.4744" ry="19.8949" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="136" x="1478.6044" y="423.0556">Obliczenie SHA-256</text><ellipse cx="714.1242" cy="608.2029" fill="#FFF0CE" rx="117.4942" ry="25.8988" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="202" x="613.1242" y="611.0496">Ocena skuteczności naprawy</text><ellipse cx="714.1155" cy="697.2032" fill="#FFF0CE" rx="81.4455" ry="18.6891" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="122" x="651.9809" y="700.423">Akceptacja ryzyka</text><ellipse cx="1226.4618" cy="1165.2004" fill="#FFF0CE" rx="92.3318" ry="20.8664" style="stroke:#386482;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="147" x="1152.9618" y="1168.0471">Pobranie raportu PDF</text><!--MD5=[0cd5d6c9ec913da935f59ec67595d310]
+link A to Boss--><path d="M102.66,231.1441 C118.52,231.8341 136.96,232.6341 155.15,233.4241 " fill="none" id="A-to-Boss" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="none" points="155.42,226.4241,175.1,234.2841,154.81,240.4141,155.42,226.4241" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[05e84ecd8f0c8911b0bc3624699f0dc1]
+reverse link Boss to M--><path d="M321.37,185.7041 C340.46,172.9041 360.65,159.3741 378.78,147.2241 " fill="none" id="Boss-backto-M" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="none" points="325.27,191.5141,304.75,196.8341,317.47,179.8841,325.27,191.5141" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[48b45b9c63835aede2a503ced86b3ac3]
+link Boss to Team--><path d="M310.45,237.2041 C329.08,237.2041 349.42,237.2041 368.3,237.2041 " fill="none" id="Boss-to-Team" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="none" points="368.07,230.2041,388.07,237.2041,368.07,244.2041,368.07,230.2041" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[a7a8ee9ed7fdce8d8cc38e02748b1acb]
+reverse link Team to R--><path d="M504.64,185.1741 C517,176.2741 530.11,167.5441 543,160.2041 C589.22,133.9141 647.28,112.2141 682.23,100.2541 " fill="none" id="Team-backto-R" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="none" points="509.2,190.4941,488.99,196.8441,500.83,179.2741,509.2,190.4941" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[b938f8ad29e0864fee81d6f4c4b9e3f8]
+link Team to Member--><path d="M489.24,235.7741 C534.69,234.4441 602.67,232.4541 651.79,231.0041 " fill="none" id="Team-to-Member" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="none" points="651.51,224.0141,671.7,230.4241,651.92,238.0041,651.51,224.0141" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[852996ddf01099aa03f747cec6559237]
+reverse link Member to E--><path d="M776.23,229.2041 C869.33,229.2041 1046.58,229.2041 1148.39,229.2041 " fill="none" id="Member-backto-E" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="none" points="776.26,236.2041,756.26,229.2041,776.26,222.2041,776.26,236.2041" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[3c3c365245958d44031876055a0b81df]
+link Guest to Reg--><path d="M95.67,137.6241 C100.32,144.9141 104.61,152.5641 108,160.2041 C338.44,680.8241 122.23,904.0741 379,1412.2041 C428.71,1510.5741 448.6,1541.3241 543,1598.2041 C572.27,1615.8441 608.67,1625.9041 640.28,1631.6341 " fill="none" id="Guest-Reg" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[7dd7dc18f923bf8e2ea064a8145ae95c]
+link Guest to Login--><path d="M97.22,137.9841 C101.51,145.1041 105.3,152.6141 108,160.2041 C272.57,623.4741 24.74,796.7541 177,1264.2041 C228.74,1423.0541 259.19,1464.7841 379,1581.2041 C439.9,1640.3841 464.12,1647.7741 543,1679.2041 C580.25,1694.0541 624.51,1703.7141 658.55,1709.5741 " fill="none" id="Guest-Login" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[7f4a88debb606fee7860b531817f9ed4]
+link Member to Me--><path d="M673.15,249.6941 C625.57,276.1841 549.97,327.3541 521.5,397.2041 C499.13,452.1041 499.13,1409.3141 521.5,1464.2041 C542.33,1515.3141 603.45,1539.0841 651.32,1550.0341 " fill="none" id="Member-Me" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[58ea7742420a2659cfcd6456c27c66bc]
+link Member to View--><path d="M673.15,249.6941 C625.57,276.1841 549.97,327.3541 521.5,397.2041 C506.87,433.1241 506.87,1059.2941 521.5,1095.2041 C535.75,1130.1841 571.48,1147.8241 608.35,1156.5041 " fill="none" id="Member-View" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[1f7a93095b072312f2be4fd02b900e06]
+link A to Active--><path d="M58.88,276.7441 C63.8,530.1541 89.52,1712.6441 142,1768.2041 C269.6,1903.3041 513.83,1875.7041 637.45,1850.6341 " fill="none" id="A-Active" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[fd7580d62b9cc9e5156820e2455c2f1c]
+link A to Roles--><path d="M58.54,276.9441 C61.4,504.7141 77.31,1482.1541 142,1779.2041 C151.04,1820.7441 143.05,1842.6341 177,1868.2041 C319.84,1975.7741 548.47,1951.0841 654.99,1931.7141 " fill="none" id="A-Roles" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[928aafe0dc6bd990a3acc0cfe6f42e55]
+link A to Dept--><path d="M59.38,276.9041 C66.17,505.5641 97.53,1491.1241 142,1795.2041 C151.59,1860.8041 127.36,1896.2641 177,1940.2041 C308.38,2056.4941 534.39,2035.8341 646.32,2016.3541 " fill="none" id="A-Dept" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[19231fd0ff0a4304b937222ca1f8990e]
+link Boss to Plan--><path d="M245.43,276.4641 C250.89,419.5741 288.19,919.8641 543,1206.2041 C571.32,1238.0341 615.67,1256.9841 651.98,1267.8641 " fill="none" id="Boss-Plan" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[5904ad9f72811d25b830b7ead502ff3c]
+link Boss to Approve--><path d="M243.97,276.5841 C241.55,525.5741 242.46,1878.5541 543,2117.2041 C738.55,2272.4841 933.07,2224.5941 1099.24,2038.2041 C1184.98,1942.0341 1217.61,1514.0541 1224.17,1413.4341 " fill="none" id="Boss-Approve" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[6cdc2a40a8e6b0f095120b993d7beb9e]
+link Boss to Back--><path d="M246.86,276.7541 C256.65,432.6441 297.53,1003.8241 379,1163.2041 C425.21,1253.6041 454.2,1273.0041 543,1322.2041 C572,1338.2841 607.15,1348.2841 637.95,1354.4641 " fill="none" id="Boss-Back" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[e2b5bf54123b7d89ae8068c46af328ad]
+link Boss to Archive--><path d="M244.83,276.7741 C246.93,449.2341 262.62,1134.3941 379,1308.2041 C435.8,1393.0441 555.12,1426.1841 634.7,1439.0741 " fill="none" id="Boss-Archive" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[2092d0b3882c66d8c2ac603b6ac7c981]
+link Plan to Lead--><path d="M797.4,1285.0741 C887.75,1289.3241 1032.7,1296.1441 1128.5,1300.6441 " fill="none" id="Plan-to-Lead" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="1133.23,1300.8741,1124.4221,1296.4672,1128.2352,1300.6457,1124.0567,1304.4589,1133.23,1300.8741" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="61" x="954.74" y="1285.041">«include»</text><!--MD5=[02837fdd9b9ce02da85c24d62c43fdb4]
+link Lead to Sod--><path d="M1307.33,1316.0041 C1352.95,1322.1741 1410.25,1329.9141 1457.22,1336.2641 " fill="none" id="Lead-to-Sod" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="1461.98,1336.9041,1453.5983,1331.7323,1457.0252,1336.233,1452.5246,1339.6599,1461.98,1336.9041" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="61" x="1354.69" y="1318.921">«include»</text><!--MD5=[a276358e8e44c774109d09836e134efa]
+link Approve to Sod--><path d="M1306.92,1381.2141 C1352.72,1374.8841 1410.37,1366.9141 1457.54,1360.3841 " fill="none" id="Approve-to-Sod" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="1462.33,1359.7241,1452.8668,1356.995,1457.3772,1360.4092,1453.963,1364.9195,1462.33,1359.7241" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="61" x="1354.69" y="1362.331">«include»</text><!--MD5=[a5a15c3996410dc14946126236886bf1]
+link Team to Start--><path d="M440.61,276.4941 C441.81,410.5941 452.7,847.5241 543,947.2041 C563.73,970.0941 594.77,981.4341 624.67,986.7841 " fill="none" id="Team-Start" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[b3a0f1c9ec69ff7e53e4f4a18dbf2bd3]
+link Team to Check--><path d="M439.96,276.5141 C438.81,420.6541 442.33,917.7641 543,1031.2041 C562.82,1053.5341 592.39,1065.0741 621.35,1070.8041 " fill="none" id="Team-Check" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[ead182b0c7267a4227575028ca244eeb]
+link Team to History--><path d="M444.02,276.7341 C454.07,381.6041 485.88,663.7641 543,735.2041 C568.2,766.7341 609.13,785.8041 644.52,797.0841 " fill="none" id="Team-History" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[6db52c45ba869f9d9beaad6df9ec4b95]
+link Team to Submit--><path d="M441.64,276.8241 C445.98,399.4041 465.37,769.4241 543,855.2041 C561.07,875.1741 586.81,886.8441 612.83,893.5741 " fill="none" id="Team-Submit" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[14aa1c4aad58924c22b3e3da4c21a999]
+link Team to Finding--><path d="M446.96,276.4441 C457.61,328.4841 483.89,419.6541 543,470.2041 C564.13,488.2741 591.73,499.1841 618.54,505.7441 " fill="none" id="Team-Finding" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[cfbe537c502e92ea1fcb75393f970601]
+link Team to Review--><path d="M441.5,276.6441 C445.41,344.4041 463.33,483.0641 543,560.2041 C561.19,577.8241 585.32,589.0641 609.68,596.2141 " fill="none" id="Team-Review" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[b357e450362d226f83c5c81a3778a49a]
+link Boss to Risk--><path d="M260.96,276.7441 C298.04,360.7041 396.46,557.2141 543,656.2041 C570.69,674.9141 606,685.1141 637.26,690.6641 " fill="none" id="Boss-Risk" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[89ec45299244736a59508dbdf276bf23]
+link E to Fix--><path d="M1148.2,258.2741 C1046.89,296.3941 871.12,362.5141 777.7,397.6641 " fill="none" id="E-Fix" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[e8ad1e19238f4bcb7a6bb18b7e0dbbd8]
+link E to File--><path d="M1226.46,276.9241 C1226.46,317.9741 1226.46,359.0141 1226.46,400.0641 " fill="none" id="E-File" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[053b65bbe53721b9f380b915b8002e69]
+reverse link Finding to Assign--><path d="M824.68,515.2041 C916.72,515.2041 1046.76,515.2041 1133.48,515.2041 " fill="none" id="Finding-backto-Assign" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="819.91,515.2041,828.91,519.2041,824.91,515.2041,828.91,511.2041,819.91,515.2041" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="60" x="955.24" y="496.271">«extend»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="138" x="916.24" y="511.4038">[wybrano wykonawcę]</text><!--MD5=[a276eb3a9aa24ff70461585a4dcf6fd8]
+reverse link Fix to File--><path d="M843.98,420.9541 C936.03,420.7741 1057.41,420.5341 1138.28,420.3841 " fill="none" id="Fix-backto-File" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="839.2,420.9641,848.2,424.9641,844.2,420.9641,848.2,416.9641,839.2,420.9641" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="60" x="955.24" y="401.541">«extend»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="99" x="935.74" y="416.6738">[załączono plik]</text><!--MD5=[e9133815bd63332696906d0f24664ddb]
+link File to Hash--><path d="M1314.82,420.2041 C1357.51,420.2041 1408.91,420.2041 1452.36,420.2041 " fill="none" id="File-to-Hash" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="1457.2,420.2041,1448.2,416.2041,1452.2,420.2041,1448.2,424.2041,1457.2,420.2041" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="61" x="1354.69" y="416.271">«include»</text><!--MD5=[60cbc3c8bd1ee52e2e18045b9a32ccb0]
+link Team to PDF--><path d="M443.82,276.7541 C457.68,443.3641 511.25,1104.6041 535,1649.2041 C535.48,1660.1141 535.2,2034.5641 543,2042.2041 C640.61,2137.8541 735.81,2116.5341 850.49,2042.2041 C1077.67,1894.9741 1036.8,1749.6241 1099.24,1486.2041 C1105.47,1459.9141 1096.93,1266.7941 1110.13,1243.2041 C1125.37,1216.0041 1154.53,1196.4041 1179.72,1183.6641 " fill="none" id="Team-PDF" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[b6bf7fdc7d60834ac0d3fbce24a9ad0b]
+reverse link View to PDF--><path d="M830.25,1163.6641 C922.04,1164.0241 1048.86,1164.5141 1133.84,1164.8541 " fill="none" id="View-backto-PDF" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="825.49,1163.6441,834.467,1167.6954,830.4899,1163.6726,834.5127,1159.6956,825.49,1163.6441" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="60" x="955.24" y="1144.921">«extend»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="226" x="872.24" y="1160.0538">[wybrano eksport po zatwierdzeniu]</text><rect fill="#DDDDDD" height="91.4844" rx="5" ry="5" style="stroke:#000000;stroke-width:1.0;" width="507" x="583.755" y="2286.4841"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="423" x="589.755" y="2304.4792">Osoba nadzorująca i zespół audytu grupują role na diagramie.</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="475" x="589.755" y="2320.7761">Weryfikacja procedur i edycja ustaleń wymagają roli ADMIN, MANAGER</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="287" x="589.755" y="2337.0729">lub funkcji prowadzącego z rolą AUDITOR.</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="495" x="589.755" y="2353.3698">Przekazanie do przeglądu wymaga roli ADMIN lub funkcji prowadzącego.</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="401" x="589.755" y="2369.6667">AUDITEE bez innych ról widzi tylko audyty własnego działu.</text><!--MD5=[7d917aaf2ed569fdd87b7e0301c12175]
+@startuml 01-use-case
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 01   /   Przypadki użycia systemu audytu\n<size:13><color:#497184>Role i cele użytkowników  •  kolor bursztynowy oznacza zakres projektowany</color></size>
+left to right direction
+skinparam nodesep 44
+skinparam ranksep 68
+together {
+actor "Użytkownik\nniezalogowany" as Guest
+actor "Użytkownik\nzalogowany" as Member
+actor "Administrator\nADMIN" as A
+actor "Menedżer audytu\nMANAGER" as M
+actor "Audytor\nAUDITOR" as R
+actor "Pracownik audytowany\nAUDITEE" as E
+actor "Osoba nadzorująca" as Boss
+actor "Zespół audytu" as Team
+}
+A -down-|> Boss
+M -up-|> Boss
+Boss -down-|> Team
+R -up-|> Team
+Team -down-|> Member
+E -up-|> Member
+rectangle "System audytu wewnętrznego" {
+ package "Dostęp do systemu" {
+  usecase "Rejestracja konta" as Reg
+  usecase "Logowanie" as Login
+  usecase "Podgląd profilu" as Me
+ }
+ package "Administracja" {
+  usecase "Aktywacja i blokowanie kont" as Active
+  usecase "Przypisywanie ról" as Roles
+  usecase "Zarządzanie działami" as Dept
+ }
+ package "Planowanie i nadzór" {
+  usecase "Planowanie audytu" as Plan
+  usecase "Wybór prowadzącego" as Lead
+  usecase "Kontrola niezależności" as Sod
+  usecase "Zatwierdzenie audytu" as Approve
+  usecase "Zwrot do poprawek" as Back
+  usecase "Archiwizacja audytu" as Archive
+ }
+ package "Realizacja audytu" {
+  usecase "Przegląd audytu i procedur" as View
+  usecase "Rozpoczęcie audytu" as Start
+  usecase "Weryfikacja procedury" as Check
+  usecase "Przekazanie do przeglądu" as Submit
+  usecase "Przegląd historii zmian" as History
+ }
+ package "Niezgodności i działania naprawcze" {
+  usecase "Rejestracja niezgodności" as Finding #FFF0CE
+  usecase "Przydzielenie zadania" as Assign #FFF0CE
+  usecase "Zgłoszenie wykonania naprawy" as Fix #FFF0CE
+  usecase "Dołączenie dowodu" as File #FFF0CE
+  usecase "Obliczenie SHA-256" as Hash #FFF0CE
+  usecase "Ocena skuteczności naprawy" as Review #FFF0CE
+  usecase "Akceptacja ryzyka" as Risk #FFF0CE
+ }
+ package "Raportowanie" {
+  usecase "Pobranie raportu PDF" as PDF #FFF0CE
+ }
+}
+Guest -right- Reg
+Guest -right- Login
+Member -right- Me
+Member -right- View
+A -right- Active
+A -right- Roles
+A -right- Dept
+Boss -right- Plan
+Boss -right- Approve
+Boss -right- Back
+Boss -right- Archive
+Plan ..> Lead : <<include>>
+Lead ..> Sod : <<include>>
+Approve ..> Sod : <<include>>
+Team -right- Start
+Team -right- Check
+Team -right- History
+Team -right- Submit
+Team -right- Finding
+Team -right- Review
+Boss -right- Risk
+E -right- Fix
+E -right- File
+Finding <.. Assign : <<extend>>\n[wybrano wykonawcę]
+Fix <.. File : <<extend>>\n[załączono plik]
+File ..> Hash : <<include>>
+Team -right- PDF
+View <.. PDF : <<extend>>\n[wybrano eksport po zatwierdzeniu]
+legend bottom
+  Osoba nadzorująca i zespół audytu grupują role na diagramie.
+  Weryfikacja procedur i edycja ustaleń wymagają roli ADMIN, MANAGER
+  lub funkcji prowadzącego z rolą AUDITOR.
+  Przekazanie do przeglądu wymaga roli ADMIN lub funkcji prowadzącego.
+  AUDITEE bez innych ról widzi tylko audyty własnego działu.
+endlegend
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 11:25:05 CET 2021)
+(MIT source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>

@@ -1,0 +1,135 @@
+@startuml 07-sequence-approve-audit
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 07   /   Zatwierdzenie audytu i rozdział obowiązków\n<size:13><color:#497184>POST /api/audits/{id}/approve  •  obsługa wyjątków, zapis i historia rewizji</color></size>
+hide footbox
+autonumber "<b>00</b>"
+skinparam sequenceMessageAlign center
+skinparam participantPadding 14
+skinparam responseMessageBelowArrow false
+
+actor "Osoba\nnadzorująca" as U
+boundary "Klient HTTP" as C
+participant "Spring Security" as Sec
+control AuditController as API
+participant "Transakcja\nSpring" as Tx
+control AuditService as S
+entity AuditRepository as AR
+entity UserRepository as UR
+participant "Hibernate\n+ Envers" as ORM
+database PostgreSQL as DB
+control GlobalExceptionHandler as H
+U -> C : Zatwierdź audyt
+C -> Sec : POST /api/audits/{id}/approve + JWT
+Sec -> Sec : sprawdź JWT i uprawnienia metody
+break Brak poprawnego tokenu lub roli ADMIN / MANAGER
+ Sec --> C : 401 lub 403
+end
+Sec -> API : approveAudit(id, auth)
+API -> Tx : approveAudit(id, auth)
+activate Tx
+Tx -> S : rozpocznij wywołanie transakcyjne
+activate S
+S -> AR : findWithDetailsById(id)
+AR -> ORM : pobierz audyt z relacjami
+ORM -> DB : SELECT
+DB --> ORM : dane lub brak wiersza
+ORM --> AR : wynik
+AR --> S : Optional<Audit>
+opt Audyt istnieje
+ S -> S : sprawdź rolę, różnicę względem\nleadAuditor oraz status REVIEW
+ opt Wstępne warunki spełnione
+  S -> UR : findByEmail(auth.getName())
+  UR --> S : Optional<User>
+  S -> S : sprawdź aktywność i dział zatwierdzającego
+ end
+end
+alt Brak danych, nieaktywne konto lub naruszenie reguł
+ S --> Tx : wyjątek
+ Tx -> Tx : rollback
+ Tx --> API : propagacja wyjątku
+ API --> H : obsługa przez Spring MVC
+ alt Brak audytu lub użytkownika
+  H --> C : 404 • EntityNotFoundException
+ else Konto nieaktywne lub brak uprawnień
+  H --> C : 403 • AccessDeniedException
+ else Własny audyt, własny dział lub stan inny niż REVIEW
+  H --> C : 409 • BusinessRuleViolationException
+ end
+else Zatwierdzenie dozwolone
+ S -> S : approver := user, status := COMPLETED\nactualEndDate := LocalDate.now()
+ S -> AR : saveAndFlush(audit)
+ AR -> ORM : flush()
+ ORM -> DB : UPDATE audits z kontrolą version
+ DB --> ORM : wynik aktualizacji
+ ORM --> AR : zaktualizowany obiekt
+ AR --> S : Audit
+ S -> S : auditMapper.toResponse(saved)
+ S --> Tx : AuditResponse
+ deactivate S
+ Tx -> ORM : zakończ transakcję
+ ORM -> ORM : CustomRevisionListener.newRevision()\nautor z SecurityContext
+ ORM -> DB : INSERT revinfo oraz audits_aud
+ ORM -> DB : COMMIT
+ DB --> ORM : potwierdzenie
+ ORM --> Tx : transakcja zatwierdzona
+ Tx --> API : AuditResponse
+ deactivate Tx
+ API --> C : 200 OK • AuditResponse
+ C --> U : Pokaż zatwierdzony audyt
+end
+note over Tx,DB
+  Konflikt wersji podczas zapisu powoduje wycofanie transakcji i odpowiedź 409.
+  Generowanie PDF jest osobnym scenariuszem projektowym.
+end note
+@enduml

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="940px" preserveAspectRatio="none" style="width:1052px;height:940px;background:#FEFEFE;" version="1.1" viewBox="0 0 1052 940" width="1052px" zoomAndPan="magnify"><defs/><g><text fill="#163F58" font-family="DejaVu Sans" font-size="20" lengthAdjust="spacing" textLength="245" x="397" y="18.5645">03   /   Cykl życia audytu</text><text fill="#497184" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="456" x="291.5" y="35.3481">Audit.status  •  zdarzenia AuditService i czynności uczestników procesu</text><ellipse cx="516" cy="54.4141" fill="#000000" rx="10" ry="10" style="stroke:none;stroke-width:1.0;"/><g id="PLANNED"><rect fill="#E3F4F0" height="85.1875" rx="12.5" ry="12.5" style="stroke:#22796E;stroke-width:1.5;" width="316" x="358" y="156.4141"/><line style="stroke:#22796E;stroke-width:1.5;" x1="358" x2="674" y1="182.7109" y2="182.7109"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="65" x="483.5" y="174.4092">PLANNED</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="181" x="363" y="200.7061">entry / status := PLANNED</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="296" x="363" y="217.0029">do / planowanie terminów i dobór procedur</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="210" x="363" y="233.2998">exit / actualStartDate := dzisiaj</text></g><g id="IN_PROGRESS"><rect fill="#E3F4F0" height="85.1875" rx="12.5" ry="12.5" style="stroke:#22796E;stroke-width:1.5;" width="329" x="351.5" y="333.6041"/><line style="stroke:#22796E;stroke-width:1.5;" x1="351.5" x2="680.5" y1="359.9009" y2="359.9009"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="98" x="467" y="351.5992">IN_PROGRESS</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="214" x="356.5" y="377.8961">entry / status := IN_PROGRESS</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="309" x="356.5" y="394.1929">do / weryfikacja procedur i rejestracja ustaleń</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="302" x="356.5" y="410.4898">exit / zakończenie bieżącej rundy weryfikacji</text></g><g id="REVIEW"><rect fill="#E3F4F0" height="85.1875" rx="12.5" ry="12.5" style="stroke:#22796E;stroke-width:1.5;" width="328" x="353" y="525.7841"/><line style="stroke:#22796E;stroke-width:1.5;" x1="353" x2="681" y1="552.0809" y2="552.0809"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="53" x="490.5" y="543.7792">REVIEW</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="169" x="358" y="570.0761">entry / status := REVIEW</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="308" x="358" y="586.3729">do / ocena ustaleń przez osobę nadzorującą</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="198" x="358" y="602.6698">exit / zakończenie przeglądu</text></g><g id="COMPLETED"><rect fill="#E3F4F0" height="85.1875" rx="12.5" ry="12.5" style="stroke:#22796E;stroke-width:1.5;" width="399" x="317.5" y="702.9741"/><line style="stroke:#22796E;stroke-width:1.5;" x1="317.5" x2="716.5" y1="729.2709" y2="729.2709"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="87" x="473.5" y="720.9692">COMPLETED</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="379" x="322.5" y="747.2661">entry / status := COMPLETED, actualEndDate := dzisiaj</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="304" x="322.5" y="763.5629">do / udostępnianie zatwierdzonych wyników</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="213" x="322.5" y="779.8598">exit / przekazanie do archiwum</text></g><g id="ARCHIVED"><rect fill="#E3F4F0" height="68.8906" rx="12.5" ry="12.5" style="stroke:#22796E;stroke-width:1.5;" width="315" x="359.5" y="865.1641"/><line style="stroke:#22796E;stroke-width:1.5;" x1="359.5" x2="674.5" y1="891.4609" y2="891.4609"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="71" x="481.5" y="883.1592">ARCHIVED</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="187" x="364.5" y="909.4561">entry / status := ARCHIVED</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="295" x="364.5" y="925.7529">do / udostępnianie historii w trybie odczytu</text></g><path d="M715,351.7541 L715,372.1941 L680.94,376.1941 L715,380.1941 L715,400.6447 A5,5 0 0 0 720,405.6447 L1040,405.6447 A5,5 0 0 0 1045,400.6447 L1045,356.7541 L1035,346.7541 L720,346.7541 A5,5 0 0 0 715,351.7541 " fill="#FFF3D9" style="stroke:#B58232;stroke-width:1.0;"/><path d="M1035,346.7541 L1035,354.2541 A2.5,2.5 0 0 0 1037.5,356.7541 L1045,356.7541 L1035,346.7541 " fill="#FFF3D9" style="stroke:#B58232;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="309" x="721" y="364.7492">Powrót z REVIEW zachowuje actualStartDate.</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="280" x="721" y="381.0461">Serwis nie wymaga procedur przy starcie</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="297" x="721" y="397.3429">ani ich pełnej weryfikacji przed przeglądem.</text><path d="M6,535.7841 L6,600.9716 A5,5 0 0 0 11,605.9716 L313,605.9716 A5,5 0 0 0 318,600.9716 L318,572.3841 L352.88,568.3841 L318,564.3841 L318,540.7841 L308,530.7841 L11,530.7841 A5,5 0 0 0 6,535.7841 " fill="#FFF3D9" style="stroke:#B58232;stroke-width:1.0;"/><path d="M308,530.7841 L308,538.2841 A2.5,2.5 0 0 0 310.5,540.7841 L318,540.7841 L308,530.7841 " fill="#FFF3D9" style="stroke:#B58232;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="269" x="12" y="548.7792">Zatwierdzający ma aktywne konto i rolę</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="291" x="12" y="565.0761">ADMIN lub MANAGER. Nie może prowadzić</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="273" x="12" y="581.3729">audytu ani należeć do badanego działu.</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="251" x="12" y="597.6698">Odmowa pozostawia status REVIEW.</text><!--MD5=[94110d306b593b32c99484ffa77962c5]
+link *start to PLANNED--><path d="M516,64.7741 C516,81.7741 516,118.8441 516,149.5641 " fill="none" id="*start-to-PLANNED" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="516,154.5041,520,145.5041,516,149.5041,512,145.5041,516,154.5041" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="233" x="593.5" y="107.481">createAudit() [ADMIN lub MANAGER]</text><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="386" x="517" y="122.6138">/ nadaj referenceCode i sprawdź niezależność prowadzącego</text><!--MD5=[cef4e6fce993d41a83c55cfe4f3c3d8d]
+link PLANNED to IN_PROGRESS--><path d="M516,241.9641 C516,267.5541 516,300.3441 516,326.9841 " fill="none" id="PLANNED-to-IN_PROGRESS" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="516,331.7541,520,322.7541,516,326.7541,512,322.7541,516,331.7541" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="73" x="594.5" y="284.671">startAudit()</text><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="228" x="517" y="299.8038">[ADMIN, MANAGER lub prowadzący]</text><!--MD5=[79eeb544b3ad7c09d14289ff36027f75]
+link IN_PROGRESS to REVIEW--><path d="M438.97,419.1241 C429.33,427.6441 420.82,437.5241 415,448.7841 C405.41,467.3441 405.37,477.2541 415,495.7841 C419.97,505.3441 426.86,513.8941 434.74,521.4641 " fill="none" id="IN_PROGRESS-to-REVIEW" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="438.1,524.5441,434.178,515.5098,434.4178,521.1616,428.766,521.4013,438.1,524.5441" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="117" x="435" y="469.351">submitForReview()</text><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="155" x="416" y="484.4838">[ADMIN lub prowadzący]</text><!--MD5=[9378cb0b938734f5cd50b05263854539]
+link REVIEW to IN_PROGRESS--><path d="M559.44,525.3341 C566.23,516.2741 572.25,506.2441 576,495.7841 C583.06,476.1241 583.14,468.4241 576,448.7841 C572.89,440.2441 568.27,432.0041 562.94,424.3541 " fill="none" id="REVIEW-to-IN_PROGRESS" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="560.04,420.3741,562.1248,429.9997,562.9919,424.4097,568.5819,425.2767,560.04,420.3741" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="131" x="603.82" y="461.851">returnToInProgress()</text><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="144" x="597.32" y="476.9838">[ADMIN lub MANAGER,</text><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="174" x="582.32" y="492.1166">inna osoba niż leadAuditor]</text><!--MD5=[20e5ae4614c191ef83859a030611166b]
+link REVIEW to COMPLETED--><path d="M517,611.3441 C517,636.9241 517,669.7141 517,696.3641 " fill="none" id="REVIEW-to-COMPLETED" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="517,701.1341,521,692.1341,517,696.1341,513,692.1341,517,701.1341" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="253" x="518" y="654.041">approveAudit() [spełniono warunki SoD]</text><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="209" x="540" y="669.1738">/ approver := bieżący użytkownik</text><!--MD5=[152dacd7b7d2adc24310e956ead6f194]
+link COMPLETED to ARCHIVED--><path d="M517,788.5141 C517,810.4341 517,837.1241 517,858.7341 " fill="none" id="COMPLETED-to-ARCHIVED" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="517,863.4541,521,854.4541,517,858.4541,513,854.4541,517,863.4541" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="238" x="518" y="831.231">archiveAudit() [ADMIN lub MANAGER]</text><!--MD5=[b2626d7bd5ff316d2400058567bf7952]
+@startuml 03-audit-state
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 03   /   Cykl życia audytu\n<size:13><color:#497184>Audit.status  •  zdarzenia AuditService i czynności uczestników procesu</color></size>
+hide empty description
+[*] - -> PLANNED : createAudit() [ADMIN lub MANAGER]\n/ nadaj referenceCode i sprawdź niezależność prowadzącego
+PLANNED : entry / status := PLANNED
+PLANNED : do / planowanie terminów i dobór procedur
+PLANNED : exit / actualStartDate := dzisiaj
+PLANNED - -> IN_PROGRESS : startAudit()\n[ADMIN, MANAGER lub prowadzący]
+IN_PROGRESS : entry / status := IN_PROGRESS
+IN_PROGRESS : do / weryfikacja procedur i rejestracja ustaleń
+IN_PROGRESS : exit / zakończenie bieżącej rundy weryfikacji
+IN_PROGRESS - -> REVIEW : submitForReview()\n[ADMIN lub prowadzący]
+REVIEW : entry / status := REVIEW
+REVIEW : do / ocena ustaleń przez osobę nadzorującą
+REVIEW : exit / zakończenie przeglądu
+REVIEW - -> IN_PROGRESS : returnToInProgress()\n[ADMIN lub MANAGER,\ninna osoba niż leadAuditor]
+REVIEW - -> COMPLETED : approveAudit() [spełniono warunki SoD]\n/ approver := bieżący użytkownik
+COMPLETED : entry / status := COMPLETED, actualEndDate := dzisiaj
+COMPLETED : do / udostępnianie zatwierdzonych wyników
+COMPLETED : exit / przekazanie do archiwum
+COMPLETED - -> ARCHIVED : archiveAudit() [ADMIN lub MANAGER]
+ARCHIVED : entry / status := ARCHIVED
+ARCHIVED : do / udostępnianie historii w trybie odczytu
+note right of IN_PROGRESS
+  Powrót z REVIEW zachowuje actualStartDate.
+  Serwis nie wymaga procedur przy starcie
+  ani ich pełnej weryfikacji przed przeglądem.
+end note
+note right of REVIEW
+  Zatwierdzający ma aktywne konto i rolę
+  ADMIN lub MANAGER. Nie może prowadzić
+  audytu ani należeć do badanego działu.
+  Odmowa pozostawia status REVIEW.
+end note
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 11:25:05 CET 2021)
+(MIT source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>

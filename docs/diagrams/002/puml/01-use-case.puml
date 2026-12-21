@@ -1,0 +1,148 @@
+@startuml 01-use-case
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 01   /   Przypadki użycia systemu audytu\n<size:13><color:#497184>Role i cele użytkowników  •  kolor bursztynowy oznacza zakres projektowany</color></size>
+left to right direction
+skinparam nodesep 44
+skinparam ranksep 68
+together {
+actor "Użytkownik\nniezalogowany" as Guest
+actor "Użytkownik\nzalogowany" as Member
+actor "Administrator\nADMIN" as A
+actor "Menedżer audytu\nMANAGER" as M
+actor "Audytor\nAUDITOR" as R
+actor "Pracownik audytowany\nAUDITEE" as E
+actor "Osoba nadzorująca" as Boss
+actor "Zespół audytu" as Team
+}
+A -down-|> Boss
+M -up-|> Boss
+Boss -down-|> Team
+R -up-|> Team
+Team -down-|> Member
+E -up-|> Member
+rectangle "System audytu wewnętrznego" {
+ package "Dostęp do systemu" {
+  usecase "Rejestracja konta" as Reg
+  usecase "Logowanie" as Login
+  usecase "Podgląd profilu" as Me
+ }
+ package "Administracja" {
+  usecase "Aktywacja i blokowanie kont" as Active
+  usecase "Przypisywanie ról" as Roles
+  usecase "Zarządzanie działami" as Dept
+ }
+ package "Planowanie i nadzór" {
+  usecase "Planowanie audytu" as Plan
+  usecase "Wybór prowadzącego" as Lead
+  usecase "Kontrola niezależności" as Sod
+  usecase "Zatwierdzenie audytu" as Approve
+  usecase "Zwrot do poprawek" as Back
+  usecase "Archiwizacja audytu" as Archive
+ }
+ package "Realizacja audytu" {
+  usecase "Przegląd audytu i procedur" as View
+  usecase "Rozpoczęcie audytu" as Start
+  usecase "Weryfikacja procedury" as Check
+  usecase "Przekazanie do przeglądu" as Submit
+  usecase "Przegląd historii zmian" as History
+ }
+ package "Niezgodności i działania naprawcze" {
+  usecase "Rejestracja niezgodności" as Finding #FFF0CE
+  usecase "Przydzielenie zadania" as Assign #FFF0CE
+  usecase "Zgłoszenie wykonania naprawy" as Fix #FFF0CE
+  usecase "Dołączenie dowodu" as File #FFF0CE
+  usecase "Obliczenie SHA-256" as Hash #FFF0CE
+  usecase "Ocena skuteczności naprawy" as Review #FFF0CE
+  usecase "Akceptacja ryzyka" as Risk #FFF0CE
+ }
+ package "Raportowanie" {
+  usecase "Pobranie raportu PDF" as PDF #FFF0CE
+ }
+}
+Guest -right- Reg
+Guest -right- Login
+Member -right- Me
+Member -right- View
+A -right- Active
+A -right- Roles
+A -right- Dept
+Boss -right- Plan
+Boss -right- Approve
+Boss -right- Back
+Boss -right- Archive
+Plan ..> Lead : <<include>>
+Lead ..> Sod : <<include>>
+Approve ..> Sod : <<include>>
+Team -right- Start
+Team -right- Check
+Team -right- History
+Team -right- Submit
+Team -right- Finding
+Team -right- Review
+Boss -right- Risk
+E -right- Fix
+E -right- File
+Finding <.. Assign : <<extend>>\n[wybrano wykonawcę]
+Fix <.. File : <<extend>>\n[załączono plik]
+File ..> Hash : <<include>>
+Team -right- PDF
+View <.. PDF : <<extend>>\n[wybrano eksport po zatwierdzeniu]
+legend bottom
+  Osoba nadzorująca i zespół audytu grupują role na diagramie.
+  Weryfikacja procedur i edycja ustaleń wymagają roli ADMIN, MANAGER
+  lub funkcji prowadzącego z rolą AUDITOR.
+  Przekazanie do przeglądu wymaga roli ADMIN lub funkcji prowadzącego.
+  AUDITEE bez innych ról widzi tylko audyty własnego działu.
+endlegend
+@enduml

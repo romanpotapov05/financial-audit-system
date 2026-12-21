@@ -1,0 +1,108 @@
+@startuml 12-components
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 12   /   Komponenty systemu\n<size:13><color:#497184>Monolit modułowy  •  niebieski oznacza istniejącą logikę, bursztynowy zakres projektowany</color></size>
+skinparam componentStyle uml2
+skinparam nodesep 42
+skinparam ranksep 68
+package "Angular 19" {
+ [Widoki i routing] as UI #FFF0CE
+ [Obsługa sesji JWT\n«w budowie»] as Session
+ UI --> Session
+}
+package "Spring Boot 4.2  •  Java 21" {
+ [Spring Security\nJWT i kontrola ról] as Sec
+ [Kontrolery REST\ni walidacja DTO] as API
+ [common.exception\nProblemDetail] as Errors
+ [auth\nLogowanie i rejestracja] as Auth
+ [user\nKonta, role i działy] as Users
+ [audit\nCykl życia i historia] as Audits
+ [procedure\nWeryfikacja procedur] as Procs
+ [finding\nTworzenie i edycja ustaleń] as Findings
+ [API niezgodności\ni obsługa statusów] as FAPI #FFF0CE
+ [Obsługa dowodów\nSHA-256] as Files #FFF0CE
+ [report\nBudowa raportu] as Reports #FFF0CE
+ [Thymeleaf + OpenHTMLtoPDF] as Render #FFF0CE
+ [Repozytoria Spring Data JPA] as Repo
+ [Hibernate ORM i Envers] as ORM
+ [common.audit\nCustomRevisionListener] as Rev
+ [Liquibase] as L
+ Sec --> API
+ API ..> Errors : wyjątki
+ API --> Auth
+ API --> Users
+ API --> Audits
+ API --> Procs
+ API --> FAPI
+ FAPI --> Findings
+ FAPI --> Files
+ API --> Reports
+ Reports --> Render : XHTML
+ Reports --> Repo : dane audytu
+ Files --> Repo : metadane
+ Findings --> Repo
+ Auth --> Repo
+ Users --> Repo
+ Audits --> Repo
+ Procs --> Repo
+ Repo --> ORM
+ Audits ..> ORM : AuditReader
+ ORM ..> Rev : autor rewizji
+}
+database "PostgreSQL 17" as DB
+folder "Magazyn dowodów" as Store #FFF0CE
+Session --> Sec : HTTP / JSON + Bearer JWT
+Files --> Store : pliki
+ORM --> DB : JDBC
+L --> DB : migracje 001–004
+@enduml

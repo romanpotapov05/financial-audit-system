@@ -1,0 +1,253 @@
+@startuml 14-erd
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 14   /   Model relacyjny bazy danych\n<size:13><color:#497184>PostgreSQL 17  •  tabele, kolumny i klucze według migracji Liquibase 001–004</color></size>
+skinparam nodesep 52
+skinparam ranksep 68
+hide circle
+entity departments #EAF3FA {
+ * id : BIGINT <<PK>>
+ * code : VARCHAR(32) <<UQ>>
+ * name : VARCHAR(150)
+   cost_center : VARCHAR(50)
+ * created_at : TIMESTAMPTZ
+}
+entity roles #EAF3FA {
+ * id : BIGINT <<PK>>
+ * name : VARCHAR(50) <<UQ>>
+}
+entity users #EAF3FA {
+ * id : BIGINT <<PK>>
+ * email : VARCHAR(255) <<UQ>>
+ * password_hash : VARCHAR(255)
+ * first_name : VARCHAR(100)
+ * last_name : VARCHAR(100)
+   department_id : BIGINT <<FK>>
+ * active : BOOLEAN
+ * created_at : TIMESTAMPTZ
+ * updated_at : TIMESTAMPTZ
+}
+entity user_roles #EAF3FA {
+ * user_id : BIGINT <<PK, FK>>
+ * role_id : BIGINT <<PK, FK>>
+}
+entity revinfo #DCF1EA {
+ * rev : BIGINT <<PK>>
+ * revtstmp : BIGINT
+   username : VARCHAR(255)
+}
+entity audits #EAF3FA {
+ * id : BIGINT <<PK>>
+ * reference_code : VARCHAR(32) <<UQ>>
+ * title : VARCHAR(255)
+   description : TEXT
+ * department_id : BIGINT <<FK>>
+ * lead_auditor_id : BIGINT <<FK>>
+   approver_id : BIGINT <<FK>>
+ * status : VARCHAR(32)
+ * fiscal_year : INTEGER
+ * planned_start_date : DATE
+ * planned_end_date : DATE
+   actual_start_date : DATE
+   actual_end_date : DATE
+ * version : BIGINT
+ * created_at : TIMESTAMPTZ
+ * updated_at : TIMESTAMPTZ
+}
+entity audits_aud #DCF1EA {
+ * id : BIGINT <<PK>>
+ * rev : BIGINT <<PK, FK>>
+   revtype : SMALLINT
+   reference_code : VARCHAR(32)
+   title : VARCHAR(255)
+   description : TEXT
+   department_id : BIGINT
+   lead_auditor_id : BIGINT
+   approver_id : BIGINT
+   status : VARCHAR(32)
+   fiscal_year : INTEGER
+   planned_start_date : DATE
+   planned_end_date : DATE
+   actual_start_date : DATE
+   actual_end_date : DATE
+   version : BIGINT
+   created_at : TIMESTAMPTZ
+   updated_at : TIMESTAMPTZ
+}
+entity financial_procedures #EAF3FA {
+ * id : BIGINT <<PK>>
+ * audit_id : BIGINT <<FK>>
+ * code : VARCHAR(50)
+ * name : VARCHAR(255)
+   description : TEXT
+ * risk_level : VARCHAR(20)
+ * verified : BOOLEAN
+   verified_amount : NUMERIC(19, 2)
+   verified_by_id : BIGINT <<FK>>
+   verified_at : TIMESTAMPTZ
+ * version : BIGINT
+ * created_at : TIMESTAMPTZ
+ * updated_at : TIMESTAMPTZ
+ --
+ UQ (audit_id, code)
+}
+entity financial_procedures_aud #DCF1EA {
+ * id : BIGINT <<PK>>
+ * rev : BIGINT <<PK, FK>>
+   revtype : SMALLINT
+   audit_id : BIGINT
+   code : VARCHAR(50)
+   name : VARCHAR(255)
+   description : TEXT
+   risk_level : VARCHAR(20)
+   verified : BOOLEAN
+   verified_amount : NUMERIC(19, 2)
+   verified_by_id : BIGINT
+   verified_at : TIMESTAMPTZ
+   version : BIGINT
+   created_at : TIMESTAMPTZ
+   updated_at : TIMESTAMPTZ
+}
+entity audit_findings #EAF3FA {
+ * id : BIGINT <<PK>>
+ * audit_id : BIGINT <<FK>>
+   procedure_id : BIGINT <<FK>>
+ * reference_code : VARCHAR(50)
+ * title : VARCHAR(200)
+ * description : TEXT
+ * severity : VARCHAR(20)
+ * status : VARCHAR(30)
+   financial_impact : NUMERIC(19, 2)
+   remediation_plan : TEXT
+   due_date : DATE
+   assigned_to_id : BIGINT <<FK>>
+   closed_by_id : BIGINT <<FK>>
+   closed_at : TIMESTAMPTZ
+ * version : BIGINT
+ * created_at : TIMESTAMPTZ
+ * updated_at : TIMESTAMPTZ
+ --
+ UQ (audit_id, reference_code)
+}
+entity audit_findings_aud #DCF1EA {
+ * id : BIGINT <<PK>>
+ * rev : BIGINT <<PK, FK>>
+   revtype : SMALLINT
+   audit_id : BIGINT
+   procedure_id : BIGINT
+   reference_code : VARCHAR(50)
+   title : VARCHAR(200)
+   description : TEXT
+   severity : VARCHAR(20)
+   status : VARCHAR(30)
+   financial_impact : NUMERIC(19, 2)
+   remediation_plan : TEXT
+   due_date : DATE
+   assigned_to_id : BIGINT
+   closed_by_id : BIGINT
+   closed_at : TIMESTAMPTZ
+   created_at : TIMESTAMPTZ
+   updated_at : TIMESTAMPTZ
+}
+entity audit_evidences #EAF3FA {
+ * id : BIGINT <<PK>>
+ * finding_id : BIGINT <<FK>>
+ * file_name : VARCHAR(255)
+ * content_type : VARCHAR(100)
+ * file_size : BIGINT
+ * storage_path : VARCHAR(500) <<UQ>>
+ * sha256_checksum : VARCHAR(64)
+   description : VARCHAR(500)
+ * uploaded_by_id : BIGINT <<FK>>
+ * created_at : TIMESTAMPTZ
+ * updated_at : TIMESTAMPTZ
+}
+entity audit_evidences_aud #DCF1EA {
+ * id : BIGINT <<PK>>
+ * rev : BIGINT <<PK, FK>>
+   revtype : SMALLINT
+   finding_id : BIGINT
+   file_name : VARCHAR(255)
+   content_type : VARCHAR(100)
+   file_size : BIGINT
+   storage_path : VARCHAR(500)
+   sha256_checksum : VARCHAR(64)
+   description : VARCHAR(500)
+   uploaded_by_id : BIGINT
+   created_at : TIMESTAMPTZ
+   updated_at : TIMESTAMPTZ
+}
+departments |o--o{ users
+users ||--o{ user_roles : user_id
+roles ||--o{ user_roles
+departments ||--o{ audits
+users ||--o{ audits : lead_auditor_id
+users |o--o{ audits : approver_id
+revinfo ||--o{ audits_aud
+audits ||--o{ financial_procedures
+users |o--o{ financial_procedures : verified_by_id
+revinfo ||--o{ financial_procedures_aud
+audits ||--o{ audit_findings
+financial_procedures |o--o{ audit_findings
+users |o--o{ audit_findings : assigned_to_id
+users |o--o{ audit_findings : closed_by_id
+revinfo ||--o{ audit_findings_aud
+audit_findings ||--o{ audit_evidences
+users ||--o{ audit_evidences : uploaded_by_id
+revinfo ||--o{ audit_evidences_aud
+legend bottom
+  *  pole wymagane      PK  klucz główny      FK  klucz obcy      UQ  unikalność
+  Zielone tabele przechowują historię Envers. W tabelach z sufiksem _aud
+  tylko rev wskazuje kluczem obcym na revinfo. Raport nie ma własnej tabeli.
+endlegend
+@enduml

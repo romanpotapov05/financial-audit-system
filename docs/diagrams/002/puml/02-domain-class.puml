@@ -1,0 +1,180 @@
+@startuml 02-domain-class
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 02   /   Model klas domenowych\n<size:13><color:#497184>Atrybuty biznesowe i liczności  •  raport jest projektowanym widokiem danych</color></size>
+skinparam nodesep 46
+skinparam ranksep 62
+package "Organizacja" {
+ class User {
+  email : String
+  firstName : String
+  lastName : String
+  active : boolean
+ }
+ class Department {
+  code : String
+  name : String
+  costCenter : String
+ }
+ class Role {
+  name : RoleName
+ }
+ enum RoleName {
+  ADMIN
+  MANAGER
+  AUDITOR
+  AUDITEE
+ }
+ Role ..> RoleName
+ User "0..*" -- "1..*" Role : posiada
+ User "0..*" -- "0..1" Department : pracuje w
+}
+package "Audyt i procedury" {
+ class Audit {
+  referenceCode : String
+  title : String
+  description : String
+  fiscalYear : Integer
+  status : AuditStatus
+  plannedStartDate : LocalDate
+  plannedEndDate : LocalDate
+  actualStartDate : LocalDate
+  actualEndDate : LocalDate
+ }
+ enum AuditStatus {
+  PLANNED
+  IN_PROGRESS
+  REVIEW
+  COMPLETED
+  ARCHIVED
+ }
+ class FinancialProcedure {
+  code : String
+  name : String
+  description : String
+  riskLevel : RiskLevel
+  verified : boolean
+  verifiedAmount : BigDecimal
+  verifiedAt : Instant
+ }
+ enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+ }
+ Audit ..> AuditStatus
+ Audit "1" *-- "0..*" FinancialProcedure : obejmuje
+ FinancialProcedure ..> RiskLevel
+}
+package "Ustalenia i dowody" {
+ class AuditFinding {
+  referenceCode : String
+  title : String
+  description : String
+  severity : FindingSeverity
+  status : FindingStatus
+  financialImpact : BigDecimal
+  remediationPlan : String
+  dueDate : LocalDate
+  closedAt : Instant
+ }
+ class AuditEvidence {
+  fileName : String
+  contentType : String
+  fileSize : Long
+  storagePath : String
+  sha256Checksum : String
+  description : String
+  createdAt : Instant
+ }
+ enum FindingStatus {
+  OPEN
+  IN_REMEDIATION
+  RESOLVED
+  CLOSED
+  ACCEPTED_RISK
+ }
+ enum FindingSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+ }
+ AuditFinding ..> FindingStatus
+ AuditFinding ..> FindingSeverity
+ AuditFinding "1" *-- "0..*" AuditEvidence : dokumentują
+}
+Audit "0..*" --> "1" Department : badany dział
+Audit "0..*" --> "1" User : leadAuditor
+Audit "0..*" --> "0..1" User : approver
+FinancialProcedure "0..*" --> "0..1" User : verifiedBy
+Audit "1" *-- "0..*" AuditFinding : zawiera
+FinancialProcedure "0..1" -- "0..*" AuditFinding : dotyczy
+AuditFinding "0..*" --> "0..1" User : assignedTo
+AuditFinding "0..*" --> "0..1" User : closedBy
+AuditEvidence "0..*" --> "1" User : uploadedBy
+class AuditReport <<projekt>> #FFF0CE {
+ generatedAt : Instant
+ /sumVerified : BigDecimal
+ /sumImpact : BigDecimal
+}
+AuditReport ..> Audit : źródło
+AuditReport ..> FinancialProcedure
+AuditReport ..> AuditFinding
+AuditReport ..> AuditEvidence
+note bottom of AuditFinding
+  Wybrana procedura musi należeć
+  do tego samego audytu co ustalenie.
+end note
+@enduml

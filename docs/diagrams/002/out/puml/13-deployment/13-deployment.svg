@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="933px" preserveAspectRatio="none" style="width:1876px;height:933px;background:#FEFEFE;" version="1.1" viewBox="0 0 1876 933" width="1876px" zoomAndPan="magnify"><defs/><g><text fill="#163F58" font-family="DejaVu Sans" font-size="20" lengthAdjust="spacing" textLength="416" x="723.5" y="18.5645">13   /   Wdrożenie w środowisku lokalnym</text><text fill="#497184" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="475" x="694" y="35.3481">Konfiguracja deweloperska  •  kontener bazy oraz osobne procesy aplikacji</text><!--MD5=[bc0520e89445b5e84b905b97cf09e0d9]
+cluster Komputer deweloperski--><polygon fill="#F7FAFC" points="16,54.4141,26,44.4141,1431,44.4141,1431,916.2341,1421,926.2341,16,926.2341,16,54.4141" style="stroke:#9CB6C7;stroke-width:1.5;"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="1421" x2="1431" y1="54.4141" y2="44.4141"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="16" x2="1421" y1="54.4141" y2="54.4141"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="1421" x2="1421" y1="54.4141" y2="926.2341"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="190" x="624.5" y="70.4092">Komputer deweloperski</text><!--MD5=[8699c0c8e953ee53654a072cc875bfb4]
+cluster Browser--><polygon fill="#F7FAFC" points="287,265.0041,297,255.0041,495,255.0041,495,356.6041,485,366.6041,287,366.6041,287,265.0041" style="stroke:#9CB6C7;stroke-width:1.5;"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="485" x2="495" y1="265.0041" y2="255.0041"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="287" x2="485" y1="265.0041" y2="265.0041"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="485" x2="485" y1="265.0041" y2="366.6041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="103" x="335.5" y="280.9992">Przeglądarka</text><!--MD5=[d8cfd13d6219553a2e65eff3b81314f9]
+cluster Proces Node.js--><polygon fill="#F7FAFC" points="294,102.4141,304,92.4141,489,92.4141,489,194.0041,479,204.0041,294,204.0041,294,102.4141" style="stroke:#9CB6C7;stroke-width:1.5;"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="479" x2="489" y1="102.4141" y2="92.4141"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="294" x2="479" y1="102.4141" y2="102.4141"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="479" x2="479" y1="102.4141" y2="204.0041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="119" x="328" y="118.4092">Proces Node.js</text><!--MD5=[9dd3272364cf6ef2476e75a14aecb9b7]
+cluster JVM 21--><polygon fill="#F7FAFC" points="40,442.6041,50,432.6041,518,432.6041,518,762.7841,508,772.7841,40,772.7841,40,442.6041" style="stroke:#9CB6C7;stroke-width:1.5;"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="508" x2="518" y1="442.6041" y2="432.6041"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="40" x2="508" y1="442.6041" y2="442.6041"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="508" x2="508" y1="442.6041" y2="772.7841"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="53" x="248.5" y="458.5992">JVM 21</text><!--MD5=[c887db6dacfa107a8e600158f5b38741]
+cluster certs--><path d="M741,674.3441 L778,674.3441 A7.5,7.5 0 0 1 783,679.3441 L790,696.6409 L1025,696.6409 A5,5 0 0 1 1030,701.6409 L1030,759.6441 A5,5 0 0 1 1025,764.6441 L741,764.6441 A5,5 0 0 1 736,759.6441 L736,679.3441 A5,5 0 0 1 741,674.3441 " fill="#F7FAFC" style="stroke:#9CB6C7;stroke-width:1.5;"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="736" x2="790" y1="696.6409" y2="696.6409"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="41" x="740" y="689.3392">certs</text><!--MD5=[f916d44563e82a545964f10d418f08cd]
+cluster Docker Compose--><polygon fill="#F7FAFC" points="1054,620.1941,1064,610.1941,1407,610.1941,1407,892.2341,1397,902.2341,1054,902.2341,1054,620.1941" style="stroke:#9CB6C7;stroke-width:1.5;"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="1397" x2="1407" y1="620.1941" y2="610.1941"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="1054" x2="1397" y1="620.1941" y2="620.1941"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="1397" x2="1397" y1="620.1941" y2="902.2341"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="135" x="1159" y="636.1892">Docker Compose</text><!--MD5=[4b70e5dc51588f36b4dc9bc0e6a9ce03]
+cluster Kontener postgres:17-alpine--><polygon fill="#F7FAFC" points="1078,668.1941,1088,658.1941,1383,658.1941,1383,765.7841,1373,775.7841,1078,775.7841,1078,668.1941" style="stroke:#9CB6C7;stroke-width:1.5;"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="1373" x2="1383" y1="668.1941" y2="658.1941"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="1078" x2="1373" y1="668.1941" y2="668.1941"/><line style="stroke:#9CB6C7;stroke-width:1.5;" x1="1373" x2="1373" y1="668.1941" y2="775.7841"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="229" x="1112" y="684.1892">Kontener postgres:17-alpine</text><!--MD5=[cf25d34b6f9695ab689953484c0b6ae1]
+entity Storage--><path d="M551,693.0441 L587,693.0441 A7.5,7.5 0 0 1 592,698.0441 L599,714.0441 L703,714.0441 A5,5 0 0 1 708,719.0441 L708,759.9347 A5,5 0 0 1 703,764.9347 L551,764.9347 A5,5 0 0 1 546,759.9347 L546,698.0441 A5,5 0 0 1 551,693.0441 " fill="#FFF0CE" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="546" x2="599" y1="714.0441" y2="714.0441"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="132" x="556" y="734.0392">Magazyn dowodów</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="66" x="556" y="750.3361">«projekt»</text><!--MD5=[3193059314a247eafe92785e7a6ac74f]
+entity Web--><rect fill="#EAF3FA" height="55.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="177" x="302.5" y="295.0041"/><polygon fill="#EAF3FA" points="462.5,300.0041,462.5,314.0041,474.5,314.0041,474.5,306.0041,468.5,300.0041,462.5,300.0041" style="stroke:#386482;stroke-width:1.5;"/><line style="stroke:#386482;stroke-width:1.5;" x1="468.5" x2="468.5" y1="300.0041" y2="306.0041"/><line style="stroke:#386482;stroke-width:1.5;" x1="474.5" x2="468.5" y1="306.0041" y2="306.0041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="83" x="312.5" y="320.9992">Angular SPA</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="147" x="312.5" y="337.2961">JavaScript, HTML, CSS</text><!--MD5=[df6a39b053164d23cc3ecae9c3484a54]
+entity CLI--><rect fill="#EAF3FA" height="55.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="106" x="338" y="132.4141"/><polygon fill="#EAF3FA" points="427,137.4141,427,151.4141,439,151.4141,439,143.4141,433,137.4141,427,137.4141" style="stroke:#386482;stroke-width:1.5;"/><line style="stroke:#386482;stroke-width:1.5;" x1="433" x2="433" y1="137.4141" y2="143.4141"/><line style="stroke:#386482;stroke-width:1.5;" x1="439" x2="433" y1="143.4141" y2="143.4141"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="76" x="348" y="158.4092">Angular CLI</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="60" x="348" y="174.7061">ng serve</text><!--MD5=[6e8f311b0aa23032184ffba0ef926f91]
+entity App--><rect fill="#EAF3FA" height="55.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="223" x="279.5" y="472.6041"/><polygon fill="#EAF3FA" points="485.5,477.6041,485.5,491.6041,497.5,491.6041,497.5,483.6041,491.5,477.6041,485.5,477.6041" style="stroke:#386482;stroke-width:1.5;"/><line style="stroke:#386482;stroke-width:1.5;" x1="491.5" x2="491.5" y1="477.6041" y2="483.6041"/><line style="stroke:#386482;stroke-width:1.5;" x1="497.5" x2="491.5" y1="483.6041" y2="483.6041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="144" x="289.5" y="498.5992">Aplikacja Spring Boot</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="193" x="289.5" y="514.8961">Spring MVC i Spring Security</text><!--MD5=[858b62ef7834db270f41d037875c43bb]
+entity Mig--><rect fill="#EAF3FA" height="55.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="213" x="55.5" y="701.1941"/><polygon fill="#EAF3FA" points="251.5,706.1941,251.5,720.1941,263.5,720.1941,263.5,712.1941,257.5,706.1941,251.5,706.1941" style="stroke:#386482;stroke-width:1.5;"/><line style="stroke:#386482;stroke-width:1.5;" x1="257.5" x2="257.5" y1="706.1941" y2="712.1941"/><line style="stroke:#386482;stroke-width:1.5;" x1="263.5" x2="257.5" y1="712.1941" y2="712.1941"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="183" x="65.5" y="727.1892">db.changelog-master.yaml</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="155" x="65.5" y="743.4861">oraz migracje 001-004</text><!--MD5=[1daea32f23ea6c81361d0f13801d7efd]
+entity T--><rect fill="#FFF0CE" height="39.2969" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="189" x="312.5" y="709.3441"/><polygon fill="#FFF0CE" points="484.5,714.3441,484.5,728.3441,496.5,728.3441,496.5,720.3441,490.5,714.3441,484.5,714.3441" style="stroke:#386482;stroke-width:1.5;"/><line style="stroke:#386482;stroke-width:1.5;" x1="490.5" x2="490.5" y1="714.3441" y2="720.3441"/><line style="stroke:#386482;stroke-width:1.5;" x1="496.5" x2="490.5" y1="720.3441" y2="720.3441"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="159" x="322.5" y="735.3392">Szablony raportów PDF</text><!--MD5=[2e1d9362203d2a3810192ae8e1ccbfe8]
+entity Priv--><rect fill="#EAF3FA" height="39.2969" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="111" x="752.5" y="709.3441"/><polygon fill="#EAF3FA" points="846.5,714.3441,846.5,728.3441,858.5,728.3441,858.5,720.3441,852.5,714.3441,846.5,714.3441" style="stroke:#386482;stroke-width:1.5;"/><line style="stroke:#386482;stroke-width:1.5;" x1="852.5" x2="852.5" y1="714.3441" y2="720.3441"/><line style="stroke:#386482;stroke-width:1.5;" x1="858.5" x2="852.5" y1="720.3441" y2="720.3441"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="81" x="762.5" y="735.3392">private.pem</text><!--MD5=[2a69711d69faaaad2c11aac397dde9b8]
+entity Pub--><rect fill="#EAF3FA" height="39.2969" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="106" x="908" y="709.3441"/><polygon fill="#EAF3FA" points="997,714.3441,997,728.3441,1009,728.3441,1009,720.3441,1003,714.3441,997,714.3441" style="stroke:#386482;stroke-width:1.5;"/><line style="stroke:#386482;stroke-width:1.5;" x1="1003" x2="1003" y1="714.3441" y2="720.3441"/><line style="stroke:#386482;stroke-width:1.5;" x1="1009" x2="1003" y1="720.3441" y2="720.3441"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="76" x="918" y="735.3392">public.pem</text><!--MD5=[9c35c66068622dad62ecac52c54c307b]
+entity V--><rect fill="#FEFECE" height="36.2969" rx="35" ry="35" style="stroke:#000000;stroke-width:1.5;" width="188" x="1070" y="849.9341"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="168" x="1080" y="872.9292">Wolumen postgres_data</text><!--MD5=[f9ba5bf973e7832d2ce5ed59077b93f7]
+entity DB--><path d="M1097.5,708.1941 C1097.5,698.1941 1159,698.1941 1159,698.1941 C1159,698.1941 1220.5,698.1941 1220.5,708.1941 L1220.5,749.7878 C1220.5,759.7878 1159,759.7878 1159,759.7878 C1159,759.7878 1097.5,759.7878 1097.5,749.7878 L1097.5,708.1941 " fill="#E3F4F0" style="stroke:#22796E;stroke-width:1.5;"/><path d="M1097.5,708.1941 C1097.5,718.1941 1159,718.1941 1159,718.1941 C1159,718.1941 1220.5,718.1941 1220.5,708.1941 " fill="none" style="stroke:#22796E;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="96" x="1107.5" y="735.1892">financial_audit</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="103" x="1107.5" y="751.4861">PostgreSQL 17</text><path d="M1447,704.5441 L1447,753.4347 A5,5 0 0 0 1452,758.4347 L1864,758.4347 A5,5 0 0 0 1869,753.4347 L1869,709.5441 L1859,699.5441 L1452,699.5441 A5,5 0 0 0 1447,704.5441 " fill="#FFF3D9" style="stroke:#B58232;stroke-width:1.0;"/><path d="M1859,699.5441 L1859,707.0441 A2.5,2.5 0 0 0 1861.5,709.5441 L1869,709.5441 L1859,699.5441 " fill="#FFF3D9" style="stroke:#B58232;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="287" x="1453" y="717.5392">Adres API pochodzi z konfiguracji Angular.</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="401" x="1453" y="733.8361">Ścieżki kluczy można ustawić zmiennymi środowiskowymi.</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="378" x="1453" y="750.1329">Położenie magazynu dowodów pozostaje do ustalenia.</text><!--MD5=[e68d5be18953fb0451ba03bb77a74e93]
+link App to Mig--><path d="M335.07,528.6941 C318.66,538.0841 301.3,549.4741 287,562.1941 C242.38,601.8741 203.17,659.6141 181.05,695.4341 " fill="none" id="App-to-Mig" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="178.44,699.7041,186.5583,694.1279,181.0565,695.4433,179.7411,689.9415,178.44,699.7041" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="60" x="288" y="582.761">Liquibase</text><!--MD5=[6fe75fe5b2ceca0db11f94de4e9c3eee]
+link App to T--><path d="M375.4,528.6641 C370.4,538.8441 365.51,550.7341 363,562.1941 C351.89,612.8541 376.26,671.3241 392.98,703.5241 " fill="none" id="App-to-T" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="395.29,707.8841,394.6171,698.0582,392.9519,703.4644,387.5457,701.7992,395.29,707.8841" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="44" x="364" y="582.761">projekt</text><!--MD5=[9a68505d72a7c040893908daa1ded2ac]
+link DB to V--><path d="M1160.1,760.0741 C1161.01,785.0441 1162.29,820.0741 1163.13,843.1541 " fill="none" id="DB-to-V" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="1163.31,848.1141,1166.9722,838.9714,1163.1239,843.1175,1158.9778,839.2692,1163.31,848.1141" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="146" x="1163.09" y="812.001">/var/lib/postgresql/data</text><!--MD5=[6bc8b0c15c8314495ac7e2f616a615fb]
+link CLI to Web--><path d="M391,188.4541 C391,215.9941 391,258.5941 391,288.2141 " fill="none" id="CLI-to-Web" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="391,293.1841,395,284.1841,391,288.1841,387,284.1841,391,293.1841" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="179" x="392" y="235.071">HTTP • domyślnie port 4200</text><!--MD5=[b3c25e25f44df01ca01ef25e05188d08]
+link Web to App--><path d="M391,350.8541 C391,381.7941 391,432.4641 391,465.8741 " fill="none" id="Web-to-App" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="391,470.8041,395,461.8041,391,465.8041,387,461.8041,391,470.8041" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="164" x="392" y="397.671">HTTP • localhost:8080/api</text><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="126" x="411" y="412.8038">JSON i token Bearer</text><!--MD5=[cc12b74144a49bba79409e334e27b701]
+link App to DB--><path d="M502.91,503.4341 C654.02,507.7441 914.16,521.0641 999,562.1941 C1059.28,591.4241 1109.17,653.3641 1136.46,692.7141 " fill="none" id="App-to-DB" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="1139.14,696.6241,1137.3531,686.9387,1136.314,692.4993,1130.7534,691.4602,1139.14,696.6241" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="140" x="1060.14" y="575.261">JDBC • localhost:5432</text><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="166" x="1047.14" y="590.3938">port hosta 127.0.0.1:5432</text><!--MD5=[0876cf8f91e92c91b134c578ee1bdce5]
+link App to Priv--><path d="M502.72,511.3241 C585.87,520.5941 690.8,536.8641 726,562.1941 C773.43,596.3241 794.86,665.7041 803.29,702.9841 " fill="none" id="App-to-Priv" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="804.31,707.6341,806.2893,697.9861,803.239,702.7501,798.475,699.6998,804.31,707.6341" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="67" x="758.24" y="582.761">podpis JWT</text><!--MD5=[09c8c4dda2776cd5280217982d8472a9]
+link App to Pub--><path d="M502.98,509.6941 C615.01,519.2341 778.81,536.9041 837,562.1941 C898.02,588.7141 935.62,663.5641 951.77,702.9841 " fill="none" id="App-to-Pub" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="953.62,707.5941,953.9809,697.7518,951.7581,702.9537,946.5563,700.7308,953.62,707.5941" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="104" x="883.3" y="582.761">sprawdzanie JWT</text><!--MD5=[c03e29f91bf47433d5f0cba16c9bb2c3]
+link App to Storage--><path d="M430.28,528.5041 C457.02,547.7441 492.57,574.9041 521,602.1941 C548.62,628.7141 576.38,661.9541 596.56,687.6041 " fill="none" id="App-to-Storage" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="599.56,691.4441,597.1632,681.8913,596.4785,687.5065,590.8632,686.8218,599.56,691.4441" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="128" x="512.26" y="582.761">zapis i odczyt plików</text><!--MD5=[949aeea0488abc477d9fcb5c8ba60ce5]
+link App to GMN240--><path d="M502.64,505.4841 C697.22,513.2941 1090.56,532.2441 1225,562.1941 C1363.87,593.1341 1517.39,660.3841 1599.13,699.0541 " fill="none" id="App-GMN240" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><!--MD5=[1d5d4b1fb460e0270c6beecf30808123]
+@startuml 13-deployment
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 13   /   Wdrożenie w środowisku lokalnym\n<size:13><color:#497184>Konfiguracja deweloperska  •  kontener bazy oraz osobne procesy aplikacji</color></size>
+skinparam nodesep 44
+skinparam ranksep 68
+node "Komputer deweloperski" {
+ node "Przeglądarka" as Browser {
+  artifact "Angular SPA\nJavaScript, HTML, CSS" as Web
+ }
+ node "Proces Node.js" {
+  artifact "Angular CLI\nng serve" as CLI
+ }
+ node "JVM 21" {
+  artifact "Aplikacja Spring Boot\nSpring MVC i Spring Security" as App
+  artifact "db.changelog-master.yaml\noraz migracje 001-004" as Mig
+  artifact "Szablony raportów PDF" as T #FFF0CE
+  App ..> Mig : Liquibase
+  App ..> T : projekt
+ }
+ folder "certs" {
+  artifact "private.pem" as Priv
+  artifact "public.pem" as Pub
+ }
+ node "Docker Compose" {
+  node "Kontener postgres:17-alpine" {
+   database "financial_audit\nPostgreSQL 17" as DB
+  }
+  storage "Wolumen postgres_data" as V
+  DB - -> V : /var/lib/postgresql/data
+ }
+ folder "Magazyn dowodów\n«projekt»" as Storage #FFF0CE
+ CLI - -> Web : HTTP • domyślnie port 4200
+ Web - -> App : HTTP • localhost:8080/api\nJSON i token Bearer
+ App - -> DB : JDBC • localhost:5432\nport hosta 127.0.0.1:5432
+ App ..> Priv : podpis JWT
+ App ..> Pub : sprawdzanie JWT
+ App ..> Storage : zapis i odczyt plików
+}
+note bottom of App
+  Adres API pochodzi z konfiguracji Angular.
+  Ścieżki kluczy można ustawić zmiennymi środowiskowymi.
+  Położenie magazynu dowodów pozostaje do ustalenia.
+end note
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 11:25:05 CET 2021)
+(MIT source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>

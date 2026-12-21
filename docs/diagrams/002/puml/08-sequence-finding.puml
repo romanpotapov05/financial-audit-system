@@ -1,0 +1,113 @@
+@startuml 08-sequence-finding
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 08   /   Rejestracja niezgodności\n<size:13><color:#497184>Istniejąca logika createFinding  •  interfejs REST i zmiany statusu są projektowane</color></size>
+hide footbox
+autonumber "<b>00</b>"
+skinparam sequenceMessageAlign center
+skinparam participantPadding 14
+skinparam responseMessageBelowArrow false
+
+actor "Osoba uprawniona" as U
+boundary "Klient HTTP" as C
+control "FindingController\n(projekt)" as API
+control AuditFindingService as S
+entity AuditRepository as A
+entity AuditFindingRepository as F
+entity FinancialProcedureRepository as P
+entity UserRepository as R
+U -> C : Opisz niezgodność, wagę i skutek finansowy
+C -> API : POST /api/audits/{id}/findings
+API -> S : createFinding(auditId, request, auth)
+activate S
+S -> A : findById(auditId)
+A --> S : Audit
+S -> S : assertCanModify() i assertAuditInProgress()
+break Brak uprawnień lub audyt poza IN_PROGRESS
+ S --> API : AccessDeniedException lub BusinessRuleViolationException
+ API --> C : 403 lub 409
+end
+S -> S : normalizuj referenceCode
+S -> F : existsByAuditIdAndReferenceCodeIgnoreCase(auditId, code)
+F --> S : boolean
+break Kod już istnieje w tym audycie
+ S --> API : BusinessRuleViolationException
+ API --> C : 409 • duplikat
+end
+opt Wskazano procedurę
+ S -> P : findWithDetailsById(procedureId)
+ P --> S : FinancialProcedure
+ S -> S : assertProcedureBelongsToAudit()
+end
+opt Wskazano wykonawcę
+ S -> R : findById(assignedToId)
+ R --> S : User
+ S -> S : validateAssignee() • aktywny AUDITEE z badanego działu,\ninny niż prowadzący
+end
+alt Błędne powiązanie lub niedozwolony wykonawca
+ S --> API : BusinessRuleViolationException
+ API --> C : 409 • odrzucono przypisanie
+else Dane poprawne
+ S -> F : saveAndFlush(finding w stanie OPEN)
+ F --> S : AuditFinding
+ S -> S : findingMapper.toResponse(saved)
+ S --> API : FindingResponse
+ API --> C : 201 Created
+ C --> U : Pokaż niezgodność i wersję
+end
+deactivate S
+note over S,R
+  Brak wskazanego obiektu przerywa operację przy jego odczycie (404).
+  Wykonawca i procedura są opcjonalni przy tworzeniu.
+end note
+@enduml

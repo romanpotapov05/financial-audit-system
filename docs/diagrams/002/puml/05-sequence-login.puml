@@ -1,0 +1,111 @@
+@startuml 05-sequence-login
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 05   /   Logowanie i wydanie tokenu JWT\n<size:13><color:#497184>AuthController.login  •  rejestracja tworzy nieaktywne konto AUDITEE</color></size>
+hide footbox
+autonumber "<b>00</b>"
+skinparam sequenceMessageAlign center
+skinparam participantPadding 14
+skinparam responseMessageBelowArrow false
+
+actor "Użytkownik" as U
+boundary "Klient HTTP" as C
+control AuthController as API
+control AuthService as S
+participant "AuthenticationManager\nz dostawcą uwierzytelniania" as A
+participant CustomUserDetailsService as D
+entity UserRepository as R
+control JwtService as J
+U -> C : Podaj e-mail i hasło
+C -> API : POST /api/auth/login
+activate API
+break Niepoprawny LoginRequest
+ API --> C : 400 • błędy walidacji
+end
+API -> S : login(request)
+activate S
+S -> S : trim() i toLowerCase() dla e-maila
+S -> A : authenticate(token z hasłem)
+activate A
+A -> D : loadUserByUsername(email)
+D -> R : findByEmail(email)
+R --> D : Optional<User>
+D --> A : UserDetails lub UsernameNotFoundException
+opt Znaleziono konto
+ A -> A : sprawdzenie aktywności i hasła (BCrypt)
+end
+A --> S : Authentication lub wyjątek
+deactivate A
+alt Nieprawidłowe dane
+ S --> API : BadCredentialsException
+ API --> C : 401 • nieprawidłowe dane
+else Konto nieaktywne
+ S --> API : DisabledException
+ API --> C : 403 • wymagana aktywacja
+else Uwierzytelnienie zakończone
+ S -> J : generateToken(authentication)
+ activate J
+ J -> J : sub = e-mail, roles, iss, iat, exp\nJwtEncoder.encode(...)
+ J --> S : podpisany JWT
+ deactivate J
+ S --> API : AuthResponse
+ API --> C : 200 • token Bearer, czas ważności, e-mail i role
+ C --> U : Udostępnij funkcje zgodne z rolami
+end
+deactivate S
+deactivate API
+note over C,API
+  GlobalExceptionHandler odwzorowuje wyjątki na ProblemDetail.
+  Kolejne żądania zawierają nagłówek Authorization z tokenem Bearer.
+end note
+@enduml

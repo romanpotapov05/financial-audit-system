@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="2101px" preserveAspectRatio="none" style="width:2129px;height:2101px;background:#FEFEFE;" version="1.1" viewBox="0 0 2129 2101" width="2129px" zoomAndPan="magnify"><defs/><g><text fill="#163F58" font-family="DejaVu Sans" font-size="20" lengthAdjust="spacing" textLength="357" x="879.5" y="18.5645">14   /   Model relacyjny bazy danych</text><text fill="#497184" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="495" x="810.5" y="35.3481">PostgreSQL 17  •  tabele, kolumny i klucze według migracji Liquibase 001-004</text><!--MD5=[7f814fef5106890c143ca53cdb5abaab]
+class departments--><rect codeLine="57" fill="#EAF3FA" height="123.7813" id="departments" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="205" x="791" y="45.4141"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="89" x="849" y="63.4092">departments</text><line style="stroke:#386482;stroke-width:1.5;" x1="792" x2="995" y1="71.7109" y2="71.7109"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="118" x="797" y="88.7061">*id : BIGINT «PK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="193" x="797" y="105.0029">*created_at : TIMESTAMPTZ</text><line style="stroke:#386482;stroke-width:1.5;" x1="792" x2="995" y1="112.3047" y2="112.3047"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="193" x="797" y="129.2998">*code : VARCHAR(32) «UQ»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="163" x="797" y="145.5967">*name : VARCHAR(150)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="190" x="797" y="161.8936">cost_center : VARCHAR(50)</text><!--MD5=[49762a54e1b04ffe7db6f74326b29b36]
+class roles--><rect codeLine="64" fill="#EAF3FA" height="74.8906" id="roles" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="209" x="7" y="368.5641"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="34" x="94.5" y="386.5592">roles</text><line style="stroke:#386482;stroke-width:1.5;" x1="8" x2="215" y1="394.8609" y2="394.8609"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="118" x="13" y="411.8561">*id : BIGINT «PK»</text><line style="stroke:#386482;stroke-width:1.5;" x1="8" x2="215" y1="419.1578" y2="419.1578"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="197" x="13" y="436.1529">*name : VARCHAR(50) «UQ»</text><!--MD5=[8413f8248b2da7966d2de021109ec289]
+class users--><rect codeLine="68" fill="#EAF3FA" height="188.9688" id="users" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="244" x="493.5" y="311.5241"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="39" x="596" y="329.5192">users</text><line style="stroke:#386482;stroke-width:1.5;" x1="494.5" x2="736.5" y1="337.8209" y2="337.8209"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="118" x="499.5" y="354.8161">*id : BIGINT «PK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="198" x="499.5" y="371.1129">department_id : BIGINT «FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="127" x="499.5" y="387.4098">*active : BOOLEAN</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="193" x="499.5" y="403.7067">*created_at : TIMESTAMPTZ</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="198" x="499.5" y="420.0036">*updated_at : TIMESTAMPTZ</text><line style="stroke:#386482;stroke-width:1.5;" x1="494.5" x2="736.5" y1="427.3053" y2="427.3053"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="203" x="499.5" y="444.3004">*email : VARCHAR(255) «UQ»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="232" x="499.5" y="460.5973">*password_hash : VARCHAR(255)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="195" x="499.5" y="476.8942">*first_name : VARCHAR(100)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="194" x="499.5" y="493.1911">*last_name : VARCHAR(100)</text><!--MD5=[1ad233045addd8b2a2d1dad9f5a8bad1]
+class user_roles--><rect codeLine="79" fill="#EAF3FA" height="74.8906" id="user_roles" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="193" x="15" y="772.9141"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="72" x="75.5" y="790.9092">user_roles</text><line style="stroke:#386482;stroke-width:1.5;" x1="16" x2="207" y1="799.2109" y2="799.2109"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="181" x="21" y="816.2061">*user_id : BIGINT «PK, FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="176" x="21" y="832.5029">*role_id : BIGINT «PK, FK»</text><line style="stroke:#386482;stroke-width:1.5;" x1="16" x2="207" y1="839.8047" y2="839.8047"/><!--MD5=[81c420de765e01a3bcedd3bcc9171eb8]
+class revinfo--><rect codeLine="83" fill="#DCF1EA" height="91.1875" id="revinfo" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="199" x="1452" y="61.7041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="46" x="1528.5" y="79.6992">revinfo</text><line style="stroke:#386482;stroke-width:1.5;" x1="1453" x2="1650" y1="88.0009" y2="88.0009"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="127" x="1458" y="104.9961">*rev : BIGINT «PK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="127" x="1458" y="121.2929">*revtstmp : BIGINT</text><line style="stroke:#386482;stroke-width:1.5;" x1="1453" x2="1650" y1="128.5947" y2="128.5947"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="187" x="1458" y="145.5898">username : VARCHAR(255)</text><!--MD5=[cf6e866143e22750eb703069907778f9]
+class audits--><rect codeLine="88" fill="#EAF3FA" height="303.0469" id="audits" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="279" x="653" y="658.8341"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="42" x="771.5" y="676.8292">audits</text><line style="stroke:#386482;stroke-width:1.5;" x1="654" x2="931" y1="685.1309" y2="685.1309"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="118" x="659" y="702.1261">*id : BIGINT «PK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="126" x="659" y="718.4229">description : TEXT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="205" x="659" y="734.7198">*department_id : BIGINT «FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="208" x="659" y="751.0167">*lead_auditor_id : BIGINT «FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="178" x="659" y="767.3136">approver_id : BIGINT «FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="151" x="659" y="783.6104">*fiscal_year : INTEGER</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="190" x="659" y="799.9073">*planned_start_date : DATE</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="186" x="659" y="816.2042">*planned_end_date : DATE</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="168" x="659" y="832.5011">actual_start_date : DATE</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="164" x="659" y="848.7979">actual_end_date : DATE</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="116" x="659" y="865.0948">*version : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="193" x="659" y="881.3917">*created_at : TIMESTAMPTZ</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="198" x="659" y="897.6886">*updated_at : TIMESTAMPTZ</text><line style="stroke:#386482;stroke-width:1.5;" x1="654" x2="931" y1="904.9903" y2="904.9903"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="267" x="659" y="921.9854">*reference_code : VARCHAR(32) «UQ»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="149" x="659" y="938.2823">*title : VARCHAR(255)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="158" x="659" y="954.5792">*status : VARCHAR(32)</text><!--MD5=[50a080d7515c35697737a0d336fc1779]
+class audits_aud--><rect codeLine="106" fill="#DCF1EA" height="335.6406" id="audits_aud" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="229" x="1002" y="238.1941"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="75" x="1079" y="256.1892">audits_aud</text><line style="stroke:#386482;stroke-width:1.5;" x1="1003" x2="1230" y1="264.4909" y2="264.4909"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="118" x="1008" y="281.4861">*id : BIGINT «PK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="152" x="1008" y="297.7829">*rev : BIGINT «PK, FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="130" x="1008" y="314.0798">revtype : SMALLINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="126" x="1008" y="330.3767">description : TEXT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="159" x="1008" y="346.6736">department_id : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="162" x="1008" y="362.9704">lead_auditor_id : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="139" x="1008" y="379.2673">approver_id : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="144" x="1008" y="395.5642">fiscal_year : INTEGER</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="183" x="1008" y="411.8611">planned_start_date : DATE</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="179" x="1008" y="428.1579">planned_end_date : DATE</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="168" x="1008" y="444.4548">actual_start_date : DATE</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="164" x="1008" y="460.7517">actual_end_date : DATE</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="109" x="1008" y="477.0486">version : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="186" x="1008" y="493.3454">created_at : TIMESTAMPTZ</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="191" x="1008" y="509.6423">updated_at : TIMESTAMPTZ</text><line style="stroke:#386482;stroke-width:1.5;" x1="1003" x2="1230" y1="516.9441" y2="516.9441"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="217" x="1008" y="533.9392">reference_code : VARCHAR(32)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="142" x="1008" y="550.2361">title : VARCHAR(255)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="151" x="1008" y="566.5329">status : VARCHAR(32)</text><!--MD5=[ed7dd7ff22a6eee6885dbd6d19600e4b]
+class financial_procedures--><rect codeLine="126" fill="#EAF3FA" height="270.4531" id="financial_procedures" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="243" x="792" y="1046.8741"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="142" x="842.5" y="1064.8692">financial_procedures</text><line style="stroke:#386482;stroke-width:1.5;" x1="793" x2="1034" y1="1073.1709" y2="1073.1709"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="118" x="798" y="1090.1661">*id : BIGINT «PK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="158" x="798" y="1106.4629">*audit_id : BIGINT «FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="150" x="798" y="1122.7598">*code : VARCHAR(50)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="163" x="798" y="1139.0567">*name : VARCHAR(255)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="126" x="798" y="1155.3536">description : TEXT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="177" x="798" y="1171.6504">*risk_level : VARCHAR(20)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="136" x="798" y="1187.9473">*verified : BOOLEAN</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="231" x="798" y="1204.2442">verified_amount : NUMERIC(19, 2)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="189" x="798" y="1220.5411">verified_by_id : BIGINT «FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="182" x="798" y="1236.8379">verified_at : TIMESTAMPTZ</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="116" x="798" y="1253.1348">*version : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="193" x="798" y="1269.4317">*created_at : TIMESTAMPTZ</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="198" x="798" y="1285.7286">*updated_at : TIMESTAMPTZ</text><line style="stroke:#386482;stroke-width:1.0;" x1="793" x2="1034" y1="1293.0303" y2="1293.0303"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="131" x="798" y="1310.0254">UQ (audit_id, code)</text><!--MD5=[7739a7f6925ca5d9b09e8fdad9275296]
+class financial_procedures_aud--><rect codeLine="143" fill="#DCF1EA" height="286.75" id="financial_procedures_aud" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="243" x="1283" y="262.6341"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="175" x="1317" y="280.6292">financial_procedures_aud</text><line style="stroke:#386482;stroke-width:1.5;" x1="1284" x2="1525" y1="288.9309" y2="288.9309"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="118" x="1289" y="305.9261">*id : BIGINT «PK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="152" x="1289" y="322.2229">*rev : BIGINT «PK, FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="130" x="1289" y="338.5198">revtype : SMALLINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="112" x="1289" y="354.8167">audit_id : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="126" x="1289" y="371.1136">description : TEXT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="129" x="1289" y="387.4104">verified : BOOLEAN</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="150" x="1289" y="403.7073">verified_by_id : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="182" x="1289" y="420.0042">verified_at : TIMESTAMPTZ</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="109" x="1289" y="436.3011">version : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="186" x="1289" y="452.5979">created_at : TIMESTAMPTZ</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="191" x="1289" y="468.8948">updated_at : TIMESTAMPTZ</text><line style="stroke:#386482;stroke-width:1.5;" x1="1284" x2="1525" y1="476.1966" y2="476.1966"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="143" x="1289" y="493.1917">code : VARCHAR(50)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="156" x="1289" y="509.4886">name : VARCHAR(255)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="170" x="1289" y="525.7854">risk_level : VARCHAR(20)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="231" x="1289" y="542.0823">verified_amount : NUMERIC(19, 2)</text><!--MD5=[3d0c8e6475860259fbefa795618c1c44]
+class audit_findings--><rect codeLine="160" fill="#EAF3FA" height="335.6406" id="audit_findings" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="242" x="476.5" y="1386.3341"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="95" x="550" y="1404.3292">audit_findings</text><line style="stroke:#386482;stroke-width:1.5;" x1="477.5" x2="717.5" y1="1412.6309" y2="1412.6309"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="118" x="482.5" y="1429.6261">*id : BIGINT «PK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="158" x="482.5" y="1445.9229">*audit_id : BIGINT «FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="189" x="482.5" y="1462.2198">procedure_id : BIGINT «FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="224" x="482.5" y="1478.5167">*reference_code : VARCHAR(50)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="149" x="482.5" y="1494.8136">*title : VARCHAR(200)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="133" x="482.5" y="1511.1104">*description : TEXT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="168" x="482.5" y="1527.4073">*severity : VARCHAR(20)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="158" x="482.5" y="1543.7042">*status : VARCHAR(30)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="230" x="482.5" y="1560.0011">financial_impact : NUMERIC(19, 2)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="167" x="482.5" y="1576.2979">remediation_plan : TEXT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="116" x="482.5" y="1592.5948">due_date : DATE</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="201" x="482.5" y="1608.8917">assigned_to_id : BIGINT «FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="186" x="482.5" y="1625.1886">closed_by_id : BIGINT «FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="179" x="482.5" y="1641.4854">closed_at : TIMESTAMPTZ</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="116" x="482.5" y="1657.7823">*version : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="193" x="482.5" y="1674.0792">*created_at : TIMESTAMPTZ</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="198" x="482.5" y="1690.3761">*updated_at : TIMESTAMPTZ</text><line style="stroke:#386482;stroke-width:1.0;" x1="477.5" x2="717.5" y1="1697.6778" y2="1697.6778"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="205" x="482.5" y="1714.6729">UQ (audit_id, reference_code)</text><!--MD5=[7b2a21baffab19f6797bd76fbcb795c4]
+class audit_findings_aud--><rect codeLine="181" fill="#DCF1EA" height="335.6406" id="audit_findings_aud" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="242" x="1577.5" y="238.1941"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="128" x="1634.5" y="256.1892">audit_findings_aud</text><line style="stroke:#386482;stroke-width:1.5;" x1="1578.5" x2="1818.5" y1="264.4909" y2="264.4909"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="118" x="1583.5" y="281.4861">*id : BIGINT «PK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="152" x="1583.5" y="297.7829">*rev : BIGINT «PK, FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="130" x="1583.5" y="314.0798">revtype : SMALLINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="112" x="1583.5" y="330.3767">audit_id : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="150" x="1583.5" y="346.6736">procedure_id : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="126" x="1583.5" y="362.9704">description : TEXT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="167" x="1583.5" y="379.2673">remediation_plan : TEXT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="116" x="1583.5" y="395.5642">due_date : DATE</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="162" x="1583.5" y="411.8611">assigned_to_id : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="147" x="1583.5" y="428.1579">closed_by_id : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="179" x="1583.5" y="444.4548">closed_at : TIMESTAMPTZ</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="186" x="1583.5" y="460.7517">created_at : TIMESTAMPTZ</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="191" x="1583.5" y="477.0486">updated_at : TIMESTAMPTZ</text><line style="stroke:#386482;stroke-width:1.5;" x1="1578.5" x2="1818.5" y1="484.3503" y2="484.3503"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="217" x="1583.5" y="501.3454">reference_code : VARCHAR(50)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="142" x="1583.5" y="517.6423">title : VARCHAR(200)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="161" x="1583.5" y="533.9392">severity : VARCHAR(20)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="151" x="1583.5" y="550.2361">status : VARCHAR(30)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="230" x="1583.5" y="566.5329">financial_impact : NUMERIC(19, 2)</text><!--MD5=[3c192c4eb3664b94ab389ad533e85865]
+class audit_evidences--><rect codeLine="201" fill="#EAF3FA" height="221.5625" id="audit_evidences" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="270" x="181.5" y="1790.9741"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="112" x="260.5" y="1808.9692">audit_evidences</text><line style="stroke:#386482;stroke-width:1.5;" x1="182.5" x2="450.5" y1="1817.2709" y2="1817.2709"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="118" x="187.5" y="1834.2661">*id : BIGINT «PK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="170" x="187.5" y="1850.5629">*finding_id : BIGINT «FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="120" x="187.5" y="1866.8598">*file_size : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="212" x="187.5" y="1883.1567">*uploaded_by_id : BIGINT «FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="193" x="187.5" y="1899.4536">*created_at : TIMESTAMPTZ</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="198" x="187.5" y="1915.7504">*updated_at : TIMESTAMPTZ</text><line style="stroke:#386482;stroke-width:1.5;" x1="182.5" x2="450.5" y1="1923.0522" y2="1923.0522"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="189" x="187.5" y="1940.0473">*file_name : VARCHAR(255)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="215" x="187.5" y="1956.3442">*content_type : VARCHAR(100)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="258" x="187.5" y="1972.6411">*storage_path : VARCHAR(500) «UQ»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="246" x="187.5" y="1988.9379">*sha256_checksum : VARCHAR(64)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="194" x="187.5" y="2005.2348">description : VARCHAR(500)</text><!--MD5=[c5e2233c1e186220e09501d481b7ed1e]
+class audit_evidences_aud--><rect codeLine="214" fill="#DCF1EA" height="254.1563" id="audit_evidences_aud" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="251" x="1871" y="278.9341"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="145" x="1924" y="296.9292">audit_evidences_aud</text><line style="stroke:#386482;stroke-width:1.5;" x1="1872" x2="2121" y1="305.2309" y2="305.2309"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="118" x="1877" y="322.2261">*id : BIGINT «PK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="152" x="1877" y="338.5229">*rev : BIGINT «PK, FK»</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="130" x="1877" y="354.8198">revtype : SMALLINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="124" x="1877" y="371.1167">finding_id : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="113" x="1877" y="387.4136">file_size : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="166" x="1877" y="403.7104">uploaded_by_id : BIGINT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="186" x="1877" y="420.0073">created_at : TIMESTAMPTZ</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="191" x="1877" y="436.3042">updated_at : TIMESTAMPTZ</text><line style="stroke:#386482;stroke-width:1.5;" x1="1872" x2="2121" y1="443.6059" y2="443.6059"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="182" x="1877" y="460.6011">file_name : VARCHAR(255)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="208" x="1877" y="476.8979">content_type : VARCHAR(100)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="208" x="1877" y="493.1948">storage_path : VARCHAR(500)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="239" x="1877" y="509.4917">sha256_checksum : VARCHAR(64)</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="194" x="1877" y="525.7886">description : VARCHAR(500)</text><!--MD5=[9c21631f23234eda34a24ca8f7575d3e]
+link departments to users--><path codeLine="229" d="M829.84,176.2441 C794.26,214.2141 749.25,262.2641 709.67,304.5041 " fill="none" id="departments-users" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="709.8682" x2="708.7796" y1="304.2946" y2="314.2352"/><line style="stroke:#38617B;stroke-width:1.0;" x1="709.8682" x2="700.0204" y1="304.2946" y2="306.0329"/><line style="stroke:#38617B;stroke-width:1.0;" x1="709.8682" x2="704.4" y1="304.2946" y2="310.1341"/><ellipse cx="713.9694" cy="299.9151" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="827.6714" x2="835.2" y1="178.5441" y2="170.5241"/><ellipse cx="827.6714" cy="178.5441" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="829.546" x2="835.3787" y1="170.7028" y2="176.1781"/><!--MD5=[15ba14bcf69d8371b12fa8b38229583d]
+link users to user_roles--><path codeLine="230" d="M484.73,458.3941 C379.19,501.9541 241.57,564.1341 199.5,607.8341 C157.35,651.6141 133.6,718.8641 121.66,763.4641 " fill="none" id="users-user_roles" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="121.6608" x2="125.4693" y1="763.4183" y2="772.6646"/><line style="stroke:#38617B;stroke-width:1.0;" x1="121.6608" x2="113.8507" y1="763.4183" y2="769.6635"/><line style="stroke:#38617B;stroke-width:1.0;" x1="121.6608" x2="119.66" y1="763.4183" y2="771.1641"/><ellipse cx="123.1613" cy="757.609" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="486.6193" x2="489.6618" y1="453.2958" y2="460.6947"/><line style="stroke:#38617B;stroke-width:1.0;" x1="483.8448" x2="486.8872" y1="454.4367" y2="461.8356"/><line style="stroke:#38617B;stroke-width:1.0;" x1="484.4411" x2="491.84" y1="458.5165" y2="455.4741"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="46" x="200.5" y="620.901">user_id</text><!--MD5=[9b6f50d5cd5eb0a7be199abc358c44c5]
+link roles to user_roles--><path codeLine="231" d="M111.5,453.1941 C111.5,530.5741 111.5,685.5341 111.5,763.0141 " fill="none" id="roles-user_roles" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="111.5" x2="117.5" y1="763.0141" y2="771.0141"/><line style="stroke:#38617B;stroke-width:1.0;" x1="111.5" x2="105.5" y1="763.0141" y2="771.0141"/><line style="stroke:#38617B;stroke-width:1.0;" x1="111.5" x2="111.5" y1="763.0141" y2="771.0141"/><ellipse cx="111.5" cy="757.0141" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="107.5" x2="115.5" y1="449.2941" y2="449.2941"/><line style="stroke:#38617B;stroke-width:1.0;" x1="107.5" x2="115.5" y1="452.2941" y2="452.2941"/><line style="stroke:#38617B;stroke-width:1.0;" x1="111.5" x2="111.5" y1="453.2941" y2="445.2941"/><!--MD5=[75dc9628e760f13a2ff10a09f6f3f049]
+link departments to audits--><path codeLine="232" d="M893.41,178.7941 C892.08,278.9341 885.08,467.6441 853.5,624.8341 C851.88,632.9041 850.01,641.1241 847.96,649.3741 " fill="none" id="departments-audits" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="848.0273" x2="851.8519" y1="649.1248" y2="658.3646"/><line style="stroke:#38617B;stroke-width:1.0;" x1="848.0273" x2="840.2281" y1="649.1248" y2="655.3836"/><line style="stroke:#38617B;stroke-width:1.0;" x1="848.0273" x2="846.04" y1="649.1248" y2="656.8741"/><ellipse cx="849.5179" cy="643.3129" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="889.4603" x2="897.4597" y1="174.8538" y2="174.9537"/><line style="stroke:#38617B;stroke-width:1.0;" x1="889.4228" x2="897.4222" y1="177.8535" y2="177.9535"/><line style="stroke:#38617B;stroke-width:1.0;" x1="893.41" x2="893.51" y1="178.9034" y2="170.9041"/><!--MD5=[41b769071b62d493b8759e4d185cbe6e]
+link users to audits--><path codeLine="233" d="M620.88,510.1241 C625.57,547.4141 634.1,589.1141 649.5,624.8341 C653.21,633.4341 657.41,641.9841 661.99,650.4241 " fill="none" id="users-audits" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="661.8603" x2="670.9989" y1="650.1789" y2="654.2393"/><line style="stroke:#38617B;stroke-width:1.0;" x1="661.8603" x2="660.5211" y1="650.1789" y2="660.0888"/><line style="stroke:#38617B;stroke-width:1.0;" x1="661.8603" x2="665.76" y1="650.1789" y2="657.1641"/><ellipse cx="658.9355" cy="644.94" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="616.4494" x2="624.3936" y1="506.6977" y2="505.7547"/><line style="stroke:#38617B;stroke-width:1.0;" x1="616.803" x2="624.7473" y1="509.6768" y2="508.7337"/><line style="stroke:#38617B;stroke-width:1.0;" x1="620.893" x2="619.95" y1="510.1983" y2="502.2541"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="97" x="650.5" y="620.901">lead_auditor_id</text><!--MD5=[41b769071b62d493b8759e4d185cbe6e]
+link users to audits--><path codeLine="234" d="M700.39,508.5641 C722,538.8841 743.15,573.2941 757.5,607.8341 C763,621.0741 767.64,635.1441 771.54,649.4641 " fill="none" id="users-audits-1" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="771.4725" x2="779.3041" y1="649.2053" y2="655.4234"/><line style="stroke:#38617B;stroke-width:1.0;" x1="771.4725" x2="767.6959" y1="649.2053" y2="658.4647"/><line style="stroke:#38617B;stroke-width:1.0;" x1="771.4725" x2="773.5" y1="649.2053" y2="656.9441"/><ellipse cx="769.9519" cy="643.4011" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="702.2118" x2="695.77" y1="511.0805" y2="502.1641"/><ellipse cx="702.2118" cy="511.0805" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="694.8701" x2="701.3548" y1="507.7489" y2="503.0639"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="75" x="764.41" y="620.901">approver_id</text><!--MD5=[752d57f99778be10f3bff53f1b62ca25]
+link revinfo to audits_aud--><path codeLine="235" d="M1442.88,142.5041 C1384.19,164.2141 1312.49,196.1841 1256.5,238.1941 C1250.3,242.8341 1244.2,247.8141 1238.22,253.0241 " fill="none" id="revinfo-audits_aud" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1238.3519" x2="1236.3908" y1="252.9097" y2="262.7155"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1238.3519" x2="1228.3892" y1="252.9097" y2="253.7726"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1238.3519" x2="1232.39" y1="252.9097" y2="258.2441"/><ellipse cx="1242.8234" cy="248.9089" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1445.2609" x2="1448.0041" y1="137.3781" y2="144.8931"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1442.4428" x2="1445.1859" y1="138.4068" y2="145.9218"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1442.875" x2="1450.39" y1="142.5072" y2="139.7641"/><!--MD5=[77a9c4bfd7e1a69ba981aee6e1b0ac1a]
+link audits to financial_procedures--><path codeLine="236" d="M844.78,971.1241 C852,993.1841 859.38,1015.7241 866.49,1037.4541 " fill="none" id="audits-financial_procedures" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="866.4631" x2="874.6527" y1="1037.3504" y2="1043.0889"/><line style="stroke:#38617B;stroke-width:1.0;" x1="866.4631" x2="863.2473" y1="1037.3504" y2="1046.8192"/><line style="stroke:#38617B;stroke-width:1.0;" x1="866.4631" x2="868.95" y1="1037.3504" y2="1044.9541"/><ellipse cx="864.5979" cy="1031.6477" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="839.8016" x2="847.4053" y1="968.7593" y2="966.2724"/><line style="stroke:#38617B;stroke-width:1.0;" x1="840.7342" x2="848.3379" y1="971.6107" y2="969.1238"/><line style="stroke:#38617B;stroke-width:1.0;" x1="844.8469" x2="842.36" y1="971.3177" y2="963.7141"/><!--MD5=[45d3355bcd977bfb8c41b4750803e3b3]
+link users to financial_procedures--><path codeLine="237" d="M746.01,465.0241 C822.8,506.8541 913.29,571.3741 957.5,658.8341 C1016.9,776.3241 995.1,927.8341 964.91,1037.3741 " fill="none" id="users-financial_procedures" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="964.9313" x2="968.5348" y1="1037.3544" y2="1046.6826"/><line style="stroke:#38617B;stroke-width:1.0;" x1="964.9313" x2="956.9852" y1="1037.3544" y2="1043.4256"/><line style="stroke:#38617B;stroke-width:1.0;" x1="964.9313" x2="962.76" y1="1037.3544" y2="1045.0541"/><ellipse cx="966.5598" cy="1031.5796" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="748.689" x2="739" y1="466.4621" y2="461.2541"/><ellipse cx="748.689" cy="466.4621" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="740.6294" x2="744.4171" y1="466.6712" y2="459.6246"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="86" x="996" y="814.921">verified_by_id</text><!--MD5=[97aad4365060e1cfbdfdffefd4916538]
+link revinfo to financial_procedures_aud--><path codeLine="238" d="M1525.13,161.5241 C1512.17,187.6841 1495.83,220.6641 1479.4,253.8341 " fill="none" id="revinfo-financial_procedures_aud" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1479.4334" x2="1481.2694" y1="253.7416" y2="263.5716"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1479.4334" x2="1470.5106" y1="253.7416" y2="258.2565"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1479.4334" x2="1475.89" y1="253.7416" y2="260.9141"/><ellipse cx="1482.0909" cy="248.3622" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1523.1392" x2="1530.306" y1="156.53" y2="160.0849"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1521.8061" x2="1528.9729" y1="159.2176" y2="162.7724"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1524.9452" x2="1528.5" y1="161.8909" y2="154.7241"/><!--MD5=[9c08316c16d02eb255b20ecb995cf138]
+link audits to audit_findings--><path codeLine="239" d="M750.41,971.4541 C719.05,1090.7741 676.23,1253.6541 643.88,1376.7141 " fill="none" id="audits-audit_findings" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="643.8875" x2="647.6641" y1="1376.6753" y2="1385.9347"/><line style="stroke:#38617B;stroke-width:1.0;" x1="643.8875" x2="636.0559" y1="1376.6753" y2="1382.8934"/><line style="stroke:#38617B;stroke-width:1.0;" x1="643.8875" x2="641.86" y1="1376.6753" y2="1384.4141"/><ellipse cx="645.4081" cy="1370.8711" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="747.5355" x2="755.2734" y1="966.6775" y2="968.7085"/><line style="stroke:#38617B;stroke-width:1.0;" x1="746.7739" x2="754.5118" y1="969.5792" y2="971.6102"/><line style="stroke:#38617B;stroke-width:1.0;" x1="750.389" x2="752.42" y1="971.562" y2="963.8241"/><!--MD5=[7a6aadaa9fc7d01c1d765400f708b84c]
+link financial_procedures to audit_findings--><path codeLine="240" d="M792.41,1324.9041 C770.26,1350.8441 747.07,1377.9941 724.74,1404.1441 " fill="none" id="financial_procedures-audit_findings" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="724.9487" x2="724.3269" y1="1403.8949" y2="1413.8756"/><line style="stroke:#38617B;stroke-width:1.0;" x1="724.9487" x2="715.1931" y1="1403.8949" y2="1406.0926"/><line style="stroke:#38617B;stroke-width:1.0;" x1="724.9487" x2="719.76" y1="1403.8949" y2="1409.9841"/><ellipse cx="728.8401" cy="1399.328" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="790.3845" x2="797.54" y1="1327.2487" y2="1318.8941"/><ellipse cx="790.3845" cy="1327.2487" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="791.9" x2="797.976" y1="1319.3301" y2="1324.5341"/><!--MD5=[46ce05ac5f0aa8d4e1b2eda4c3257ad3]
+link users to audit_findings--><path codeLine="241" d="M556.12,509.2741 C493.97,628.1141 408.85,831.1841 435.5,1012.8741 C453.77,1137.3841 494.52,1273.0441 530.58,1377.2741 " fill="none" id="users-audit_findings" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="530.4818" x2="538.777" y1="1376.9981" y2="1382.5829"/><line style="stroke:#38617B;stroke-width:1.0;" x1="530.4818" x2="527.443" y1="1376.9981" y2="1386.5252"/><line style="stroke:#38617B;stroke-width:1.0;" x1="530.4818" x2="533.11" y1="1376.9981" y2="1384.5541"/><ellipse cx="528.5107" cy="1371.3311" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="554.7095" x2="559.84" y1="511.9343" y2="502.2041"/><ellipse cx="554.7095" cy="511.9343" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="554.4361" x2="561.5126" y1="503.8767" y2="507.608"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="95" x="436.5" y="1008.941">assigned_to_id</text><!--MD5=[46ce05ac5f0aa8d4e1b2eda4c3257ad3]
+link users to audit_findings--><path codeLine="242" d="M613.88,510.0741 C610.8,706.0041 604.08,1134.2641 600.27,1376.6941 " fill="none" id="users-audit_findings-1" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="600.2786" x2="606.1492" y1="1376.4351" y2="1384.5305"/><line style="stroke:#38617B;stroke-width:1.0;" x1="600.2786" x2="594.1508" y1="1376.4351" y2="1384.3376"/><line style="stroke:#38617B;stroke-width:1.0;" x1="600.2786" x2="600.15" y1="1376.4351" y2="1384.4341"/><ellipse cx="600.375" cy="1370.4359" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="613.8232" x2="614" y1="513.3126" y2="502.3141"/><ellipse cx="613.8232" cy="513.3126" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="609.9362" x2="617.9352" y1="506.2493" y2="506.3778"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="81" x="607.24" y="1008.941">closed_by_id</text><!--MD5=[96e4bd1b7c845644c6fa2d488e4c3490]
+link revinfo to audit_findings_aud--><path codeLine="243" d="M1578.01,161.8141 C1587.74,181.4541 1599.37,204.9141 1611.5,229.4041 " fill="none" id="revinfo-audit_findings_aud" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1611.4109" x2="1620.3373" y1="229.2144" y2="233.7223"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1611.4109" x2="1609.5827" y1="229.2144" y2="239.0459"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1611.4109" x2="1614.96" y1="229.2144" y2="236.3841"/><ellipse cx="1608.7491" cy="223.8371" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1572.694" x2="1579.8608" y1="160.0849" y2="156.53"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1574.0271" x2="1581.1939" y1="162.7724" y2="159.2176"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1578.0548" x2="1574.5" y1="161.8909" y2="154.7241"/><!--MD5=[7509eed937d740ebd9202fa36d997b68]
+link audit_findings to audit_evidences--><path codeLine="244" d="M470.28,1711.6141 C450.63,1735.7841 430.62,1760.3941 411.82,1783.5141 " fill="none" id="audit_findings-audit_evidences" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="412.028" x2="411.6347" y1="1783.2578" y2="1793.25"/><line style="stroke:#38617B;stroke-width:1.0;" x1="412.028" x2="402.3253" y1="1783.2578" y2="1785.6781"/><line style="stroke:#38617B;stroke-width:1.0;" x1="412.028" x2="406.98" y1="1783.2578" y2="1789.4641"/><ellipse cx="415.8139" cy="1778.6031" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="469.5035" x2="475.7155" y1="1706.2396" y2="1711.2805"/><line style="stroke:#38617B;stroke-width:1.0;" x1="467.6132" x2="473.8251" y1="1708.569" y2="1713.61"/><line style="stroke:#38617B;stroke-width:1.0;" x1="470.089" x2="475.13" y1="1711.866" y2="1705.6541"/><!--MD5=[44eb625b97e43da9787e75ae47c59e0a]
+link users to audit_evidences--><path codeLine="245" d="M485.95,493.0841 C394.25,565.3441 287.5,677.7341 287.5,809.3541 C287.5,809.3541 287.5,809.3541 287.5,1555.1541 C287.5,1630.6241 294.45,1715.0541 301.55,1781.5641 " fill="none" id="users-audit_evidences" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="301.5317" x2="308.3554" y1="1781.3702" y2="1788.6803"/><line style="stroke:#38617B;stroke-width:1.0;" x1="301.5317" x2="296.4246" y1="1781.3702" y2="1789.9678"/><line style="stroke:#38617B;stroke-width:1.0;" x1="301.5317" x2="302.39" y1="1781.3702" y2="1789.3241"/><ellipse cx="300.8879" cy="1775.4049" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="486.5558" x2="491.4763" y1="487.5403" y2="493.8482"/><line style="stroke:#38617B;stroke-width:1.0;" x1="484.1904" x2="489.1108" y1="489.3855" y2="495.6934"/><line style="stroke:#38617B;stroke-width:1.0;" x1="485.8621" x2="492.17" y1="493.1545" y2="488.2341"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="99" x="288.5" y="1186.671">uploaded_by_id</text><!--MD5=[5148781c87fa16c053134124f3f634b2]
+link revinfo to audit_evidences_aud--><path codeLine="246" d="M1660.14,143.7741 C1718.26,165.7441 1789.24,197.5541 1845.5,238.1941 C1859.52,248.3241 1873.21,259.9341 1886.26,272.2241 " fill="none" id="revinfo-audit_evidences_aud" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1886.17" x2="1896.0961" y1="272.1126" y2="273.3266"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1886.17" x2="1887.7839" y1="272.1126" y2="281.9815"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1886.17" x2="1891.94" y1="272.1126" y2="277.6541"/><ellipse cx="1881.8426" cy="267.9565" fill="none" rx="4" ry="4" style="stroke:#38617B;stroke-width:1.0;"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1655.0551" x2="1657.8578" y1="146.1519" y2="138.6589"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1657.865" x2="1660.6677" y1="147.2029" y2="139.71"/><line style="stroke:#38617B;stroke-width:1.0;" x1="1660.203" x2="1652.71" y1="143.8068" y2="141.0041"/><rect fill="#DDDDDD" height="58.8906" rx="5" ry="5" style="stroke:#000000;stroke-width:1.0;" width="524" x="795.5" y="2026.5366"/><ellipse cx="807" cy="2040.3334" fill="#17334A" rx="2.5" ry="2.5" style="stroke:#17334A;stroke-width:0.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="495" x="814.5" y="2044.5317">pole wymagane      PK  klucz główny      FK  klucz obcy      UQ  unikalność</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="496" x="801.5" y="2060.8286">Zielone tabele przechowują historię Envers. W tabelach z sufiksem _aud</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="512" x="801.5" y="2077.1254">tylko rev wskazuje kluczem obcym na revinfo. Raport nie ma własnej tabeli.</text><!--MD5=[ab2b8dc67918f243150563d460b82458]
+@startuml 14-erd
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 14   /   Model relacyjny bazy danych\n<size:13><color:#497184>PostgreSQL 17  •  tabele, kolumny i klucze według migracji Liquibase 001-004</color></size>
+skinparam nodesep 52
+skinparam ranksep 68
+hide circle
+entity departments #EAF3FA {
+ * id : BIGINT <<PK>>
+ * code : VARCHAR(32) <<UQ>>
+ * name : VARCHAR(150)
+   cost_center : VARCHAR(50)
+ * created_at : TIMESTAMPTZ
+}
+entity roles #EAF3FA {
+ * id : BIGINT <<PK>>
+ * name : VARCHAR(50) <<UQ>>
+}
+entity users #EAF3FA {
+ * id : BIGINT <<PK>>
+ * email : VARCHAR(255) <<UQ>>
+ * password_hash : VARCHAR(255)
+ * first_name : VARCHAR(100)
+ * last_name : VARCHAR(100)
+   department_id : BIGINT <<FK>>
+ * active : BOOLEAN
+ * created_at : TIMESTAMPTZ
+ * updated_at : TIMESTAMPTZ
+}
+entity user_roles #EAF3FA {
+ * user_id : BIGINT <<PK, FK>>
+ * role_id : BIGINT <<PK, FK>>
+}
+entity revinfo #DCF1EA {
+ * rev : BIGINT <<PK>>
+ * revtstmp : BIGINT
+   username : VARCHAR(255)
+}
+entity audits #EAF3FA {
+ * id : BIGINT <<PK>>
+ * reference_code : VARCHAR(32) <<UQ>>
+ * title : VARCHAR(255)
+   description : TEXT
+ * department_id : BIGINT <<FK>>
+ * lead_auditor_id : BIGINT <<FK>>
+   approver_id : BIGINT <<FK>>
+ * status : VARCHAR(32)
+ * fiscal_year : INTEGER
+ * planned_start_date : DATE
+ * planned_end_date : DATE
+   actual_start_date : DATE
+   actual_end_date : DATE
+ * version : BIGINT
+ * created_at : TIMESTAMPTZ
+ * updated_at : TIMESTAMPTZ
+}
+entity audits_aud #DCF1EA {
+ * id : BIGINT <<PK>>
+ * rev : BIGINT <<PK, FK>>
+   revtype : SMALLINT
+   reference_code : VARCHAR(32)
+   title : VARCHAR(255)
+   description : TEXT
+   department_id : BIGINT
+   lead_auditor_id : BIGINT
+   approver_id : BIGINT
+   status : VARCHAR(32)
+   fiscal_year : INTEGER
+   planned_start_date : DATE
+   planned_end_date : DATE
+   actual_start_date : DATE
+   actual_end_date : DATE
+   version : BIGINT
+   created_at : TIMESTAMPTZ
+   updated_at : TIMESTAMPTZ
+}
+entity financial_procedures #EAF3FA {
+ * id : BIGINT <<PK>>
+ * audit_id : BIGINT <<FK>>
+ * code : VARCHAR(50)
+ * name : VARCHAR(255)
+   description : TEXT
+ * risk_level : VARCHAR(20)
+ * verified : BOOLEAN
+   verified_amount : NUMERIC(19, 2)
+   verified_by_id : BIGINT <<FK>>
+   verified_at : TIMESTAMPTZ
+ * version : BIGINT
+ * created_at : TIMESTAMPTZ
+ * updated_at : TIMESTAMPTZ
+ - -
+ UQ (audit_id, code)
+}
+entity financial_procedures_aud #DCF1EA {
+ * id : BIGINT <<PK>>
+ * rev : BIGINT <<PK, FK>>
+   revtype : SMALLINT
+   audit_id : BIGINT
+   code : VARCHAR(50)
+   name : VARCHAR(255)
+   description : TEXT
+   risk_level : VARCHAR(20)
+   verified : BOOLEAN
+   verified_amount : NUMERIC(19, 2)
+   verified_by_id : BIGINT
+   verified_at : TIMESTAMPTZ
+   version : BIGINT
+   created_at : TIMESTAMPTZ
+   updated_at : TIMESTAMPTZ
+}
+entity audit_findings #EAF3FA {
+ * id : BIGINT <<PK>>
+ * audit_id : BIGINT <<FK>>
+   procedure_id : BIGINT <<FK>>
+ * reference_code : VARCHAR(50)
+ * title : VARCHAR(200)
+ * description : TEXT
+ * severity : VARCHAR(20)
+ * status : VARCHAR(30)
+   financial_impact : NUMERIC(19, 2)
+   remediation_plan : TEXT
+   due_date : DATE
+   assigned_to_id : BIGINT <<FK>>
+   closed_by_id : BIGINT <<FK>>
+   closed_at : TIMESTAMPTZ
+ * version : BIGINT
+ * created_at : TIMESTAMPTZ
+ * updated_at : TIMESTAMPTZ
+ - -
+ UQ (audit_id, reference_code)
+}
+entity audit_findings_aud #DCF1EA {
+ * id : BIGINT <<PK>>
+ * rev : BIGINT <<PK, FK>>
+   revtype : SMALLINT
+   audit_id : BIGINT
+   procedure_id : BIGINT
+   reference_code : VARCHAR(50)
+   title : VARCHAR(200)
+   description : TEXT
+   severity : VARCHAR(20)
+   status : VARCHAR(30)
+   financial_impact : NUMERIC(19, 2)
+   remediation_plan : TEXT
+   due_date : DATE
+   assigned_to_id : BIGINT
+   closed_by_id : BIGINT
+   closed_at : TIMESTAMPTZ
+   created_at : TIMESTAMPTZ
+   updated_at : TIMESTAMPTZ
+}
+entity audit_evidences #EAF3FA {
+ * id : BIGINT <<PK>>
+ * finding_id : BIGINT <<FK>>
+ * file_name : VARCHAR(255)
+ * content_type : VARCHAR(100)
+ * file_size : BIGINT
+ * storage_path : VARCHAR(500) <<UQ>>
+ * sha256_checksum : VARCHAR(64)
+   description : VARCHAR(500)
+ * uploaded_by_id : BIGINT <<FK>>
+ * created_at : TIMESTAMPTZ
+ * updated_at : TIMESTAMPTZ
+}
+entity audit_evidences_aud #DCF1EA {
+ * id : BIGINT <<PK>>
+ * rev : BIGINT <<PK, FK>>
+   revtype : SMALLINT
+   finding_id : BIGINT
+   file_name : VARCHAR(255)
+   content_type : VARCHAR(100)
+   file_size : BIGINT
+   storage_path : VARCHAR(500)
+   sha256_checksum : VARCHAR(64)
+   description : VARCHAR(500)
+   uploaded_by_id : BIGINT
+   created_at : TIMESTAMPTZ
+   updated_at : TIMESTAMPTZ
+}
+departments |o- -o{ users
+users ||- -o{ user_roles : user_id
+roles ||- -o{ user_roles
+departments ||- -o{ audits
+users ||- -o{ audits : lead_auditor_id
+users |o- -o{ audits : approver_id
+revinfo ||- -o{ audits_aud
+audits ||- -o{ financial_procedures
+users |o- -o{ financial_procedures : verified_by_id
+revinfo ||- -o{ financial_procedures_aud
+audits ||- -o{ audit_findings
+financial_procedures |o- -o{ audit_findings
+users |o- -o{ audit_findings : assigned_to_id
+users |o- -o{ audit_findings : closed_by_id
+revinfo ||- -o{ audit_findings_aud
+audit_findings ||- -o{ audit_evidences
+users ||- -o{ audit_evidences : uploaded_by_id
+revinfo ||- -o{ audit_evidences_aud
+legend bottom
+  *  pole wymagane      PK  klucz główny      FK  klucz obcy      UQ  unikalność
+  Zielone tabele przechowują historię Envers. W tabelach z sufiksem _aud
+  tylko rev wskazuje kluczem obcym na revinfo. Raport nie ma własnej tabeli.
+endlegend
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 11:25:05 CET 2021)
+(MIT source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>

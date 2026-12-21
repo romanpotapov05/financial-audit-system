@@ -1,0 +1,95 @@
+@startuml 13-deployment
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 13   /   Wdrożenie w środowisku lokalnym\n<size:13><color:#497184>Konfiguracja deweloperska  •  kontener bazy oraz osobne procesy aplikacji</color></size>
+skinparam nodesep 44
+skinparam ranksep 68
+node "Komputer deweloperski" {
+ node "Przeglądarka" as Browser {
+  artifact "Angular SPA\nJavaScript, HTML, CSS" as Web
+ }
+ node "Proces Node.js" {
+  artifact "Angular CLI\nng serve" as CLI
+ }
+ node "JVM 21" {
+  artifact "Aplikacja Spring Boot\nSpring MVC i Spring Security" as App
+  artifact "db.changelog-master.yaml\noraz migracje 001–004" as Mig
+  artifact "Szablony raportów PDF" as T #FFF0CE
+  App ..> Mig : Liquibase
+  App ..> T : projekt
+ }
+ folder "certs" {
+  artifact "private.pem" as Priv
+  artifact "public.pem" as Pub
+ }
+ node "Docker Compose" {
+  node "Kontener postgres:17-alpine" {
+   database "financial_audit\nPostgreSQL 17" as DB
+  }
+  storage "Wolumen postgres_data" as V
+  DB --> V : /var/lib/postgresql/data
+ }
+ folder "Magazyn dowodów\n«projekt»" as Storage #FFF0CE
+ CLI --> Web : HTTP • domyślnie port 4200
+ Web --> App : HTTP • localhost:8080/api\nJSON i token Bearer
+ App --> DB : JDBC • localhost:5432\nport hosta 127.0.0.1:5432
+ App ..> Priv : podpis JWT
+ App ..> Pub : sprawdzanie JWT
+ App ..> Storage : zapis i odczyt plików
+}
+note bottom of App
+  Adres API pochodzi z konfiguracji Angular.
+  Ścieżki kluczy można ustawić zmiennymi środowiskowymi.
+  Położenie magazynu dowodów pozostaje do ustalenia.
+end note
+@enduml

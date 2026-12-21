@@ -1,0 +1,113 @@
+@startuml 10-activity-audit
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 10   /   Przebieg audytu wewnętrznego\n<size:13><color:#497184>Proces biznesowy  •  opcjonalne czynności projektowane oznaczono kolorem bursztynowym</color></size>
+|ADMIN lub MANAGER|
+start
+:Wybierz dział, prowadzącego i terminy;
+|System|
+while (Błędne daty lub konflikt interesów?) is (tak)
+ :Odrzuć plan i wskaż przyczynę;
+ |ADMIN lub MANAGER|
+ :Popraw harmonogram lub wybór osoby;
+ |System|
+endwhile (nie)
+:Nadaj kod audytu i zapisz PLANNED;
+|Zespół audytu|
+:Zaplanuj zakres procedur;
+:Rozpocznij audyt;
+|System|
+:Ustaw IN_PROGRESS i actualStartDate;
+repeat
+ |Zespół audytu|
+ while (Pozostała procedura do zbadania?) is (tak)
+  :Oceń dokumenty i kwotę;
+  if (Wykryto niezgodność?) then (tak)
+   #FFF0CE:Zarejestruj ustalenie i plan naprawy;
+  endif
+  |System|
+  if (Weryfikujący należy do badanego działu?) then (tak)
+   :Odmów weryfikacji;
+   |Zespół audytu|
+   :Wskaż niezależnego weryfikującego;
+  else (nie)
+   |System|
+   :Zapisz verifiedBy, verifiedAt i verifiedAmount;
+  endif
+  |Zespół audytu|
+ endwhile (nie)
+ :Prowadzący lub ADMIN przekazuje audyt;
+ |System|
+ :Ustaw REVIEW i zablokuj edycję;
+ |ADMIN lub MANAGER|
+ :Przeanalizuj ustalenia i wybierz decyzję;
+ while (Brak uprawnień do wybranej decyzji lub konflikt SoD?) is (tak)
+  :Przekaż decyzję osobie uprawnionej;
+ endwhile (nie)
+ if (Wymagane poprawki?) then (tak)
+  |System|
+  :Przywróć IN_PROGRESS bez zmiany daty startu;
+ else (nie)
+  :Zapisz COMPLETED, approver i actualEndDate;
+ endif
+repeat while (Status IN_PROGRESS?) is (tak) not (nie)
+|Zespół audytu|
+if (Potrzebny raport?) then (tak)
+ #FFF0CE:Pobierz raport PDF;
+endif
+|ADMIN lub MANAGER|
+:Zleć archiwizację;
+|System|
+:Ustaw ARCHIVED;
+stop
+@enduml

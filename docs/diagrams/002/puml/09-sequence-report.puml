@@ -1,0 +1,116 @@
+@startuml 09-sequence-report
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 09   /   Generowanie raportu audytowego PDF\n<size:13><color:#497184>Projekt modułu report  •  eksport na żądanie po zatwierdzeniu audytu</color></size>
+hide footbox
+autonumber "<b>00</b>"
+skinparam sequenceMessageAlign center
+skinparam participantPadding 14
+skinparam responseMessageBelowArrow false
+
+actor "Użytkownik" as U
+boundary "Angular" as C
+control ReportController as API
+control ReportService as S
+entity "Repozytoria domenowe" as R
+participant "Thymeleaf" as T
+participant "OpenHTMLtoPDF" as PDF
+U -> C : Pobierz raport
+C -> API : GET /api/audits/{id}/report.pdf + JWT
+API -> S : generateReport(id, auth)
+activate S
+S -> R : pobierz audyt wraz z działem i osobami
+R --> S : Optional<Audit>
+break Nie znaleziono audytu
+ S --> API : brak danych
+ API --> C : 404
+end
+S -> S : sprawdź uprawnienia do eksportu
+alt Brak roli ADMIN, MANAGER lub AUDITOR
+ S --> API : odmowa dostępu
+ API --> C : 403
+else Stan inny niż COMPLETED lub ARCHIVED
+ S --> API : raport niedostępny
+ API --> C : 409
+else Eksport dozwolony
+ group Odczyt danych do raportu
+  S -> R : pobierz wszystkie procedury audytu
+  R --> S : lista procedur
+  S -> R : pobierz niezgodności według audytu
+  R --> S : również ustalenia bez procedury
+  opt Istnieją niezgodności
+   S -> R : pobierz metadane dowodów dla ustaleń
+   R --> S : wykaz dowodów
+  end
+  S -> S : zbuduj AuditReport i oblicz osobno\nsumVerified oraz sumImpact
+ end
+ S -> T : process(szablon, kontekst)
+ T --> S : XHTML
+ S -> PDF : renderuj dokument z polskimi znakami
+ alt Dokument utworzony
+  PDF --> S : byte[]
+  S --> API : PDF i nazwa pliku
+  API --> C : 200 • application/pdf
+  C --> U : Zapisz plik
+ else Błąd renderowania
+  PDF --> S : wyjątek
+  S --> API : błąd generowania
+  API --> C : 500 • ProblemDetail
+ end
+end
+deactivate S
+note over S,PDF
+  Wariant z bieżącymi danymi. Zachowanie treści z dnia zatwierdzenia
+  wymagałoby archiwizacji dokumentu lub danych źródłowych.
+end note
+@enduml

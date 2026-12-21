@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1320px" preserveAspectRatio="none" style="width:1630px;height:1320px;background:#FEFEFE;" version="1.1" viewBox="0 0 1630 1320" width="1630px" zoomAndPan="magnify"><defs/><g><text fill="#163F58" font-family="DejaVu Sans" font-size="20" lengthAdjust="spacing" textLength="286" x="665.5" y="18.5645">12   /   Komponenty systemu</text><text fill="#497184" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="576" x="520.5" y="35.3481">Monolit modułowy  •  niebieski oznacza istniejącą logikę, bursztynowy zakres projektowany</text><!--MD5=[e447e68053cee05477ff8a2b0d42deb5]
+cluster Angular 19--><rect fill="#F7FAFC" height="228.89" rx="5" ry="5" style="stroke:#9CB6C7;stroke-width:1.5;" width="192" x="405" y="45.4141"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="86" x="458" y="60.4092">Angular 19</text><!--MD5=[808d9bcca9ce12a79a792ec9e4280a27]
+cluster Spring Boot 4.2  •  Java 21--><rect fill="#F7FAFC" height="989.45" rx="5" ry="5" style="stroke:#9CB6C7;stroke-width:1.5;" width="1260" x="7" y="325.3041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="207" x="533.5" y="340.2992">Spring Boot 4.2  •  Java 21</text><!--MD5=[c42ed81cef7fdd2e33758127945b9a5b]
+entity UI--><rect fill="#FFF0CE" height="46.2969" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="145" x="428.5" y="80.4141"/><rect fill="#FFF0CE" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="553.5" y="85.4141"/><rect fill="#FFF0CE" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="551.5" y="87.4141"/><rect fill="#FFF0CE" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="551.5" y="91.4141"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="105" x="443.5" y="113.4092">Widoki i routing</text><!--MD5=[ec12e68d482471526d41adfe4cff0e6f]
+entity Session--><rect fill="#EAF3FA" height="62.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="161" x="420.5" y="195.7041"/><rect fill="#EAF3FA" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="561.5" y="200.7041"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="559.5" y="202.7041"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="559.5" y="206.7041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="121" x="435.5" y="228.6992">Obsługa sesji JWT</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="92" x="435.5" y="244.9961">«w budowie»</text><!--MD5=[7c695349c46007ea9070572a372e0422]
+entity Sec--><rect fill="#EAF3FA" height="62.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="153" x="424.5" y="360.3041"/><rect fill="#EAF3FA" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="557.5" y="365.3041"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="555.5" y="367.3041"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="555.5" y="371.3041"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="103" x="439.5" y="393.2992">Spring Security</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="113" x="439.5" y="409.5961">JWT i kontrola ról</text><!--MD5=[645d8587175d8f7ad110cd370775931d]
+entity API--><rect fill="#EAF3FA" height="62.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="151" x="425.5" y="491.8941"/><rect fill="#EAF3FA" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="556.5" y="496.8941"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="554.5" y="498.8941"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="554.5" y="502.8941"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="111" x="440.5" y="524.8892">Kontrolery REST</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="103" x="440.5" y="541.1861">i walidacja DTO</text><!--MD5=[bae64a0f682721a45e86ef5e026fef12]
+entity Errors--><rect fill="#EAF3FA" height="62.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="173" x="23.5" y="639.4841"/><rect fill="#EAF3FA" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="176.5" y="644.4841"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="174.5" y="646.4841"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="174.5" y="650.4841"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="133" x="38.5" y="672.4792">common.exception</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="96" x="38.5" y="688.7761">ProblemDetail</text><!--MD5=[39222abbbfd087a4fdab60e627dc976f]
+entity Auth--><rect fill="#EAF3FA" height="62.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="196" x="1025" y="736.0841"/><rect fill="#EAF3FA" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="1201" y="741.0841"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="1199" y="743.0841"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="1199" y="747.0841"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="31" x="1040" y="769.0792">auth</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="156" x="1040" y="785.3761">Logowanie i rejestracja</text><!--MD5=[feb5939ce823acf5a8245c3205b3c7a1]
+entity Users--><rect fill="#EAF3FA" height="62.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="163" x="246.5" y="736.0841"/><rect fill="#EAF3FA" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="389.5" y="741.0841"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="387.5" y="743.0841"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="387.5" y="747.0841"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="31" x="261.5" y="769.0792">user</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="123" x="261.5" y="785.3761">Konta, role i działy</text><!--MD5=[11a30810bf009ac97680ed75f71a1840]
+entity Audits--><rect fill="#EAF3FA" height="62.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="167" x="22.5" y="832.6741"/><rect fill="#EAF3FA" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="169.5" y="837.6741"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="167.5" y="839.6741"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="167.5" y="843.6741"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="34" x="37.5" y="865.6692">audit</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="127" x="37.5" y="881.9661">Cykl życia i historia</text><!--MD5=[4e962028d5674407a2cfe43d07312842]
+entity Procs--><rect fill="#EAF3FA" height="62.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="183" x="414.5" y="736.0841"/><rect fill="#EAF3FA" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="577.5" y="741.0841"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="575.5" y="743.0841"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="575.5" y="747.0841"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="72" x="429.5" y="769.0792">procedure</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="143" x="429.5" y="785.3761">Weryfikacja procedur</text><!--MD5=[2db1b58803e14e65b320ffdbf36fb997]
+entity Findings--><rect fill="#EAF3FA" height="62.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="222" x="319" y="832.6741"/><rect fill="#EAF3FA" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="521" y="837.6741"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="519" y="839.6741"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="519" y="843.6741"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="46" x="334" y="865.6692">finding</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="182" x="334" y="881.9661">Tworzenie i edycja ustaleń</text><!--MD5=[0fc11f9e08ec98fb0c86b9abc229efc8]
+entity FAPI--><rect fill="#FFF0CE" height="62.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="169" x="543.5" y="639.4841"/><rect fill="#FFF0CE" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="692.5" y="644.4841"/><rect fill="#FFF0CE" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="690.5" y="646.4841"/><rect fill="#FFF0CE" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="690.5" y="650.4841"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="118" x="558.5" y="672.4792">API niezgodności</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="129" x="558.5" y="688.7761">i obsługa statusów</text><!--MD5=[c62652df50fc261bd1a4b70e0d8d2d8a]
+entity Files--><rect fill="#FFF0CE" height="62.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="168" x="583" y="832.6741"/><rect fill="#FFF0CE" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="731" y="837.6741"/><rect fill="#FFF0CE" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="729" y="839.6741"/><rect fill="#FFF0CE" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="729" y="843.6741"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="128" x="598" y="865.6692">Obsługa dowodów</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="60" x="598" y="881.9661">SHA-256</text><!--MD5=[1bc1ecb909565d405ca0ef0740b7b6e5]
+entity Reports--><rect fill="#FFF0CE" height="62.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="150" x="760" y="639.4841"/><rect fill="#FFF0CE" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="890" y="644.4841"/><rect fill="#FFF0CE" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="888" y="646.4841"/><rect fill="#FFF0CE" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="888" y="650.4841"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="42" x="775" y="672.4792">report</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="110" x="775" y="688.7761">Budowa raportu</text><!--MD5=[3f7852d4a52afbe82ceb5afdd3cfef7b]
+entity Render--><rect fill="#FFF0CE" height="46.2969" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="249" x="958.5" y="840.8241"/><rect fill="#FFF0CE" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="1187.5" y="845.8241"/><rect fill="#FFF0CE" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="1185.5" y="847.8241"/><rect fill="#FFF0CE" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="1185.5" y="851.8241"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="209" x="973.5" y="873.8192">Thymeleaf + OpenHTMLtoPDF</text><!--MD5=[b9043c2a9c0284b5105a937d12c4195f]
+entity Repo--><rect fill="#EAF3FA" height="46.2969" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="231" x="314.5" y="984.9141"/><rect fill="#EAF3FA" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="525.5" y="989.9141"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="523.5" y="991.9141"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="523.5" y="995.9141"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="191" x="329.5" y="1017.9092">Repozytoria Spring Data JPA</text><!--MD5=[98debdbd1e7fc65cc980069a5574c645]
+entity ORM--><rect fill="#EAF3FA" height="46.2969" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="202" x="329" y="1104.8641"/><rect fill="#EAF3FA" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="511" y="1109.8641"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="509" y="1111.8641"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="509" y="1115.8641"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="162" x="344" y="1137.8592">Hibernate ORM i Envers</text><!--MD5=[f59958693c530ce7fffa9e89cfa89c3d]
+entity Rev--><rect fill="#EAF3FA" height="62.5938" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="207" x="326.5" y="1236.1641"/><rect fill="#EAF3FA" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="513.5" y="1241.1641"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="511.5" y="1243.1641"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="511.5" y="1247.1641"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="99" x="341.5" y="1269.1592">common.audit</text><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="167" x="341.5" y="1285.4561">CustomRevisionListener</text><!--MD5=[1200cabd2a84086424de0b397dfd2f71]
+entity L--><rect fill="#EAF3FA" height="46.2969" rx="5" ry="5" style="stroke:#386482;stroke-width:1.5;" width="105" x="1146.5" y="368.4541"/><rect fill="#EAF3FA" height="10" style="stroke:#386482;stroke-width:1.5;" width="15" x="1231.5" y="373.4541"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="1229.5" y="375.4541"/><rect fill="#EAF3FA" height="2" style="stroke:#386482;stroke-width:1.5;" width="4" x="1229.5" y="379.4541"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="65" x="1161.5" y="401.4492">Liquibase</text><!--MD5=[f9ba5bf973e7832d2ce5ed59077b93f7]
+entity DB--><path d="M1365.5,1254.8041 C1365.5,1244.8041 1427,1244.8041 1427,1244.8041 C1427,1244.8041 1488.5,1244.8041 1488.5,1254.8041 L1488.5,1280.1009 C1488.5,1290.1009 1427,1290.1009 1427,1290.1009 C1427,1290.1009 1365.5,1290.1009 1365.5,1280.1009 L1365.5,1254.8041 " fill="#E3F4F0" style="stroke:#22796E;stroke-width:1.5;"/><path d="M1365.5,1254.8041 C1365.5,1264.8041 1427,1264.8041 1427,1264.8041 C1427,1264.8041 1488.5,1264.8041 1488.5,1254.8041 " fill="none" style="stroke:#22796E;stroke-width:1.5;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="103" x="1375.5" y="1281.7992">PostgreSQL 17</text><!--MD5=[5ae79695dcaadcd84dbd6fcdb28f3d61]
+entity Store--><path d="M1288,980.2741 L1324,980.2741 A7.5,7.5 0 0 1 1329,985.2741 L1336,1001.2741 L1440,1001.2741 A5,5 0 0 1 1445,1006.2741 L1445,1030.8678 A5,5 0 0 1 1440,1035.8678 L1288,1035.8678 A5,5 0 0 1 1283,1030.8678 L1283,985.2741 A5,5 0 0 1 1288,980.2741 " fill="#FFF0CE" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="1283" x2="1336" y1="1001.2741" y2="1001.2741"/><text fill="#17334A" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacing" textLength="132" x="1293" y="1021.2692">Magazyn dowodów</text><!--MD5=[9eb08fefce1b2b13cb500944f3410f48]
+link UI to Session--><path d="M501,127.1141 C501,144.4441 501,168.7541 501,188.9341 " fill="none" id="UI-to-Session" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="501,193.8141,505,184.8141,501,188.8141,497,184.8141,501,193.8141" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[8230dd15e81564f02111997ad7e8de97]
+link Sec to API--><path d="M501,423.3141 C501,441.8741 501,465.6441 501,485.2341 " fill="none" id="Sec-to-API" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="501,490.1841,505,481.1841,501,485.1841,497,481.1841,501,490.1841" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[ed33a37c8c670676f8bc552265023433]
+link API to Errors--><path d="M425.27,526.5941 C358.24,531.6341 259.74,546.3641 185,588.4841 C165.29,599.5941 147.84,617.6941 134.74,634.0041 " fill="none" id="API-to-Errors" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="131.75,637.8041,140.4468,633.1818,134.8315,633.8665,134.1468,628.2513,131.75,637.8041" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="42" x="186" y="601.551">wyjątki</text><!--MD5=[35b34b4d27a4d3597af9f2ffda93764a]
+link API to Auth--><path d="M576.92,536.8741 C664.85,553.2841 812.77,586.2641 931,639.4841 C985.74,664.1341 1042.37,703.5541 1079.81,731.9241 " fill="none" id="API-to-Auth" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="1083.53,734.7641,1078.799,726.1259,1079.5542,731.7321,1073.9479,732.4872,1083.53,734.7641" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[bb7094ae251433f5f3abec780e19a742]
+link API to Users--><path d="M479.09,554.8641 C446.98,599.8141 387.29,683.3741 353.34,730.9041 " fill="none" id="API-to-Users" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="350.61,734.7241,359.101,729.7339,353.5202,730.6583,352.5958,725.0775,350.61,734.7241" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[228fecb2464c5a6603cfe6bee46b6133]
+link API to Audits--><path d="M462.78,554.8641 C412.32,595.5741 320.98,670.0241 245,736.0841 C210.03,766.4841 171.16,802.1341 143.43,827.8941 " fill="none" id="API-to-Audits" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="139.84,831.2341,149.1483,828.0161,143.4948,827.822,143.689,822.1684,139.84,831.2341" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[1f96d9598ea0ae4d771885ebf5952beb]
+link API to Procs--><path d="M501.63,554.8641 C502.55,599.3541 504.25,681.6841 505.24,729.4541 " fill="none" id="API-to-Procs" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="505.34,734.4441,509.1592,725.3659,505.24,729.4451,501.1608,725.5258,505.34,734.4441" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[aa6bf02caae1fbfd88faa71a3103490f]
+link API to FAPI--><path d="M527.62,554.7141 C547.94,578.0041 575.97,610.1441 597.25,634.5341 " fill="none" id="API-to-FAPI" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="600.42,638.1641,597.524,628.7506,597.1356,634.3941,591.4921,634.0057,600.42,638.1641" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[30f333ea10b9fd83ab1b867daf4f76b9]
+link FAPI to Findings--><path d="M628.27,702.4741 C627.94,735.2041 625.46,784.2841 614,798.6741 C604.27,810.9041 577.62,822.6741 547.52,832.7241 " fill="none" id="FAPI-to-Findings" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="542.89,834.2441,552.6887,835.2371,547.6405,832.6844,550.1932,827.6363,542.89,834.2441" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[8a78c9d69b069ab03b5b0e38c5d79f8d]
+link FAPI to Files--><path d="M634.27,702.5041 C641.15,736.2341 652.19,790.3541 659.52,826.2841 " fill="none" id="FAPI-to-Files" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="660.45,830.8441,662.5696,821.226,659.4502,825.945,654.7311,822.8257,660.45,830.8441" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[f5b462c41949f7ccaafcc01338a12d26]
+link API to Reports--><path d="M571.42,554.8941 C626.29,578.8041 702.34,611.9541 758.65,636.5041 " fill="none" id="API-to-Reports" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="763,638.3941,756.3495,631.1297,758.4169,636.3952,753.1514,638.4626,763,638.3941" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[455250b71ead800f06336eb99f5dd292]
+link Reports to Render--><path d="M859.99,702.4541 C883.51,729.9941 920.76,770.3441 959,798.6741 C979.21,813.6541 1003.4,827.0441 1025.03,837.6841 " fill="none" id="Reports-to-Render" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="1029.4,839.8041,1023.052,832.2739,1024.9025,837.6195,1019.5568,839.47,1029.4,839.8041" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="43" x="960" y="771.941">XHTML</text><!--MD5=[93efa3ad64f8a4947ce188d9c8aa13ce]
+link Reports to Repo--><path d="M834.78,702.3341 C832.8,749.6641 822.19,840.9341 772,895.2741 C715.62,956.3041 625.5,984.0941 551.93,996.7141 " fill="none" id="Reports-to-Repo" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="547.25,997.4841,556.7817,999.9635,552.1831,996.669,555.4776,992.0705,547.25,997.4841" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="80" x="810.5" y="868.541">dane audytu</text><!--MD5=[8c0b02975abeb74247208569e1978ea0]
+link Files to Repo--><path d="M615.87,895.6341 C573.15,921.2441 512.95,957.3341 472.76,981.4341 " fill="none" id="Files-to-Repo" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="468.77,983.8241,478.5454,982.6236,473.0575,981.2516,474.4295,975.7636,468.77,983.8241" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="66" x="556.61" y="942.341">metadane</text><!--MD5=[2c9dc12e7e76fe61cf8d9d10e68eac98]
+link Findings to Repo--><path d="M430,895.4541 C430,919.9041 430,953.9941 430,978.0441 " fill="none" id="Findings-to-Repo" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="430,983.0341,434,974.0341,430,978.0341,426,974.0341,430,983.0341" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[40f898b74713b5c666e428a9ea822d96]
+link Auth to Repo--><path d="M1195.56,799.1041 C1208.56,807.9841 1220.37,819.0641 1228,832.6741 C1241.6,856.9441 1246.26,874.2741 1228,895.2741 C1184.31,945.5041 764.3,982.8541 551.83,998.6941 " fill="none" id="Auth-to-Repo" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="547.11,999.0441,556.3823,1002.3644,552.0962,998.6726,555.788,994.3865,547.11,999.0441" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[8be3d2c6fc066511596d1a217f7db8f8]
+link Users to Repo--><path d="M296.8,799.1441 C288.78,809.0241 281.22,820.5641 277,832.6741 C267.85,858.9441 268.58,868.7541 277,895.2741 C289.85,935.7541 328.64,963.8341 363.95,981.7241 " fill="none" id="Users-to-Repo" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="368.23,983.8441,361.9303,976.2735,363.7465,981.6309,358.3891,983.4471,368.23,983.8441" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[97d54767ef513734c1cf68d77bd38b53]
+link Audits to Repo--><path d="M142.61,895.6241 C164.28,912.5141 192.92,932.7341 221,946.2741 C252.32,961.3741 288.13,973.4741 321.16,982.7741 " fill="none" id="Audits-to-Repo" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="325.83,984.0741,318.2184,977.824,321.0102,982.744,316.0902,985.5357,325.83,984.0741" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[2ce6c8e740632a2512c62b42471c4f7e]
+link Procs to Repo--><path d="M414.04,797.4241 C412.68,797.8441 411.34,798.2641 410,798.6741 C360.31,814.0641 328.98,790.8941 298,832.6741 C258.64,885.7541 333.79,947.2541 385.95,981.2041 " fill="none" id="Procs-to-Repo" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="389.97,983.7841,384.5497,975.5609,385.7599,981.0868,380.2341,982.297,389.97,983.7841" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[f32fd6ac9fdc0af41e629c9a65107456]
+link Repo to ORM--><path d="M430,1031.5241 C430,1050.4641 430,1077.6841 430,1098.2241 " fill="none" id="Repo-to-ORM" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="430,1103.1241,434,1094.1241,430,1098.1241,426,1094.1241,430,1103.1241" style="stroke:#38617B;stroke-width:1.0;"/><!--MD5=[7b557ca31d5fd5c781d4d858fcb7b782]
+link Audits to ORM--><path d="M118.38,895.4841 C135.03,933.1041 167.96,996.8241 214,1035.8641 C249.88,1066.2841 297.38,1087.8141 338.7,1102.2841 " fill="none" id="Audits-to-ORM" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="343.32,1103.8741,336.1131,1097.1613,338.5925,1102.2459,333.508,1104.7253,343.32,1103.8741" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="78" x="215" y="1012.631">AuditReader</text><!--MD5=[05a5293319f12330aed74b6ceaa3175b]
+link ORM to Rev--><path d="M430,1151.4041 C430,1172.4841 430,1204.4741 430,1229.3741 " fill="none" id="ORM-to-Rev" style="stroke:#38617B;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#38617B" points="430,1234.3441,434,1225.3441,430,1229.3441,426,1225.3441,430,1234.3441" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="76" x="431" y="1198.231">autor rewizji</text><!--MD5=[981a3c526b1518f404318be67f50c79f]
+link Session to Sec--><path d="M501,258.5841 C501,285.5241 501,324.8341 501,353.5541 " fill="none" id="Session-to-Sec" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="501,358.3641,505,349.3641,501,353.3641,497,349.3641,501,358.3641" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="163" x="502" y="305.371">HTTP / JSON + Bearer JWT</text><!--MD5=[6776d70490b2127bc902fc60af5d0356]
+link Files to Store--><path d="M751.38,887.8741 C762,890.5041 772.73,893.0341 783,895.2741 C997.26,941.9041 1055.2,931.5541 1269,980.2741 C1271.49,980.8341 1274.01,981.4341 1276.56,982.0441 " fill="none" id="Files-to-Store" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="1281.05,983.1441,1273.2554,977.1238,1276.1926,981.9583,1271.3581,984.8956,1281.05,983.1441" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="24" x="1085.13" y="942.341">pliki</text><!--MD5=[3dc06c445b37507de0d4bfdeddf294ba]
+link ORM to DB--><path d="M531.35,1139.8841 C689.36,1157.3041 1003.82,1193.8441 1269,1236.1641 C1298.62,1240.8841 1331.19,1246.9741 1359.02,1252.4541 " fill="none" id="ORM-to-DB" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="1363.77,1253.3941,1355.7197,1247.7202,1358.8655,1252.4217,1354.164,1255.5675,1363.77,1253.3941" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="31" x="1016.98" y="1198.231">JDBC</text><!--MD5=[7685326d289641b29e759975b74cca09]
+link L to DB--><path d="M1251.94,391.9341 C1340.48,393.8941 1509,412.0841 1509,522.1941 C1509,522.1941 1509,522.1941 1509,1129.0141 C1509,1172.4341 1478.44,1214.0641 1454.64,1239.9041 " fill="none" id="L-to-DB" style="stroke:#38617B;stroke-width:1.0;"/><polygon fill="#38617B" points="1451.31,1243.4341,1460.3911,1239.6217,1454.7368,1239.7931,1454.5655,1234.1388,1451.31,1243.4341" style="stroke:#38617B;stroke-width:1.0;"/><text fill="#17334A" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacing" textLength="112" x="1510" y="868.541">migracje 001-004</text><!--MD5=[02e3c564580a3a4ebf58b183a9e50203]
+@startuml 12-components
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam sequenceArrowColor #38617B
+skinparam sequenceParticipantBorderColor #386482
+skinparam sequenceParticipantBackgroundColor #EAF3FA
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #17334A
+skinparam titleFontColor #163F58
+skinparam titleFontSize 20
+skinparam arrowColor #38617B
+skinparam arrowFontSize 13
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam stereotypeCBackgroundColor #D1EDE9
+skinparam stereotypeEBackgroundColor #FFE6BF
+skinparam sequenceLifeLineBorderColor #7895A8
+skinparam sequenceGroupBackgroundColor #DAE9F4
+skinparam sequenceGroupBorderColor #62829A
+skinparam sequenceDividerBackgroundColor #D5EFEB
+skinparam sequenceDividerBorderColor #398579
+skinparam activityDiamondBackgroundColor #FEEDC9
+skinparam activityDiamondBorderColor #99661D
+skinparam swimlaneBorderColor #9CB3C1
+skinparam swimlaneTitleBackgroundColor #DAE9F4
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #386482
+skinparam stateBackgroundColor #E3F4F0
+skinparam stateBorderColor #22796E
+skinparam usecaseBackgroundColor #EAF3FA
+skinparam usecaseBorderColor #386482
+skinparam participantBackgroundColor #EAF3FA
+skinparam participantBorderColor #386482
+skinparam actorBackgroundColor #E3F4F0
+skinparam actorBorderColor #22796E
+skinparam databaseBackgroundColor #E3F4F0
+skinparam databaseBorderColor #22796E
+skinparam componentBackgroundColor #EAF3FA
+skinparam componentBorderColor #386482
+skinparam activityBackgroundColor #E3F4F0
+skinparam activityBorderColor #22796E
+skinparam nodeBackgroundColor #F7FAFC
+skinparam nodeBorderColor #9CB6C7
+skinparam artifactBackgroundColor #EAF3FA
+skinparam artifactBorderColor #386482
+skinparam rectangleBackgroundColor #F7FAFC
+skinparam rectangleBorderColor #9CB6C7
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageBorderColor #9CB6C7
+skinparam noteBackgroundColor #FFF3D9
+skinparam noteBorderColor #B58232
+title 12   /   Komponenty systemu\n<size:13><color:#497184>Monolit modułowy  •  niebieski oznacza istniejącą logikę, bursztynowy zakres projektowany</color></size>
+skinparam componentStyle uml2
+skinparam nodesep 42
+skinparam ranksep 68
+package "Angular 19" {
+ [Widoki i routing] as UI #FFF0CE
+ [Obsługa sesji JWT\n«w budowie»] as Session
+ UI - -> Session
+}
+package "Spring Boot 4.2  •  Java 21" {
+ [Spring Security\nJWT i kontrola ról] as Sec
+ [Kontrolery REST\ni walidacja DTO] as API
+ [common.exception\nProblemDetail] as Errors
+ [auth\nLogowanie i rejestracja] as Auth
+ [user\nKonta, role i działy] as Users
+ [audit\nCykl życia i historia] as Audits
+ [procedure\nWeryfikacja procedur] as Procs
+ [finding\nTworzenie i edycja ustaleń] as Findings
+ [API niezgodności\ni obsługa statusów] as FAPI #FFF0CE
+ [Obsługa dowodów\nSHA-256] as Files #FFF0CE
+ [report\nBudowa raportu] as Reports #FFF0CE
+ [Thymeleaf + OpenHTMLtoPDF] as Render #FFF0CE
+ [Repozytoria Spring Data JPA] as Repo
+ [Hibernate ORM i Envers] as ORM
+ [common.audit\nCustomRevisionListener] as Rev
+ [Liquibase] as L
+ Sec - -> API
+ API ..> Errors : wyjątki
+ API - -> Auth
+ API - -> Users
+ API - -> Audits
+ API - -> Procs
+ API - -> FAPI
+ FAPI - -> Findings
+ FAPI - -> Files
+ API - -> Reports
+ Reports - -> Render : XHTML
+ Reports - -> Repo : dane audytu
+ Files - -> Repo : metadane
+ Findings - -> Repo
+ Auth - -> Repo
+ Users - -> Repo
+ Audits - -> Repo
+ Procs - -> Repo
+ Repo - -> ORM
+ Audits ..> ORM : AuditReader
+ ORM ..> Rev : autor rewizji
+}
+database "PostgreSQL 17" as DB
+folder "Magazyn dowodów" as Store #FFF0CE
+Session - -> Sec : HTTP / JSON + Bearer JWT
+Files - -> Store : pliki
+ORM - -> DB : JDBC
+L - -> DB : migracje 001-004
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 11:25:05 CET 2021)
+(MIT source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>
