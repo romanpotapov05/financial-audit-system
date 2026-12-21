@@ -5,13 +5,13 @@ import com.audit.system.auth.dto.CurrentUserResponse;
 import com.audit.system.auth.dto.LoginRequest;
 import com.audit.system.auth.dto.RegisterRequest;
 import com.audit.system.auth.service.AuthService;
+import com.audit.system.auth.service.JwtService;
 import com.audit.system.user.dto.UserResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -33,11 +33,7 @@ public class AuthController {
     @GetMapping("/me")
     public ResponseEntity<CurrentUserResponse> me(Authentication authentication){
         String name = authentication.getName();
-        List<String> roles = authentication.getAuthorities().stream()
-                .map(GrantedAuthority::getAuthority)
-                .filter(authority -> authority.startsWith("ROLE_"))
-                .map(role -> role.replace("ROLE_", ""))
-                .toList();
+        List<String> roles = JwtService.roleNames(authentication.getAuthorities());
         return ResponseEntity.ok(new CurrentUserResponse(name, roles));
     }
 }

@@ -45,7 +45,7 @@ Use a bearer token for all four endpoints.
 | `GET /api/evidence/{id}/verify` | Expected and actual SHA-256, verification time and `valid`. |
 | `GET /api/evidence/{id}/download` | Attachment after size and checksum checks. A mismatch returns 409 and a missing file returns 404. |
 
-Admins, managers, the lead auditor and the assigned auditee in the audited department can upload while the audit is `IN_PROGRESS` and the finding is neither `CLOSED` nor `ACCEPTED_RISK`. Admins, managers and auditors can read all evidence. Auditees can read evidence within their department. Access requires an active account and a role present in both the token and the current account.
+Admins, managers, the lead auditor and the assigned auditee in the audited department can upload while the audit is `IN_PROGRESS` and the finding is neither `CLOSED` nor `ACCEPTED_RISK`. Admins, managers and auditors can read all evidence. Auditees can read evidence within their department. Each request uses current database roles. Deactivating an account or removing a role listed in its JWT invalidates that token across the API.
 
 The server checks the MIME type and file signature for PDF, JPEG and PNG up to 10 MiB. This check does not scan for malware. Set `EVIDENCE_DIR` to a private, persistent directory writable by the backend. The default is `storage/evidence` relative to the working directory. Back up this directory alongside PostgreSQL, which stores the metadata and checksums.
 
@@ -65,10 +65,10 @@ With JDK 21 installed, run the following from the repository root. The Maven wra
 
 ```bash
 cd backend
-./mvnw -Dtest=AuditServiceTest,AuditHistoryServiceTest,CustomUserDetailsServiceTest,JwtServiceTest,FileStorageServiceTest test
+./mvnw -Dtest=AuditServiceTest,AuditHistoryServiceTest,AuthServiceTest,CustomUserDetailsServiceTest,JwtServiceTest,FileStorageServiceTest test
 ```
 
-The tests cover workflow transitions, conflicts of interest, department access, stale updates, revision mapping and authentication. To include the Spring context and evidence API tests, start Docker and run `./mvnw verify` from `backend/`. Testcontainers provisions PostgreSQL and evidence tests use temporary storage.
+The tests cover workflow transitions, conflicts of interest, department access, stale updates, revision mapping and authentication. To include the Spring context, security and evidence API tests, start Docker and run `./mvnw verify` from `backend/`. Testcontainers provisions PostgreSQL and evidence tests use temporary storage.
 
 ## Run the API locally
 
@@ -84,6 +84,10 @@ if [ ! -e certs/private.pem ] && [ ! -e certs/public.pem ]; then
 fi
 ./mvnw spring-boot:run
 ```
+
+To create the first active admin, set `APP_BOOTSTRAP_ENABLED=true`, `APP_BOOTSTRAP_EMAIL` and `APP_BOOTSTRAP_PASSWORD` in the environment before starting the API. Use a unique password of at least 8 characters and at most 72 UTF-8 bytes. Remove these variables after the first run. Bootstrap is disabled by default and skips creation if any admin exists. Registering through the API creates an inactive auditee who needs admin approval.
+
+Angular can call the API from `http://localhost:4200` by default. Set `CORS_ALLOWED_ORIGINS` to a comma-separated list of origins to override it.
 
 Once PostgreSQL is ready and Liquibase has applied the migrations, open [Swagger UI](http://localhost:8080/swagger-ui.html) to explore the endpoints and request schemas. The OpenAPI document is available at [`/v3/api-docs`](http://localhost:8080/v3/api-docs).
 

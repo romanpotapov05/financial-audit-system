@@ -18,7 +18,6 @@ import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -33,7 +32,7 @@ class CustomUserDetailsServiceTest {
         String email = "test@test.mail";
         User user = createUser(email, RoleName.AUDITOR, true);
 
-        when(userRepository.findByEmail(email)).thenReturn(Optional.of(user));
+        when(userRepository.findByEmailIgnoreCase(email)).thenReturn(Optional.of(user));
 
         UserDetails result = customUserDetailsService.loadUserByUsername(email);
 
@@ -48,7 +47,7 @@ class CustomUserDetailsServiceTest {
         String email = "test@test.mail";
         User user = createUser(email, RoleName.AUDITEE, false);
 
-        when(userRepository.findByEmail(email)).thenReturn(Optional.of(user));
+        when(userRepository.findByEmailIgnoreCase(email)).thenReturn(Optional.of(user));
 
         UserDetails result = customUserDetailsService.loadUserByUsername(email);
 
@@ -61,11 +60,21 @@ class CustomUserDetailsServiceTest {
     void loadUserByUsername_whenUserDoesNotExist_throwsUsernameNotFoundException() {
         String email = "test_2@test.mail";
 
-        when(userRepository.findByEmail(email)).thenReturn(Optional.empty());
+        when(userRepository.findByEmailIgnoreCase(email)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> customUserDetailsService.loadUserByUsername(email))
                 .isInstanceOf(UsernameNotFoundException.class)
                 .hasMessageContaining("User not found with email: " + email);
+    }
+
+    @Test
+    void returnsAllRolesAssignedInDatabase() {
+        User user = createUser("admin@example.org", RoleName.ADMIN, true);
+        user.setRoles(Set.of(new Role(1L, RoleName.ADMIN), new Role(2L, RoleName.MANAGER)));
+        when(userRepository.findByEmailIgnoreCase(user.getEmail())).thenReturn(Optional.of(user));
+
+        assertThat(customUserDetailsService.loadUserByUsername(user.getEmail()).getAuthorities())
+                .extracting(GrantedAuthority::getAuthority).containsExactlyInAnyOrder("ROLE_ADMIN", "ROLE_MANAGER");
     }
 
     private User createUser(String email, RoleName roleName, boolean isActive) {

@@ -75,8 +75,13 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(AccessDeniedException.class)
     public ProblemDetail handleAccessDenied(AccessDeniedException ex) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
-        problem.setTitle("Forbidden");
+        return securityProblem(HttpStatus.FORBIDDEN);
+    }
+
+    public static ProblemDetail securityProblem(HttpStatus status) {
+        String detail = status == HttpStatus.UNAUTHORIZED ? "Authentication required." : "Access denied.";
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, detail);
+        problem.setTitle(status.getReasonPhrase());
         problem.setProperty("timestamp", Instant.now());
         return problem;
     }

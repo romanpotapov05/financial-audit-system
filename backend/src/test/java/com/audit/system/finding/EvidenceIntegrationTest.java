@@ -151,10 +151,10 @@ class EvidenceIntegrationTest extends AbstractIntegrationTest {
         String stale = token(lead);
         lead.setRoles(Set.of());
         users.saveAndFlush(lead);
-        mvc.perform(get(url).header("Authorization", stale)).andExpect(status().isForbidden());
+        mvc.perform(get(url).header("Authorization", stale)).andExpect(status().isUnauthorized());
         assigned.setActive(false);
         users.saveAndFlush(assigned);
-        upload(assigned).andExpect(status().isForbidden());
+        upload(assigned).andExpect(status().isUnauthorized());
     }
 
     @Test

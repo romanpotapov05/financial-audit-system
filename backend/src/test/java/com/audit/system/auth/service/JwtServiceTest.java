@@ -80,6 +80,12 @@ class JwtServiceTest {
         assertThat(claims.getClaimAsStringList("roles")).containsExactly("AUDITOR");
     }
 
+    @Test
+    void roleNamesStripsOnlyTheLeadingPrefix() {
+        Authentication auth = createAuth("user@example.org", "ROLE_ROLE_MANAGER", "SCOPE_ROLE_ADMIN");
+        assertThat(JwtService.roleNames(auth.getAuthorities())).containsExactly("ROLE_MANAGER");
+    }
+
     private Authentication createAuth(String email, String... authorities) {
         List<SimpleGrantedAuthority> grantedAuthorities = Arrays.stream(authorities)
                 .map(SimpleGrantedAuthority::new)

@@ -1,6 +1,7 @@
 package com.audit.system.user.repository;
 
 import com.audit.system.user.entity.User;
+import com.audit.system.user.entity.RoleName;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -14,7 +15,12 @@ public interface UserRepository extends JpaRepository<User, Long>, JpaSpecificat
     @EntityGraph(attributePaths = "roles")
     Optional<User> findByEmail(String email);
 
-    boolean existsByEmail(String email);
+    boolean existsByEmailIgnoreCase(String email);
+
+    boolean existsByRoles_Name(RoleName name);
+
+    @EntityGraph(attributePaths = "roles")
+    Optional<User> findByEmailIgnoreCase(String email);
 
     @EntityGraph(attributePaths = { "department" })
     Optional<User> findWithDetailsById(Long id);

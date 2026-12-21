@@ -6,20 +6,16 @@ import com.audit.system.auth.dto.LoginRequest;
 import com.audit.system.auth.dto.RegisterRequest;
 import com.audit.system.common.exception.BusinessRuleViolationException;
 import com.audit.system.user.dto.UserResponse;
-import com.audit.system.user.entity.Department;
 import com.audit.system.user.entity.Role;
 import com.audit.system.user.entity.RoleName;
 import com.audit.system.user.entity.User;
 import com.audit.system.user.mapper.UserMapper;
-import com.audit.system.user.repository.DepartmentRepository;
 import com.audit.system.user.repository.RoleRepository;
 import com.audit.system.user.repository.UserRepository;
-import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,13 +33,12 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
-    private final DepartmentRepository departmentRepository;
     private final PasswordEncoder passwordEncoder;
 
     private final UserMapper userMapper;
 
     public AuthResponse login(LoginRequest request) {
-        String email = request.email().trim().toLowerCase();
+        String email = request.email();
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(email, request.password())
         );
@@ -51,9 +46,9 @@ public class AuthService {
     }
     @Transactional
     public UserResponse register(RegisterRequest request) {
-        String email = request.email().trim().toLowerCase();
-        if (userRepository.existsByEmail(email)){
-            throw new BusinessRuleViolationException("Email is already registered: " + email);
+        String email = request.email();
+        if (userRepository.existsByEmailIgnoreCase(email)) {
+            throw new BusinessRuleViolationException("Email is already registered.");
         }
         Role defaultRole = roleRepository.findByName(RoleName.AUDITEE).orElseThrow(() -> new IllegalStateException("Default role AUDITEE not found"));
         User user = User.builder()
@@ -71,11 +66,7 @@ public class AuthService {
     }
     private AuthResponse buildAuthResponse(Authentication authentication) {
         String token = jwtService.generateToken(authentication);
-        List<String> roles = authentication.getAuthorities().stream()
-                .map(GrantedAuthority::getAuthority)
-                .filter(authority -> authority.startsWith("ROLE_"))
-                .map(role -> role.replace("ROLE_", ""))
-                .toList();
+        List<String> roles = JwtService.roleNames(authentication.getAuthorities());
         return new AuthResponse(token,
                 "Bearer",
                 jwtProperties.expirationMinutes() * 60,
