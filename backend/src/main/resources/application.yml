@@ -1,4 +1,8 @@
 spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
   application:
     name: financial-audit-system
   datasource:
@@ -24,3 +28,7 @@ security:
     private-key: ${JWT_PRIVATE_KEY_PATH:file:certs/private.pem}
     public-key: ${JWT_PUBLIC_KEY_PATH:file:certs/public.pem}
     expiration-minutes: 60
+
+app:
+  storage:
+    evidence-dir: ${EVIDENCE_DIR:storage/evidence}

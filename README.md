@@ -34,26 +34,41 @@ Create an audit with `POST /api/audits`. Each subsequent action uses `POST /api/
 - **Department access.** Users with only the auditee role can list and view audits for their own department. The service checks both list filters and direct lookups by ID.
 - **Revision history.** `GET /api/audits/{id}/history` returns revisions in chronological order. [AuditHistoryService](backend/src/main/java/com/audit/system/audit/service/AuditHistoryService.java) uses Hibernate Envers to retrieve earlier values, including the status, lead auditor and approver.
 
+## Finding evidence
+
+Use a bearer token for all four endpoints.
+
+| Request | Result |
+| --- | --- |
+| `POST /api/findings/{findingId}/evidence` | Multipart `file` and optional `description` (up to 500 characters). Returns 201 with metadata. |
+| `GET /api/findings/{findingId}/evidence` | Metadata, newest first, including uploader and SHA-256. |
+| `GET /api/evidence/{id}/verify` | Expected and actual SHA-256, verification time and `valid`. |
+| `GET /api/evidence/{id}/download` | Attachment after size and checksum checks. A mismatch returns 409 and a missing file returns 404. |
+
+Admins, managers, the lead auditor and the assigned auditee in the audited department can upload while the audit is `IN_PROGRESS` and the finding is neither `CLOSED` nor `ACCEPTED_RISK`. Admins, managers and auditors can read all evidence. Auditees can read evidence within their department. Access requires an active account and a role present in both the token and the current account.
+
+The server checks the MIME type and file signature for PDF, JPEG and PNG up to 10 MiB. This check does not scan for malware. Set `EVIDENCE_DIR` to a private, persistent directory writable by the backend. The default is `storage/evidence` relative to the working directory. Back up this directory alongside PostgreSQL, which stores the metadata and checksums.
+
 ## Project status
 
 | Area | Current scope |
 | --- | --- |
 | REST API | JWT authentication, users, departments, financial procedures, audit workflow and revision history |
-| Findings and evidence | Database schema, entities, repositories, DTOs and mappers. The REST workflow is still in development. |
+| Findings and evidence | Finding workflow, file upload, listing, download and SHA-256 verification. |
 | Angular 19 frontend | Authentication service, route guard and HTTP interceptor. The audit screens are still in development. |
 
 See the [database migrations](backend/src/main/resources/db/changelog/changes/) and [design diagrams](docs/diagrams/) for more detail. The diagrams also cover planned functionality.
 
 ## Run the unit tests
 
-With JDK 21 installed, run the following from the repository root. The Maven wrapper downloads dependencies on the first run. These four test classes do not require a running database or Docker.
+With JDK 21 installed, run the following from the repository root. The Maven wrapper downloads dependencies on the first run. These five test classes do not require a running database or Docker.
 
 ```bash
 cd backend
-./mvnw -Dtest=AuditServiceTest,AuditHistoryServiceTest,CustomUserDetailsServiceTest,JwtServiceTest test
+./mvnw -Dtest=AuditServiceTest,AuditHistoryServiceTest,CustomUserDetailsServiceTest,JwtServiceTest,FileStorageServiceTest test
 ```
 
-The tests cover workflow transitions, conflicts of interest, department access, stale updates, revision mapping and authentication. To include the Spring application context test, start Docker and run `./mvnw test` from `backend/`. Testcontainers provisions PostgreSQL for that test.
+The tests cover workflow transitions, conflicts of interest, department access, stale updates, revision mapping and authentication. To include the Spring context and evidence API tests, start Docker and run `./mvnw verify` from `backend/`. Testcontainers provisions PostgreSQL and evidence tests use temporary storage.
 
 ## Run the API locally
 
