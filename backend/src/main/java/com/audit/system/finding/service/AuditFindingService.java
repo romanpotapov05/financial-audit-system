@@ -44,7 +44,8 @@ public class AuditFindingService {
 
     @Transactional
     public FindingResponse createFinding(Long auditId, CreateFindingRequest request, Authentication auth) {
-        Audit audit = findAuditById(auditId);
+        Audit audit = auditRepository.findForUpdateById(auditId)
+                .orElseThrow(() -> new EntityNotFoundException("Audit not found with id: " + auditId));
         assertCanModify(audit, auth);
         assertAuditInProgress(audit);
 
@@ -85,7 +86,7 @@ public class AuditFindingService {
 
     @Transactional
     public FindingResponse updateFinding(Long id, UpdateFindingRequest request, Authentication auth) {
-        AuditFinding finding = findFindingById(id);
+        AuditFinding finding = findFindingForUpdate(id);
 
         Audit audit = finding.getAudit();
         assertCanModify(audit, auth);
@@ -131,7 +132,7 @@ public class AuditFindingService {
 
     @Transactional
     public FindingResponse updateFindingStatus(Long id, UpdateFindingStatusRequest request, Authentication auth) {
-        AuditFinding finding = findFindingById(id);
+        AuditFinding finding = findFindingForUpdate(id);
         Audit audit = finding.getAudit();
         assertAuditInProgress(audit);
 
@@ -319,6 +320,12 @@ public class AuditFindingService {
                 && audit.getLeadAuditor().getId().equals(user.getId())) {
             throw new BusinessRuleViolationException("Lead auditor cannot be assigned to a finding");
         }
+    }
+
+    private AuditFinding findFindingForUpdate(Long id) {
+        auditRepository.lockByFindingId(id)
+                .orElseThrow(() -> new EntityNotFoundException("Finding not found with id: " + id));
+        return findFindingById(id);
     }
 
     private AuditFinding findFindingById(Long id) {

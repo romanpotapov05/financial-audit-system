@@ -39,7 +39,8 @@ public class ProcedureService {
 
     @Transactional
     public ProcedureResponse createProcedure(Long auditId, CreateProcedureRequest request, Authentication auth) {
-        Audit audit = findAuditById(auditId);
+        Audit audit = auditRepository.findForUpdateById(auditId)
+                .orElseThrow(() -> new EntityNotFoundException("Audit not found with id: " + auditId));
         assertCanModify(audit, auth);
         assertAuditEditable(audit);
 
@@ -63,7 +64,7 @@ public class ProcedureService {
 
     @Transactional
     public ProcedureResponse updateProcedure(Long id, UpdateProcedureRequest request, Authentication auth) {
-        FinancialProcedure procedure = findProcedureById(id);
+        FinancialProcedure procedure = findProcedureForUpdate(id);
 
         Audit audit = procedure.getAudit();
         assertCanModify(audit, auth);
@@ -93,7 +94,7 @@ public class ProcedureService {
 
     @Transactional
     public void deleteProcedure(Long id, Authentication auth) {
-        FinancialProcedure procedure = findProcedureById(id);
+        FinancialProcedure procedure = findProcedureForUpdate(id);
 
         Audit audit = procedure.getAudit();
         assertCanModify(audit, auth);
@@ -116,7 +117,7 @@ public class ProcedureService {
 
     @Transactional
     public ProcedureResponse verifyProcedure(Long id, VerifyProcedureRequest request, Authentication auth) {
-        FinancialProcedure procedure = findProcedureById(id);
+        FinancialProcedure procedure = findProcedureForUpdate(id);
 
         Audit audit = procedure.getAudit();
         assertCanModify(audit, auth);
@@ -143,7 +144,7 @@ public class ProcedureService {
 
     @Transactional
     public ProcedureResponse unverifyProcedure(Long id, Authentication auth) {
-        FinancialProcedure procedure = findProcedureById(id);
+        FinancialProcedure procedure = findProcedureForUpdate(id);
 
         Audit audit = procedure.getAudit();
         assertCanModify(audit, auth);
@@ -175,6 +176,12 @@ public class ProcedureService {
         assertCanRead(procedure.getAudit(), auth);
 
         return procedureMapper.toResponse(procedure);
+    }
+
+    private FinancialProcedure findProcedureForUpdate(Long id) {
+        auditRepository.lockByProcedureId(id)
+                .orElseThrow(() -> new EntityNotFoundException("Procedure not found with id: " + id));
+        return findProcedureById(id);
     }
 
     private FinancialProcedure findProcedureById(Long id) {

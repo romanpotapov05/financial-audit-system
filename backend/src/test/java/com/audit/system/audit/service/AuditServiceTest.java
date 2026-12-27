@@ -88,8 +88,7 @@ class AuditServiceTest {
 
         when(departmentRepository.findById(1L)).thenReturn(Optional.of(auditDepartment));
         when(userRepository.findById(1L)).thenReturn(Optional.of(leadAuditor));
-        when(auditRepository.countByFiscalYear(2026)).thenReturn(0L);
-        when(auditRepository.existsByReferenceCode("AUD-2026-0001")).thenReturn(false);
+        when(auditRepository.nextReferenceNumber(2026)).thenReturn(1L);
         when(auditRepository.saveAndFlush(any(Audit.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
         when(auditMapper.toResponse(any(Audit.class))).thenReturn(expectedResponse);
@@ -163,7 +162,7 @@ class AuditServiceTest {
     }
 
     @Test
-    void createAudit_whenReferenceCodeExists_incrementsSequence() {
+    void createAudit_usesNextReferenceNumberForYear() {
         Department auditDepartment = createDepartment(1L, "Department 1");
         Department auditorDepartment = createDepartment(2L, "Department 2");
 
@@ -173,9 +172,7 @@ class AuditServiceTest {
 
         when(departmentRepository.findById(1L)).thenReturn(Optional.of(auditDepartment));
         when(userRepository.findById(1L)).thenReturn(Optional.of(leadAuditor));
-        when(auditRepository.countByFiscalYear(2026)).thenReturn(0L);
-        when(auditRepository.existsByReferenceCode("AUD-2026-0001")).thenReturn(true);
-        when(auditRepository.existsByReferenceCode("AUD-2026-0002")).thenReturn(false);
+        when(auditRepository.nextReferenceNumber(2026)).thenReturn(2L);
 
         auditService.createAudit(request);
 
@@ -197,7 +194,7 @@ class AuditServiceTest {
         Authentication auth = createAuth("test@test.audit", RoleName.AUDITOR);
         AuditResponse expectedResponse = mock(AuditResponse.class);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
         when(auditRepository.saveAndFlush(audit)).thenReturn(audit);
         when(auditMapper.toResponse(audit)).thenReturn(expectedResponse);
 
@@ -219,7 +216,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, AuditStatus.PLANNED);
         Authentication auth = createAuth("test1@test.audit", RoleName.AUDITOR);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.startAudit(1L, auth))
                 .isInstanceOf(AccessDeniedException.class)
@@ -239,7 +236,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, status);
         Authentication auth = createAuth("test@test.audit", RoleName.AUDITOR);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.startAudit(1L, auth))
                 .isInstanceOf(BusinessRuleViolationException.class)
@@ -261,7 +258,7 @@ class AuditServiceTest {
 
         when(procedureRepository.countByAuditId(1L)).thenReturn(1L);
         when(procedureRepository.countByAuditIdAndVerifiedTrue(1L)).thenReturn(1L);
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
         when(auditRepository.saveAndFlush(audit)).thenReturn(audit);
         when(auditMapper.toResponse(audit)).thenReturn(expectedResponse);
 
@@ -281,7 +278,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, AuditStatus.IN_PROGRESS);
         Authentication auth = createAuth("manager@test.audit", RoleName.MANAGER);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.submitForReview(1L, auth))
                 .isInstanceOf(AccessDeniedException.class)
@@ -301,7 +298,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, status);
         Authentication auth = createAuth("auditor@test.audit", RoleName.AUDITOR);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.submitForReview(1L, auth))
                 .isInstanceOf(BusinessRuleViolationException.class)
@@ -321,7 +318,7 @@ class AuditServiceTest {
         Authentication auth = createAuth("manager@test.audit", RoleName.MANAGER);
         AuditResponse expectedResponse = mock(AuditResponse.class);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
         when(auditRepository.saveAndFlush(audit)).thenReturn(audit);
         when(auditMapper.toResponse(audit)).thenReturn(expectedResponse);
 
@@ -341,7 +338,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, AuditStatus.REVIEW);
         Authentication auth = createAuth("auditor@test.audit", RoleName.AUDITOR);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.returnToInProgress(1L, auth))
                 .isInstanceOf(AccessDeniedException.class)
@@ -360,7 +357,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, AuditStatus.REVIEW);
         Authentication auth = createAuth("manager@test.audit", RoleName.MANAGER);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.returnToInProgress(1L, auth))
                 .isInstanceOf(BusinessRuleViolationException.class)
@@ -380,7 +377,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, status);
         Authentication auth = createAuth("manager@test.audit", RoleName.MANAGER);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.returnToInProgress(1L, auth))
                 .isInstanceOf(BusinessRuleViolationException.class)
@@ -406,7 +403,7 @@ class AuditServiceTest {
 
         when(procedureRepository.countByAuditId(1L)).thenReturn(1L);
         when(procedureRepository.countByAuditIdAndVerifiedTrue(1L)).thenReturn(1L);
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
         when(userRepository.findByEmail("manager@test.audit")).thenReturn(Optional.of(approver));
         when(auditRepository.saveAndFlush(audit)).thenReturn(audit);
         when(auditMapper.toResponse(audit)).thenReturn(expectedResponse);
@@ -429,7 +426,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, AuditStatus.REVIEW);
         Authentication auth = createAuth("other.auditor@test.audit", RoleName.AUDITOR);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.approveAudit(1L, auth))
                 .isInstanceOf(AccessDeniedException.class)
@@ -448,7 +445,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, AuditStatus.REVIEW);
         Authentication auth = createAuth("manager@test.audit", RoleName.MANAGER);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.approveAudit(1L, auth))
                 .isInstanceOf(BusinessRuleViolationException.class)
@@ -468,7 +465,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, status);
         Authentication auth = createAuth("manager@test.audit", RoleName.MANAGER);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.approveAudit(1L, auth))
                 .isInstanceOf(BusinessRuleViolationException.class)
@@ -491,7 +488,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, auditDepartment, AuditStatus.REVIEW);
         Authentication auth = createAuth("manager@test.audit", RoleName.MANAGER);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
         when(userRepository.findByEmail("manager@test.audit")).thenReturn(Optional.of(inactiveApprover));
 
         assertThatThrownBy(() -> auditService.approveAudit(1L, auth))
@@ -514,7 +511,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, auditDepartment, AuditStatus.REVIEW);
         Authentication auth = createAuth("manager@test.audit", RoleName.MANAGER);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
         when(userRepository.findByEmail("manager@test.audit")).thenReturn(Optional.of(sameDeptApprover));
 
         assertThatThrownBy(() -> auditService.approveAudit(1L, auth))
@@ -535,7 +532,7 @@ class AuditServiceTest {
         Authentication auth = createAuth("manager@test.audit", RoleName.MANAGER);
         AuditResponse expectedResponse = mock(AuditResponse.class);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
         when(auditRepository.saveAndFlush(audit)).thenReturn(audit);
         when(auditMapper.toResponse(audit)).thenReturn(expectedResponse);
 
@@ -555,7 +552,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, AuditStatus.COMPLETED);
         Authentication auth = createAuth("auditor@test.audit", RoleName.AUDITOR);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.archiveAudit(1L, auth))
                 .isInstanceOf(AccessDeniedException.class)
@@ -575,7 +572,7 @@ class AuditServiceTest {
         Audit audit = createAudit(leadAuditor, status);
         Authentication auth = createAuth("manager@test.audit", RoleName.MANAGER);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.archiveAudit(1L, auth))
                 .isInstanceOf(BusinessRuleViolationException.class)
@@ -595,7 +592,7 @@ class AuditServiceTest {
         Authentication auth = createAuth("other@test.audit", RoleName.AUDITOR);
         UpdateAuditRequest request = mock(UpdateAuditRequest.class);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.updateAudit(1L, request, auth))
                 .isInstanceOf(AccessDeniedException.class)
@@ -616,7 +613,7 @@ class AuditServiceTest {
         Authentication auth = createAuth("auditor@test.audit", RoleName.AUDITOR);
         UpdateAuditRequest request = mock(UpdateAuditRequest.class);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
         assertThatThrownBy(() -> auditService.updateAudit(1L, request, auth))
                 .isInstanceOf(BusinessRuleViolationException.class)
@@ -640,7 +637,7 @@ class AuditServiceTest {
         Authentication auth = createAuth("auditor@test.audit", RoleName.AUDITOR);
         UpdateAuditRequest request = mock(UpdateAuditRequest.class);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
         when(request.version()).thenReturn(2L);
 
         assertThatThrownBy(() -> auditService.updateAudit(1L, request, auth))
@@ -648,6 +645,25 @@ class AuditServiceTest {
 
         verify(auditRepository, never()).saveAndFlush(any());
         verifyNoInteractions(departmentRepository, userRepository, auditMapper);
+    }
+
+    @Test
+    void updateAudit_rejectsFiscalYearChange() {
+        Audit audit = Audit.builder().status(AuditStatus.PLANNED).version(1L).fiscalYear(2026).build();
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
+        var request = new UpdateAuditRequest("Audit", null, 1L, 2L, 2027, LocalDate.now(), LocalDate.now(), 1L);
+        assertThatThrownBy(() -> auditService.updateAudit(1L, request, createAuth("admin@test.audit", RoleName.ADMIN)))
+                .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("Fiscal year");
+    }
+
+    @Test
+    void updateAudit_rejectsDepartmentChangeAfterStart() {
+        Audit audit = Audit.builder().status(AuditStatus.IN_PROGRESS).version(1L).fiscalYear(2026)
+                .department(createDepartment(3L, "Finance")).build();
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
+        var request = new UpdateAuditRequest("Audit", null, 1L, 2L, 2026, LocalDate.now(), LocalDate.now(), 1L);
+        assertThatThrownBy(() -> auditService.updateAudit(1L, request, createAuth("admin@test.audit", RoleName.ADMIN)))
+                .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("Department");
     }
 
     @Test
@@ -663,6 +679,7 @@ class AuditServiceTest {
         Audit audit = Audit.builder()
                 .status(AuditStatus.PLANNED)
                 .leadAuditor(currentLead)
+                .fiscalYear(2026)
                 .version(1L)
                 .build();
         Authentication auth = createAuth("auditor@test.audit", RoleName.AUDITOR);
@@ -679,7 +696,7 @@ class AuditServiceTest {
 
         AuditResponse expectedResponse = mock(AuditResponse.class);
 
-        when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
+        when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
         when(departmentRepository.findById(10L)).thenReturn(Optional.of(newAuditDepartment));
         when(userRepository.findById(2L)).thenReturn(Optional.of(newLead));
         when(auditRepository.saveAndFlush(audit)).thenReturn(audit);

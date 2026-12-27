@@ -30,6 +30,7 @@ security:
     expiration-minutes: 60
 
 app:
+  currency: PLN
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
   bootstrap:

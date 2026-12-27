@@ -1,5 +1,6 @@
 package com.audit.system.audit.service;
 
+import com.audit.system.user.entity.RoleName;
 import java.util.Set;
 import com.audit.system.finding.entity.FindingStatus;
 import com.audit.system.procedure.repository.FinancialProcedureRepository;
@@ -104,7 +105,7 @@ public class AuditService {
     }
     @Transactional
     public AuditResponse updateAudit(Long id, UpdateAuditRequest request, Authentication auth) {
-        Audit audit = findAuditOrThrow(id);
+        Audit audit = findAuditForUpdate(id);
 
         if (!hasRole(auth, "ADMIN") && !hasRole(auth, "MANAGER") && !isLeadAuditor(audit, auth)) {
             throw new AccessDeniedException("Only ADMIN, MANAGER, or the assigned lead auditor can edit this audit");
@@ -116,6 +117,12 @@ public class AuditService {
             throw new ObjectOptimisticLockingFailureException(Audit.class, id);
         }
 
+        if (!audit.getFiscalYear().equals(request.fiscalYear())) {
+            throw new BusinessRuleViolationException("Fiscal year cannot be changed");
+        }
+        if (audit.getStatus() != AuditStatus.PLANNED && !audit.getDepartment().getId().equals(request.departmentId())) {
+            throw new BusinessRuleViolationException("Department can only be changed while PLANNED");
+        }
         validateDates(request.plannedStartDate(), request.plannedEndDate());
 
         Department department = findDepartmentOrThrow(request.departmentId());
@@ -123,11 +130,15 @@ public class AuditService {
 
         validateLeadAuditor(leadAuditor, department);
 
+        if (!leadAuditor.getId().equals(audit.getLeadAuditor().getId())
+                && leadAuditor.getRoles().stream().noneMatch(role -> role.getName() == RoleName.AUDITOR)) {
+            throw new BusinessRuleViolationException("New lead auditor must have AUDITOR role");
+        }
+
         audit.setTitle(request.title());
         audit.setDescription(request.description());
         audit.setDepartment(department);
         audit.setLeadAuditor(leadAuditor);
-        audit.setFiscalYear(request.fiscalYear());
         audit.setPlannedStartDate(request.plannedStartDate());
         audit.setPlannedEndDate(request.plannedEndDate());
 
@@ -138,7 +149,7 @@ public class AuditService {
 
     @Transactional
     public AuditResponse startAudit(Long id, Authentication auth) {
-        Audit audit = findAuditOrThrow(id);
+        Audit audit = findAuditForUpdate(id);
 
         if (!hasRole(auth, "ADMIN") && !hasRole(auth, "MANAGER") && !isLeadAuditor(audit, auth)) {
             throw new AccessDeniedException("Only ADMIN, MANAGER, or the assigned lead auditor can start this audit");
@@ -158,7 +169,7 @@ public class AuditService {
     }
     @Transactional
     public AuditResponse submitForReview(Long id, Authentication auth)  {
-        Audit audit = findAuditOrThrow(id);
+        Audit audit = findAuditForUpdate(id);
 
         if (!hasRole(auth, "ADMIN") && !isLeadAuditor(audit, auth)) {
             throw new AccessDeniedException("Only ADMIN or the assigned lead auditor can submit this audit for review");
@@ -177,7 +188,7 @@ public class AuditService {
     }
     @Transactional
     public AuditResponse returnToInProgress(Long id, Authentication auth) {
-        Audit audit = findAuditOrThrow(id);
+        Audit audit = findAuditForUpdate(id);
 
         if (!hasRole(auth, "ADMIN") && !hasRole(auth, "MANAGER")) {
             throw new AccessDeniedException("Only ADMIN or MANAGER can return this audit");
@@ -198,7 +209,7 @@ public class AuditService {
     }
     @Transactional
     public AuditResponse approveAudit(Long id, Authentication auth){
-        Audit audit = findAuditOrThrow(id);
+        Audit audit = findAuditForUpdate(id);
 
         if (!hasRole(auth, "ADMIN") && !hasRole(auth, "MANAGER")) {
             throw new AccessDeniedException("Only ADMIN or MANAGER can approve this audit");
@@ -236,7 +247,7 @@ public class AuditService {
     }
     @Transactional
     public AuditResponse archiveAudit(Long id, Authentication auth) {
-        Audit audit = findAuditOrThrow(id);
+        Audit audit = findAuditForUpdate(id);
 
         if (!hasRole(auth, "ADMIN") && !hasRole(auth, "MANAGER")) {
             throw new AccessDeniedException("Only ADMIN, MANAGER can archive this audit");
@@ -272,13 +283,7 @@ public class AuditService {
         }
     }
     private String generateReferenceCode(Integer fiscalYear) {
-        long seq = auditRepository.countByFiscalYear(fiscalYear) + 1;
-        String code = String.format("AUD-%d-%04d", fiscalYear, seq);
-        while (auditRepository.existsByReferenceCode(code)) {
-            seq++;
-            code = String.format("AUD-%d-%04d", fiscalYear, seq);
-        }
-        return code;
+        return String.format(java.util.Locale.ROOT, "AUD-%d-%04d", fiscalYear, auditRepository.nextReferenceNumber(fiscalYear));
     }
     private void validateLeadAuditor(User leadAuditor, Department department) {
         if (!leadAuditor.isActive()) {
@@ -308,6 +313,11 @@ public class AuditService {
         return userRepository.findByEmail(auth.getName())
                 .orElseThrow(() -> new EntityNotFoundException("User not found: " + auth.getName()));
     }
+    private Audit findAuditForUpdate(Long id) {
+        return auditRepository.findForUpdateById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Audit not found with id: " + id));
+    }
+
     private Audit findAuditOrThrow(Long id){
         return auditRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Audit not found with id: " + id));
