@@ -1,5 +1,7 @@
 package com.audit.system.audit.service;
 
+import com.audit.system.procedure.repository.FinancialProcedureRepository;
+import com.audit.system.finding.repository.AuditFindingRepository;
 import com.audit.system.audit.dto.AuditResponse;
 import com.audit.system.audit.dto.AuditSummaryResponse;
 import com.audit.system.audit.dto.CreateAuditRequest;
@@ -57,6 +59,10 @@ class AuditServiceTest {
     private UserRepository userRepository;
     @Mock
     private AuditMapper auditMapper;
+    @Mock
+    private FinancialProcedureRepository procedureRepository;
+    @Mock
+    private AuditFindingRepository findingRepository;
     @InjectMocks
     private AuditService auditService;
 
@@ -253,6 +259,8 @@ class AuditServiceTest {
         Authentication auth = createAuth("auditor@test.audit", RoleName.AUDITOR);
         AuditResponse expectedResponse = mock(AuditResponse.class);
 
+        when(procedureRepository.countByAuditId(1L)).thenReturn(1L);
+        when(procedureRepository.countByAuditIdAndVerifiedTrue(1L)).thenReturn(1L);
         when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
         when(auditRepository.saveAndFlush(audit)).thenReturn(audit);
         when(auditMapper.toResponse(audit)).thenReturn(expectedResponse);
@@ -396,6 +404,8 @@ class AuditServiceTest {
         Authentication auth = createAuth("manager@test.audit", RoleName.MANAGER);
         AuditResponse expectedResponse = mock(AuditResponse.class);
 
+        when(procedureRepository.countByAuditId(1L)).thenReturn(1L);
+        when(procedureRepository.countByAuditIdAndVerifiedTrue(1L)).thenReturn(1L);
         when(auditRepository.findWithDetailsById(1L)).thenReturn(Optional.of(audit));
         when(userRepository.findByEmail("manager@test.audit")).thenReturn(Optional.of(approver));
         when(auditRepository.saveAndFlush(audit)).thenReturn(audit);

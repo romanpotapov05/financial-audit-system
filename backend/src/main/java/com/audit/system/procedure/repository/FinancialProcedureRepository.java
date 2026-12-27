@@ -1,5 +1,6 @@
 package com.audit.system.procedure.repository;
 
+import org.springframework.data.jpa.repository.Query;
 import com.audit.system.procedure.entity.FinancialProcedure;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -17,6 +18,14 @@ public interface FinancialProcedureRepository extends JpaRepository<FinancialPro
 
     boolean existsByAuditIdAndCodeIgnoreCase(Long auditId, String code);
     boolean existsByAuditIdAndCodeIgnoreCaseAndIdNot(Long auditId, String code, Long id);
+
+    // Include earlier verifications even after unverify or reassignment.
+    @Query(value = """
+            select exists (select 1 from financial_procedures where audit_id = ?1 and verified_by_id = ?2
+                           union all
+                           select 1 from financial_procedures_aud where audit_id = ?1 and verified_by_id = ?2)
+            """, nativeQuery = true)
+    boolean hasVerifiedProcedure(Long auditId, Long userId);
 
     long countByAuditId(Long auditId);
     long countByAuditIdAndVerifiedTrue(Long auditId);

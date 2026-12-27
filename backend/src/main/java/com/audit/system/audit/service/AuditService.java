@@ -1,5 +1,9 @@
 package com.audit.system.audit.service;
 
+import java.util.Set;
+import com.audit.system.finding.entity.FindingStatus;
+import com.audit.system.procedure.repository.FinancialProcedureRepository;
+import com.audit.system.finding.repository.AuditFindingRepository;
 import com.audit.system.audit.dto.AuditResponse;
 import com.audit.system.audit.dto.AuditSummaryResponse;
 import com.audit.system.audit.dto.CreateAuditRequest;
@@ -31,6 +35,8 @@ import java.time.LocalDate;
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class AuditService {
+    private final FinancialProcedureRepository procedureRepository;
+    private final AuditFindingRepository findingRepository;
     private final AuditRepository auditRepository;
     private final DepartmentRepository departmentRepository;
     private final UserRepository userRepository;
@@ -163,6 +169,7 @@ public class AuditService {
             );
         }
 
+        validateAuditReadiness(id);
         audit.setStatus(AuditStatus.REVIEW);
 
         Audit saved = auditRepository.saveAndFlush(audit);
@@ -216,6 +223,10 @@ public class AuditService {
             );
         }
 
+        if (procedureRepository.hasVerifiedProcedure(id, approver.getId())) {
+            throw new BusinessRuleViolationException("Procedure verifier cannot approve this audit (SoD violation)");
+        }
+        validateAuditReadiness(id);
         audit.setApprover(approver);
         audit.setStatus(AuditStatus.COMPLETED);
         audit.setActualEndDate(LocalDate.now());
@@ -240,6 +251,19 @@ public class AuditService {
         Audit saved = auditRepository.saveAndFlush(audit);
 
         return auditMapper.toResponse(saved);
+    }
+
+    private void validateAuditReadiness(Long id) {
+        long total = procedureRepository.countByAuditId(id);
+        if (total == 0) {
+            throw new BusinessRuleViolationException("Audit requires at least one procedure");
+        }
+        if (procedureRepository.countByAuditIdAndVerifiedTrue(id) != total) {
+            throw new BusinessRuleViolationException("All procedures must be verified");
+        }
+        if (findingRepository.existsByAuditIdAndStatusNotIn(id, Set.of(FindingStatus.CLOSED, FindingStatus.ACCEPTED_RISK))) {
+            throw new BusinessRuleViolationException("All findings must be closed or risk accepted");
+        }
     }
 
     private void validateDates(LocalDate plannedStartDate, LocalDate plannedEndDate) {

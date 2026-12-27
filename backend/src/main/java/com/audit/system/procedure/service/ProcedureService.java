@@ -1,5 +1,6 @@
 package com.audit.system.procedure.service;
 
+import com.audit.system.finding.repository.AuditFindingRepository;
 import com.audit.system.audit.entity.Audit;
 import com.audit.system.audit.entity.AuditStatus;
 import com.audit.system.audit.repository.AuditRepository;
@@ -33,6 +34,7 @@ public class ProcedureService {
     private final FinancialProcedureRepository procedureRepository;
     private final FinancialProcedureMapper procedureMapper;
     private final UserRepository userRepository;
+    private final AuditFindingRepository findingRepository;
     private final AuditRepository auditRepository;
 
     @Transactional
@@ -67,6 +69,9 @@ public class ProcedureService {
         assertCanModify(audit, auth);
         assertAuditEditable(audit);
 
+        if (procedure.isVerified()) {
+            throw new BusinessRuleViolationException("Unverify the procedure before editing");
+        }
         if (!request.version().equals(procedure.getVersion())) {
             throw new ObjectOptimisticLockingFailureException(FinancialProcedure.class, id);
         }
@@ -96,6 +101,13 @@ public class ProcedureService {
 
         if (procedure.isVerified()) {
             throw new BusinessRuleViolationException("Cannot delete verified procedure: " + procedure.getCode());
+        }
+
+        if (findingRepository.existsByProcedureId(id)) {
+            throw new BusinessRuleViolationException("Cannot delete a procedure linked to findings");
+        }
+        if (audit.getStatus() == AuditStatus.IN_PROGRESS && procedureRepository.countByAuditId(audit.getId()) == 1) {
+            throw new BusinessRuleViolationException("Cannot delete the last procedure of an ongoing audit");
         }
 
         procedureRepository.delete(procedure);

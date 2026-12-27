@@ -1,5 +1,7 @@
 package com.audit.system.finding.repository;
 
+import java.util.Set;
+import com.audit.system.finding.entity.FindingStatus;
 import com.audit.system.finding.entity.AuditFinding;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -29,6 +31,10 @@ public interface AuditFindingRepository extends JpaRepository<AuditFinding, Long
 
     @EntityGraph(attributePaths = {"audit", "procedure", "assignedTo", "closedBy"})
     Page<AuditFinding> findByAssignedToId(Long assignedToId, Pageable pageable);
+
+    boolean existsByProcedureId(Long procedureId);
+
+    boolean existsByAuditIdAndStatusNotIn(Long auditId, Set<FindingStatus> statuses);
 
     boolean existsByAuditIdAndReferenceCodeIgnoreCase(Long auditId, String referenceCode);
 
