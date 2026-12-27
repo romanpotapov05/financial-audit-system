@@ -30,7 +30,7 @@ public interface AuditFindingRepository extends JpaRepository<AuditFinding, Long
     List<AuditFinding> findByAuditId(Long auditId);
 
     @EntityGraph(attributePaths = {"audit", "procedure", "assignedTo", "closedBy"})
-    Page<AuditFinding> findByAssignedToId(Long assignedToId, Pageable pageable);
+    Page<AuditFinding> findByAssignedToIdAndAuditDepartmentId(Long assignedToId, Long departmentId, Pageable pageable);
 
     boolean existsByProcedureId(Long procedureId);
 

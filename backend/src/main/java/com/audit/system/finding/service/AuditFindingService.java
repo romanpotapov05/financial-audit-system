@@ -134,6 +134,10 @@ public class AuditFindingService {
     public FindingResponse updateFindingStatus(Long id, UpdateFindingStatusRequest request, Authentication auth) {
         AuditFinding finding = findFindingForUpdate(id);
         Audit audit = finding.getAudit();
+        User currentUser = findUserByEmail(auth.getName());
+        if (isAuditeeOnly(auth)) {
+            assertSameDepartment(currentUser, audit);
+        }
         assertAuditInProgress(audit);
 
         if (!request.version().equals(finding.getVersion())) {
@@ -147,7 +151,6 @@ public class AuditFindingService {
             throw new BusinessRuleViolationException("Finding is already in status: " + targetStatus);
         }
 
-        User currentUser = findUserByEmail(auth.getName());
         validateStatusTransition(finding, audit, currentStatus, targetStatus, currentUser, auth);
 
         finding.setStatus(targetStatus);
@@ -182,7 +185,11 @@ public class AuditFindingService {
     public Page<FindingResponse> getMyFindings(Pageable pageable, Authentication auth) {
         User currentUser = findUserByEmail(auth.getName());
 
-        return findingRepository.findByAssignedToId(currentUser.getId(), pageable)
+        if (currentUser.getDepartment() == null) {
+            return Page.empty(pageable);
+        }
+        return findingRepository.findByAssignedToIdAndAuditDepartmentId(
+                        currentUser.getId(), currentUser.getDepartment().getId(), pageable)
                 .map(findingMapper::toResponse);
     }
 
@@ -228,6 +235,7 @@ public class AuditFindingService {
     }
 
     private void assertIsAssignedUser(AuditFinding finding, User currentUser) {
+        assertSameDepartment(currentUser, finding.getAudit());
         if (finding.getAssignedTo() == null) {
             throw new BusinessRuleViolationException("Finding must have an assigned user before remediation");
         }
@@ -273,7 +281,10 @@ public class AuditFindingService {
             return;
         }
 
-        User user = findUserByEmail(auth.getName());
+        assertSameDepartment(findUserByEmail(auth.getName()), audit);
+    }
+
+    private void assertSameDepartment(User user, Audit audit) {
         if (user.getDepartment() == null
                 || !audit.getDepartment().getId().equals(user.getDepartment().getId())) {
             throw new AccessDeniedException("Auditee can only access findings of their own department");
