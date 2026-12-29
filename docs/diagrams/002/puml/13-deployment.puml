@@ -63,10 +63,10 @@ node "Komputer deweloperski" {
  }
  node "JVM 21" {
   artifact "Aplikacja Spring Boot\nSpring MVC i Spring Security" as App
-  artifact "db.changelog-master.yaml\noraz migracje 001–004" as Mig
-  artifact "Szablony raportów PDF" as T #FFF0CE
+  artifact "db.changelog-master.yaml\noraz migracje 001–007" as Mig
+  artifact "Szablony raportów PDF" as T
   App ..> Mig : Liquibase
-  App ..> T : projekt
+  App ..> T : generowanie PDF
  }
  folder "certs" {
   artifact "private.pem" as Priv
@@ -79,17 +79,21 @@ node "Komputer deweloperski" {
   storage "Wolumen postgres_data" as V
   DB --> V : /var/lib/postgresql/data
  }
- folder "Magazyn dowodów\n«projekt»" as Storage #FFF0CE
+ folder "Lokalny system plików" {
+  folder "Dowody\nEVIDENCE_DIR" as Evidence
+  folder "Raporty PDF\nREPORT_DIR" as Reports
+ }
  CLI --> Web : HTTP • domyślnie port 4200
  Web --> App : HTTP • localhost:8080/api\nJSON i token Bearer
  App --> DB : JDBC • localhost:5432\nport hosta 127.0.0.1:5432
  App ..> Priv : podpis JWT
  App ..> Pub : sprawdzanie JWT
- App ..> Storage : zapis i odczyt plików
+ App --> Evidence : zapis i odczyt dowodów
+ App --> Reports : zapis i odczyt PDF
 }
 note bottom of App
   Adres API pochodzi z konfiguracji Angular.
   Ścieżki kluczy można ustawić zmiennymi środowiskowymi.
-  Położenie magazynu dowodów pozostaje do ustalenia.
+  PostgreSQL przechowuje metadane i sumy kontrolne plików.
 end note
 @enduml

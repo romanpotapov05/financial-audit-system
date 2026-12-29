@@ -51,7 +51,7 @@ skinparam packageBackgroundColor #F7FAFC
 skinparam packageBorderColor #9CB6C7
 skinparam noteBackgroundColor #FFF3D9
 skinparam noteBorderColor #B58232
-title 12   /   Komponenty systemu\n<size:13><color:#497184>Monolit modułowy  •  niebieski oznacza istniejącą logikę, bursztynowy zakres projektowany</color></size>
+title 12   /   Komponenty systemu\n<size:13><color:#497184>Monolit modułowy  •  metadane w PostgreSQL, pliki na dysku lokalnym</color></size>
 skinparam componentStyle uml2
 skinparam nodesep 42
 skinparam ranksep 68
@@ -69,10 +69,10 @@ package "Spring Boot 4.2  •  Java 21" {
  [audit\nCykl życia i historia] as Audits
  [procedure\nWeryfikacja procedur] as Procs
  [finding\nTworzenie i edycja ustaleń] as Findings
- [API niezgodności\ni obsługa statusów] as FAPI #FFF0CE
- [Obsługa dowodów\nSHA-256] as Files #FFF0CE
- [report\nBudowa raportu] as Reports #FFF0CE
- [Thymeleaf + OpenHTMLtoPDF] as Render #FFF0CE
+ [API niezgodności\ni obsługa statusów] as FAPI
+ [evidence\nObsługa dowodów i SHA-256] as Files
+ [report\nGenerowanie i weryfikacja PDF] as Reports
+ [Thymeleaf + OpenHTMLtoPDF] as Render
  [Repozytoria Spring Data JPA] as Repo
  [Hibernate ORM i Envers] as ORM
  [common.audit\nCustomRevisionListener] as Rev
@@ -88,7 +88,7 @@ package "Spring Boot 4.2  •  Java 21" {
  FAPI --> Files
  API --> Reports
  Reports --> Render : XHTML
- Reports --> Repo : dane audytu
+ Reports --> Repo : dane audytu i metadane PDF
  Files --> Repo : metadane
  Findings --> Repo
  Auth --> Repo
@@ -100,9 +100,11 @@ package "Spring Boot 4.2  •  Java 21" {
  ORM ..> Rev : autor rewizji
 }
 database "PostgreSQL 17" as DB
-folder "Magazyn dowodów" as Store #FFF0CE
+folder "Dowody\nEVIDENCE_DIR" as Store
+folder "Raporty PDF\nREPORT_DIR" as PDFs
 Session --> Sec : HTTP / JSON + Bearer JWT
 Files --> Store : pliki
+Reports --> PDFs : pliki PDF
 ORM --> DB : JDBC
-L --> DB : migracje 001–004
+L --> DB : migracje 001–007
 @enduml

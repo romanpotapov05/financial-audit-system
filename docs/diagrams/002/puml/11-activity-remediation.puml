@@ -51,29 +51,24 @@ skinparam packageBackgroundColor #F7FAFC
 skinparam packageBorderColor #9CB6C7
 skinparam noteBackgroundColor #FFF3D9
 skinparam noteBorderColor #B58232
-title 11   /   Realizacja i ocena działań naprawczych\n<size:13><color:#497184>Projekt procesu  •  niezgodność w stanie OPEN podczas trwającego audytu</color></size>
+title 11   /   Realizacja i ocena działań naprawczych\n<size:13><color:#497184>Niezgodność w stanie OPEN  •  audyt w stanie IN_PROGRESS</color></size>
 |Zespół audytu|
 start
 :Oceń wagę i skutek finansowy;
 |ADMIN lub MANAGER|
-if (Zaakceptować ryzyko?) then (tak)
- :Uzasadnij decyzję;
- |System|
- :Zapisz ACCEPTED_RISK;
- stop
-else (nie)
+while (Zaakceptować ryzyko w OPEN\nlub IN_REMEDIATION?) is (nie)
  |Zespół audytu|
- :Wskaż wykonawcę, termin i plan naprawy;
-endif
-|System|
-while (Wykonawca nie spełnia wymagań?) is (tak)
- :Wskaż naruszenie reguł przypisania;
- |Zespół audytu|
- :Wybierz aktywnego AUDITEE z badanego działu\ninnego niż prowadzący;
- |System|
-endwhile (nie)
-:Zapisz IN_REMEDIATION;
-repeat
+ if (Status OPEN?) then (tak)
+  :Wskaż wykonawcę, termin i plan naprawy;
+  |Wykonawca|
+  :Zgłoś rozpoczęcie naprawy;
+  |System|
+  if (Zgłasza przypisany, aktywny AUDITEE\nz badanego działu, inny niż prowadzący?) then (nie)
+   :Odmów rozpoczęcia naprawy;
+   stop
+  endif
+  :Zapisz IN_REMEDIATION;
+ endif
  |Wykonawca|
  :Wykonaj działania naprawcze;
  while (Dołączyć dowód?) is (tak)
@@ -89,21 +84,48 @@ repeat
  endwhile (nie)
  :Zgłoś wykonanie zadania;
  |System|
- :Sprawdź przypisanie, status i wersję;
- if (Niezgodny status, konflikt wersji lub brak dostępu?) then (tak)
+ :Sprawdź status, wersję i przypisanie wykonawcy;
+ if (Konflikt danych lub wykonawca nie jest już\naktywnym AUDITEE z badanego działu?) then (tak)
   :Odrzuć zmianę i zachowaj bieżące dane;
   stop
  endif
  :Ustaw RESOLVED;
  |Zespół audytu|
  :Osoba inna niż wykonawca ocenia efekt\ni sprawdza dostępne dowody;
- if (Naprawa skuteczna?) then (nie)
-  :Uzupełnij plan naprawy;
+ if (Naprawa skuteczna?) then (tak)
   |System|
-  :Przywróć IN_REMEDIATION;
- else (tak)
   :Zapisz CLOSED, closedBy i closedAt;
+  stop
  endif
-repeat while (Potrzebna ponowna naprawa?) is (tak) not (nie)
+ |System|
+ if (Wykonawca utracił dostęp?) then (tak)
+  |Zespół audytu|
+  :ADMIN, MANAGER lub prowadzący z prawem edycji\nzmienia tylko assignedToId (PUT z bieżącą wersją);
+  |System|
+  :Sprawdź, czy nowy wykonawca to aktywny AUDITEE\nz badanego działu, inny niż prowadzący;
+  if (Nieprawidłowe przypisanie?) then (tak)
+   :Odrzuć zmianę wykonawcy;
+   stop
+  endif
+  :Zapisz przypisanie bez zmiany statusu RESOLVED;
+ endif
+ |Zespół audytu|
+ :Zleć poprawki (PATCH z aktualną wersją);
+ |System|
+ :Ponownie sprawdź przypisanie, aktywność,\nrolę AUDITEE i przynależność do badanego działu;
+ if (Wykonawca spełnia wymagania?) then (nie)
+  :Odrzuć zmianę i pozostaw RESOLVED;
+  stop
+ endif
+ :Przywróć IN_REMEDIATION;
+ |ADMIN lub MANAGER|
+endwhile (tak)
+:Podaj obowiązkowe uzasadnienie\nriskAcceptanceReason (do 5000 znaków);
+|System|
+if (Decyduje wykonawca lub uzasadnienie\njest puste albo zawiera tylko spacje?) then (tak)
+ :Odrzuć decyzję i zachowaj status;
+ stop
+endif
+:Zapisz ACCEPTED_RISK wraz z uzasadnieniem;
 stop
 @enduml

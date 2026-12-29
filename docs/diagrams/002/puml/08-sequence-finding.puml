@@ -51,7 +51,7 @@ skinparam packageBackgroundColor #F7FAFC
 skinparam packageBorderColor #9CB6C7
 skinparam noteBackgroundColor #FFF3D9
 skinparam noteBorderColor #B58232
-title 08   /   Rejestracja niezgodności\n<size:13><color:#497184>Istniejąca logika createFinding  •  interfejs REST i zmiany statusu są projektowane</color></size>
+title 08   /   Rejestracja niezgodności\n<size:13><color:#497184>POST /api/audits/{auditId}/findings  •  createFinding</color></size>
 hide footbox
 autonumber "<b>00</b>"
 skinparam sequenceMessageAlign center
@@ -60,17 +60,17 @@ skinparam responseMessageBelowArrow false
 
 actor "Osoba uprawniona" as U
 boundary "Klient HTTP" as C
-control "FindingController\n(projekt)" as API
+control AuditFindingController as API
 control AuditFindingService as S
 entity AuditRepository as A
 entity AuditFindingRepository as F
 entity FinancialProcedureRepository as P
 entity UserRepository as R
 U -> C : Opisz niezgodność, wagę i skutek finansowy
-C -> API : POST /api/audits/{id}/findings
+C -> API : POST /api/audits/{auditId}/findings
 API -> S : createFinding(auditId, request, auth)
 activate S
-S -> A : findById(auditId)
+S -> A : findForUpdateById(auditId)\nPESSIMISTIC_WRITE
 A --> S : Audit
 S -> S : assertCanModify() i assertAuditInProgress()
 break Brak uprawnień lub audyt poza IN_PROGRESS

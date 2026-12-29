@@ -51,7 +51,7 @@ skinparam packageBackgroundColor #F7FAFC
 skinparam packageBorderColor #9CB6C7
 skinparam noteBackgroundColor #FFF3D9
 skinparam noteBorderColor #B58232
-title 01   /   Przypadki użycia systemu audytu\n<size:13><color:#497184>Role i cele użytkowników  •  kolor bursztynowy oznacza zakres projektowany</color></size>
+title 01   /   Przypadki użycia systemu audytu\n<size:13><color:#497184>Role i cele użytkowników</color></size>
 left to right direction
 skinparam nodesep 44
 skinparam ranksep 68
@@ -98,16 +98,16 @@ rectangle "System audytu wewnętrznego" {
   usecase "Przegląd historii zmian" as History
  }
  package "Niezgodności i działania naprawcze" {
-  usecase "Rejestracja niezgodności" as Finding #FFF0CE
-  usecase "Przydzielenie zadania" as Assign #FFF0CE
-  usecase "Zgłoszenie wykonania naprawy" as Fix #FFF0CE
-  usecase "Dołączenie dowodu" as File #FFF0CE
-  usecase "Obliczenie SHA-256" as Hash #FFF0CE
-  usecase "Ocena skuteczności naprawy" as Review #FFF0CE
-  usecase "Akceptacja ryzyka" as Risk #FFF0CE
+  usecase "Rejestracja niezgodności" as Finding
+  usecase "Przydzielenie zadania" as Assign
+  usecase "Zgłoszenie wykonania naprawy" as Fix
+  usecase "Dołączenie dowodu" as File
+  usecase "Obliczenie SHA-256" as Hash
+  usecase "Ocena skuteczności naprawy" as Review
+  usecase "Akceptacja ryzyka" as Risk
  }
  package "Raportowanie" {
-  usecase "Pobranie raportu PDF" as PDF #FFF0CE
+  usecase "Pobranie raportu PDF" as PDF
  }
 }
 Guest -right- Reg

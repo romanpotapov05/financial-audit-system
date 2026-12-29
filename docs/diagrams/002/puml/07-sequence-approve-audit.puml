@@ -51,85 +51,78 @@ skinparam packageBackgroundColor #F7FAFC
 skinparam packageBorderColor #9CB6C7
 skinparam noteBackgroundColor #FFF3D9
 skinparam noteBorderColor #B58232
-title 07   /   Zatwierdzenie audytu i rozdział obowiązków\n<size:13><color:#497184>POST /api/audits/{id}/approve  •  obsługa wyjątków, zapis i historia rewizji</color></size>
+title 07   /   Zatwierdzenie audytu i rozdział obowiązków\n<size:13><color:#497184>POST /api/audits/{id}/approve  •  wersja przeglądu, historia i gotowość audytu</color></size>
 hide footbox
 autonumber "<b>00</b>"
 skinparam sequenceMessageAlign center
-skinparam participantPadding 14
-skinparam responseMessageBelowArrow false
-
-actor "Osoba\nnadzorująca" as U
-boundary "Klient HTTP" as C
-participant "Spring Security" as Sec
-control AuditController as API
-participant "Transakcja\nSpring" as Tx
+skinparam participantPadding 10
+actor "Osoba\nzatwierdzająca" as U
+boundary "Spring Security\ni AuditController" as API
 control AuditService as S
-entity AuditRepository as AR
-entity UserRepository as UR
-participant "Hibernate\n+ Envers" as ORM
-database PostgreSQL as DB
-control GlobalExceptionHandler as H
-U -> C : Zatwierdź audyt
-C -> Sec : POST /api/audits/{id}/approve + JWT
-Sec -> Sec : sprawdź JWT i uprawnienia metody
-break Brak poprawnego tokenu lub roli ADMIN / MANAGER
- Sec --> C : 401 lub 403
+control "AuditHistoryService\ni AuditReader" as H
+entity "Repozytoria\nSpring Data" as R
+database "PostgreSQL" as DB
+
+U -> API : POST /approve + JWT\n{ "version": 4 }
+break Błędny token, brak uprawnień lub brak version
+ API --> U : 401, 403 lub 400
 end
-Sec -> API : approveAudit(id, auth)
-API -> Tx : approveAudit(id, auth)
-activate Tx
-Tx -> S : rozpocznij wywołanie transakcyjne
-activate S
-S -> AR : findWithDetailsById(id)
-AR -> ORM : pobierz audyt z relacjami
-ORM -> DB : SELECT
-DB --> ORM : dane lub brak wiersza
-ORM --> AR : wynik
-AR --> S : Optional<Audit>
-opt Audyt istnieje
- S -> S : sprawdź rolę, różnicę względem\nleadAuditor oraz status REVIEW
- opt Wstępne warunki spełnione
-  S -> UR : findByEmail(auth.getName())
-  UR --> S : Optional<User>
-  S -> S : sprawdź aktywność i dział zatwierdzającego
+group Transakcja approveAudit(id, version, auth)
+ API -> S : approveAudit(id, 4, auth)
+ S -> R : findForUpdateById(id)
+ R -> DB : SELECT ... FOR UPDATE\nPESSIMISTIC_WRITE
+ DB --> R : zablokowany wiersz lub brak danych
+ R --> S : Optional<Audit>
+ break Brak audytu
+  S --> API : EntityNotFoundException
+  API --> U : 404
+ end
+ S -> S : porównaj version z audit.version
+ break Nieaktualna wersja
+  S --> API : ObjectOptimisticLockingFailureException
+  API --> U : 409 • pobierz i oceń nową wersję
+ end
+ S -> S : sprawdź REVIEW i rolę ADMIN lub MANAGER\nwyklucz obecnego prowadzącego
+ S -> R : pobierz aktywnego użytkownika
+ R --> S : użytkownik i dział
+ S -> S : wyklucz osobę z badanego działu
+ break Brak dostępu, inny stan lub konflikt interesów
+  S --> API : wycofaj transakcję
+  API --> U : 403 lub 409
+ end
+ S -> H : wasLeadAuditor(id, userId)
+ H -> DB : Envers • czy w audits_aud występuje\nlead_auditor_id = userId dla tego audytu?
+ DB --> H : wynik wyszukiwania rewizji
+ H --> S : czy użytkownik prowadził audyt
+ break Zatwierdzający był prowadzącym
+  S --> API : wycofaj transakcję
+  API --> U : 409 • konflikt interesów
+ end
+ S -> R : hasVerifiedProcedure(id, userId)
+ R -> DB : sprawdź verified_by_id w financial_procedures\ni historii Envers financial_procedures_aud
+ R --> S : czy użytkownik weryfikował procedurę
+ break Zatwierdzający weryfikował procedurę
+  S --> API : wycofaj transakcję
+  API --> U : 409 • konflikt interesów
+ end
+ S -> S : sprawdź ponownie dział prowadzącego
+ S -> R : ponownie sprawdź gotowość audytu
+ R --> S : liczba procedur i weryfikacji,\nobecność niezakończonych niezgodności
+ note over S,DB
+   Co najmniej jedna procedura, wszystkie zweryfikowane.
+   Przed REVIEW i COMPLETED każda niezgodność musi mieć status
+   CLOSED lub ACCEPTED_RISK z niepustym uzasadnieniem (riskAcceptanceReason).
+ end note
+ alt Prowadzący w badanym dziale lub audyt niegotowy
+  S --> API : wycofaj transakcję
+  API --> U : 409 • konflikt reguł
+ else Wszystkie warunki spełnione
+  S -> S : przypisz zatwierdzającego, ustaw COMPLETED\ni actualEndDate
+  S -> R : saveAndFlush(audit)
+  R -> DB : UPDATE audits z kontrolą version
+  R -> DB : Envers • INSERT revinfo i audits_aud, COMMIT
+  S --> API : AuditResponse
+  API --> U : 200 OK • COMPLETED
  end
 end
-alt Brak danych, nieaktywne konto lub naruszenie reguł
- S --> Tx : wyjątek
- Tx -> Tx : rollback
- Tx --> API : propagacja wyjątku
- API --> H : obsługa przez Spring MVC
- alt Brak audytu lub użytkownika
-  H --> C : 404 • EntityNotFoundException
- else Konto nieaktywne lub brak uprawnień
-  H --> C : 403 • AccessDeniedException
- else Własny audyt, własny dział lub stan inny niż REVIEW
-  H --> C : 409 • BusinessRuleViolationException
- end
-else Zatwierdzenie dozwolone
- S -> S : approver := user, status := COMPLETED\nactualEndDate := LocalDate.now()
- S -> AR : saveAndFlush(audit)
- AR -> ORM : flush()
- ORM -> DB : UPDATE audits z kontrolą version
- DB --> ORM : wynik aktualizacji
- ORM --> AR : zaktualizowany obiekt
- AR --> S : Audit
- S -> S : auditMapper.toResponse(saved)
- S --> Tx : AuditResponse
- deactivate S
- Tx -> ORM : zakończ transakcję
- ORM -> ORM : CustomRevisionListener.newRevision()\nautor z SecurityContext
- ORM -> DB : INSERT revinfo oraz audits_aud
- ORM -> DB : COMMIT
- DB --> ORM : potwierdzenie
- ORM --> Tx : transakcja zatwierdzona
- Tx --> API : AuditResponse
- deactivate Tx
- API --> C : 200 OK • AuditResponse
- C --> U : Pokaż zatwierdzony audyt
-end
-note over Tx,DB
-  Konflikt wersji podczas zapisu powoduje wycofanie transakcji i odpowiedź 409.
-  Generowanie PDF jest osobnym scenariuszem projektowym.
-end note
 @enduml

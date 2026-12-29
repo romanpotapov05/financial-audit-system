@@ -51,15 +51,16 @@ skinparam packageBackgroundColor #F7FAFC
 skinparam packageBorderColor #9CB6C7
 skinparam noteBackgroundColor #FFF3D9
 skinparam noteBorderColor #B58232
-title 14   /   Model relacyjny bazy danych\n<size:13><color:#497184>PostgreSQL 17  •  tabele, kolumny i klucze według migracji Liquibase 001–004</color></size>
-skinparam nodesep 52
-skinparam ranksep 68
+title 14   /   Model relacyjny bazy danych\n<size:13><color:#497184>PostgreSQL 17  •  tabele, kolumny i klucze według migracji Liquibase 001–007</color></size>
+skinparam nodesep 40
+skinparam ranksep 60
 hide circle
 entity departments #EAF3FA {
  * id : BIGINT <<PK>>
  * code : VARCHAR(32) <<UQ>>
  * name : VARCHAR(150)
    cost_center : VARCHAR(50)
+ * version : BIGINT = 0
  * created_at : TIMESTAMPTZ
 }
 entity roles #EAF3FA {
@@ -74,6 +75,7 @@ entity users #EAF3FA {
  * last_name : VARCHAR(100)
    department_id : BIGINT <<FK>>
  * active : BOOLEAN
+ * version : BIGINT = 0
  * created_at : TIMESTAMPTZ
  * updated_at : TIMESTAMPTZ
 }
@@ -81,10 +83,43 @@ entity user_roles #EAF3FA {
  * user_id : BIGINT <<PK, FK>>
  * role_id : BIGINT <<PK, FK>>
 }
+entity users_aud #DCF1EA {
+ * id : BIGINT <<PK>>
+ * rev : BIGINT <<PK, FK>>
+   revtype : SMALLINT
+   email : VARCHAR(255)
+   first_name : VARCHAR(100)
+   last_name : VARCHAR(100)
+   department_id : BIGINT
+   active : BOOLEAN
+   created_at : TIMESTAMPTZ
+   updated_at : TIMESTAMPTZ
+}
+entity user_roles_aud #DCF1EA {
+ * user_id : BIGINT <<PK>>
+ * role_id : BIGINT <<PK>>
+ * rev : BIGINT <<PK, FK>>
+   revtype : SMALLINT
+}
 entity revinfo #DCF1EA {
  * rev : BIGINT <<PK>>
  * revtstmp : BIGINT
    username : VARCHAR(255)
+}
+entity audit_reference_counters #EAF3FA {
+ * fiscal_year : INTEGER <<PK>>
+ * last_number : BIGINT
+}
+entity audit_reports #EAF3FA {
+ * id : BIGINT <<PK>>
+ * audit_id : BIGINT <<FK, UQ>>
+ * file_name : VARCHAR(255)
+ * storage_path : VARCHAR(500) <<UQ>>
+ * file_size : BIGINT
+ * sha256_checksum : VARCHAR(64)
+ * template_version : VARCHAR(20)
+ * generated_by_id : BIGINT <<FK>>
+ * generated_at : TIMESTAMPTZ
 }
 entity audits #EAF3FA {
  * id : BIGINT <<PK>>
@@ -169,6 +204,7 @@ entity audit_findings #EAF3FA {
  * status : VARCHAR(30)
    financial_impact : NUMERIC(19, 2)
    remediation_plan : TEXT
+   risk_acceptance_reason : TEXT
    due_date : DATE
    assigned_to_id : BIGINT <<FK>>
    closed_by_id : BIGINT <<FK>>
@@ -178,6 +214,7 @@ entity audit_findings #EAF3FA {
  * updated_at : TIMESTAMPTZ
  --
  UQ (audit_id, reference_code)
+ CHECK (ACCEPTED_RISK wymaga uzasadnienia)
 }
 entity audit_findings_aud #DCF1EA {
  * id : BIGINT <<PK>>
@@ -192,6 +229,7 @@ entity audit_findings_aud #DCF1EA {
    status : VARCHAR(30)
    financial_impact : NUMERIC(19, 2)
    remediation_plan : TEXT
+   risk_acceptance_reason : TEXT
    due_date : DATE
    assigned_to_id : BIGINT
    closed_by_id : BIGINT
@@ -233,7 +271,11 @@ roles ||--o{ user_roles
 departments ||--o{ audits
 users ||--o{ audits : lead_auditor_id
 users |o--o{ audits : approver_id
+revinfo ||--o{ users_aud
+revinfo ||--o{ user_roles_aud
 revinfo ||--o{ audits_aud
+audits ||--o| audit_reports : audit_id
+users ||--o{ audit_reports : generated_by_id
 audits ||--o{ financial_procedures
 users |o--o{ financial_procedures : verified_by_id
 revinfo ||--o{ financial_procedures_aud
@@ -245,9 +287,17 @@ revinfo ||--o{ audit_findings_aud
 audit_findings ||--o{ audit_evidences
 users ||--o{ audit_evidences : uploaded_by_id
 revinfo ||--o{ audit_evidences_aud
+roles -[hidden]right-> revinfo
+users_aud -[hidden]down-> audits_aud
+user_roles_aud -[hidden]down-> financial_procedures_aud
+audits_aud -[hidden]down-> audit_findings_aud
+financial_procedures_aud -[hidden]down-> audit_evidences_aud
+audit_reference_counters -[hidden]right-> departments
 legend bottom
   *  pole wymagane      PK  klucz główny      FK  klucz obcy      UQ  unikalność
   Zielone tabele przechowują historię Envers. W tabelach z sufiksem _aud
-  tylko rev wskazuje kluczem obcym na revinfo. Raport nie ma własnej tabeli.
+  tylko rev wskazuje kluczem obcym na revinfo. Historia użytkowników pomija skróty haseł.
+  Licznik numerów audytu jest niezależny dla każdego roku obrotowego.
+  Tabela audit_reports zawiera metadane. Pliki PDF są przechowywane w REPORT_DIR.
 endlegend
 @enduml

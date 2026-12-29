@@ -51,7 +51,7 @@ skinparam packageBackgroundColor #F7FAFC
 skinparam packageBorderColor #9CB6C7
 skinparam noteBackgroundColor #FFF3D9
 skinparam noteBorderColor #B58232
-title 05   /   Logowanie i wydanie tokenu JWT\n<size:13><color:#497184>AuthController.login  •  rejestracja tworzy nieaktywne konto AUDITEE</color></size>
+title 05   /   Logowanie i weryfikacja tokenu JWT\n<size:13><color:#497184>AuthController.login  •  kontrola aktywności konta i ról przy każdym żądaniu</color></size>
 hide footbox
 autonumber "<b>00</b>"
 skinparam sequenceMessageAlign center
@@ -60,6 +60,7 @@ skinparam responseMessageBelowArrow false
 
 actor "Użytkownik" as U
 boundary "Klient HTTP" as C
+control "Spring Security" as Sec
 control AuthController as API
 control AuthService as S
 participant "AuthenticationManager\nz dostawcą uwierzytelniania" as A
@@ -106,6 +107,18 @@ deactivate S
 deactivate API
 note over C,API
   GlobalExceptionHandler odwzorowuje wyjątki na ProblemDetail.
-  Kolejne żądania zawierają nagłówek Authorization z tokenem Bearer.
 end note
+== Każde żądanie z tokenem Bearer ==
+C -> Sec : Authorization: Bearer JWT
+Sec -> Sec : Sprawdź podpis i ważność JWT
+break Nieprawidłowy lub wygasły JWT
+ Sec --> C : 401
+end
+Sec -> R : Pobierz konto i aktualne role z bazy według e-maila z sub
+R --> Sec : active i role lub brak konta
+alt Brak konta, active = false lub utrata którejkolwiek roli z JWT
+ Sec --> C : 401 • odrzuć token
+else Konto aktywne i wszystkie role z JWT nadal przypisane
+ Sec -> Sec : Sprawdź uprawnienia do zasobu według aktualnych ról z bazy
+end
 @enduml

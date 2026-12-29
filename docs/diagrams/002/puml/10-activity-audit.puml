@@ -51,7 +51,7 @@ skinparam packageBackgroundColor #F7FAFC
 skinparam packageBorderColor #9CB6C7
 skinparam noteBackgroundColor #FFF3D9
 skinparam noteBorderColor #B58232
-title 10   /   Przebieg audytu wewnętrznego\n<size:13><color:#497184>Proces biznesowy  •  opcjonalne czynności projektowane oznaczono kolorem bursztynowym</color></size>
+title 10   /   Przebieg audytu wewnętrznego\n<size:13><color:#497184>Gotowość do przeglądu i zatwierdzenia  •  rozdział obowiązków (SoD)</color></size>
 |ADMIN lub MANAGER|
 start
 :Wybierz dział, prowadzącego i terminy;
@@ -73,7 +73,7 @@ repeat
  while (Pozostała procedura do zbadania?) is (tak)
   :Oceń dokumenty i kwotę;
   if (Wykryto niezgodność?) then (tak)
-   #FFF0CE:Zarejestruj ustalenie i plan naprawy;
+   :Zarejestruj ustalenie i plan naprawy;
   endif
   |System|
   if (Weryfikujący należy do badanego działu?) then (tak)
@@ -86,24 +86,57 @@ repeat
   endif
   |Zespół audytu|
  endwhile (nie)
- :Prowadzący lub ADMIN przekazuje audyt;
+ :Rozpatrz niezgodności (diagram 11);
+ :Prowadzący lub ADMIN zgłasza audyt do przeglądu;
  |System|
- :Ustaw REVIEW i zablokuj edycję;
- |ADMIN lub MANAGER|
- :Przeanalizuj ustalenia i wybierz decyzję;
- while (Brak uprawnień do wybranej decyzji lub konflikt SoD?) is (tak)
-  :Przekaż decyzję osobie uprawnionej;
- endwhile (nie)
- if (Wymagane poprawki?) then (tak)
+ :Sprawdź gotowość przed REVIEW;
+ note right
+   Przy obu kontrolach gotowości:
+   • prowadzący jest spoza badanego działu,
+   • istnieje co najmniej jedna procedura,
+   • wszystkie procedury są zweryfikowane,
+   • każda niezgodność ma status CLOSED
+     lub ACCEPTED_RISK z uzasadnieniem.
+ end note
+ if (Audyt gotowy?) then (nie)
+  :Wskaż braki i pozostaw IN_PROGRESS;
+ else (tak)
+  :Ustaw REVIEW i zablokuj edycję;
+  |ADMIN lub MANAGER|
+  :Przeanalizuj ustalenia i przekaż decyzję\nz wersją odczytanego audytu;
   |System|
-  :Przywróć IN_PROGRESS bez zmiany daty startu;
- else (nie)
-  :Zapisz COMPLETED, approver i actualEndDate;
+  while (Decyzja prowadzącego lub nieaktualna wersja?) is (tak)
+   :Odrzuć decyzję;
+   |ADMIN lub MANAGER|
+   :Osoba inna niż prowadzący ponownie\nocenia aktualną wersję audytu;
+   |System|
+  endwhile (nie)
+  if (Wymagane poprawki?) then (tak)
+   :Przywróć IN_PROGRESS bez zmiany daty startu;
+  else (nie)
+   :Sprawdź aktywność, dział i historię SoD w Envers;
+   note right
+     Zatwierdzający musi być spoza badanego działu.
+     Nie może być obecnym ani byłym prowadzącym
+     ani osobą, która kiedykolwiek zweryfikowała
+     procedurę audytu, nawet po cofnięciu weryfikacji.
+   end note
+   if (Konto nieaktywne lub konflikt SoD?) then (tak)
+    :Odmów zatwierdzenia i pozostaw REVIEW;
+    stop
+   endif
+   :Ponownie sprawdź gotowość przed COMPLETED;
+   if (Audyt gotowy?) then (nie)
+    :Odmów zatwierdzenia i pozostaw REVIEW;
+    stop
+   endif
+   :Zapisz COMPLETED, approver i actualEndDate;
+  endif
  endif
 repeat while (Status IN_PROGRESS?) is (tak) not (nie)
 |Zespół audytu|
 if (Potrzebny raport?) then (tak)
- #FFF0CE:Pobierz raport PDF;
+ :Wygeneruj i pobierz raport PDF;
 endif
 |ADMIN lub MANAGER|
 :Zleć archiwizację;

@@ -51,37 +51,43 @@ skinparam packageBackgroundColor #F7FAFC
 skinparam packageBorderColor #9CB6C7
 skinparam noteBackgroundColor #FFF3D9
 skinparam noteBorderColor #B58232
-title 04   /   Cykl życia niezgodności\n<size:13><color:#497184>Projekt przejść  •  stany i pola według AuditFinding oraz FindingStatus</color></size>
-[*] --> OPEN : createFinding() [audit.status = IN_PROGRESS]
-OPEN : entry / status := OPEN
-OPEN : do / ocena severity i financialImpact
-OPEN : exit / zakończenie analizy przyczyny
-OPEN --> IN_REMEDIATION : rozpocznij naprawę\n[assignedTo i remediationPlan są określone]
-IN_REMEDIATION : entry / status := IN_REMEDIATION
-IN_REMEDIATION : do / realizacja remediationPlan i zbieranie dowodów
-IN_REMEDIATION : exit / zakończenie bieżącej próby naprawy
-IN_REMEDIATION --> RESOLVED : zgłoś wykonanie [wykonawca = assignedTo]
-RESOLVED : entry / status := RESOLVED
-RESOLVED : do / niezależna ocena skuteczności działań
-RESOLVED : exit / zakończenie oceny
-RESOLVED --> IN_REMEDIATION : odrzuć [naprawa nieskuteczna]\n/ popraw remediationPlan
-RESOLVED --> CLOSED : potwierdź [naprawa skuteczna]\n/ closedBy := weryfikujący, closedAt := teraz
-CLOSED : entry / status := CLOSED
-CLOSED : do / udostępnianie wyniku weryfikacji
-OPEN --> ACCEPTED_RISK : zaakceptuj ryzyko\n[ADMIN lub MANAGER]\n/ zapisz uzasadnienie decyzji
-ACCEPTED_RISK : entry / status := ACCEPTED_RISK
-ACCEPTED_RISK : do / udostępnianie decyzji o ryzyku
+title 04   /   Cykl życia niezgodności\n<size:13><color:#497184>PATCH /api/findings/{id}/status  •  audyt IN_PROGRESS i aktualna wersja niezgodności</color></size>
+hide empty description
+[*] --> OPEN : createFinding()
+OPEN : Rejestracja i ocena skutków finansowych
+OPEN --> IN_REMEDIATION : rozpocznij naprawę\n[wykonawca]
+IN_REMEDIATION : Realizacja planu naprawczego i zbieranie dowodów
+IN_REMEDIATION --> RESOLVED : zgłoś wykonanie\n[wykonawca]
+RESOLVED : Ocena skuteczności naprawy
+RESOLVED --> IN_REMEDIATION : zwróć do poprawy\n[uprawnienia do edycji]
+RESOLVED --> CLOSED : potwierdź naprawę\n[uprawnienia do edycji]
+CLOSED : Zapis osoby zamykającej i czasu zamknięcia
+OPEN --> ACCEPTED_RISK : zaakceptuj ryzyko\n[z uzasadnieniem]
+IN_REMEDIATION --> ACCEPTED_RISK : zaakceptuj ryzyko\n[z uzasadnieniem]
+ACCEPTED_RISK : Zapis uzasadnienia, closedBy i closedAt
 CLOSED --> [*]
 ACCEPTED_RISK --> [*]
-note right of IN_REMEDIATION
-  Obecnie edycja wymaga audytu IN_PROGRESS
-  i stanu OPEN lub IN_REMEDIATION.
-  W trakcie naprawy wykonawca jest wymagany.
+
+note left of IN_REMEDIATION
+  **Wykonawca**
+  Osoba wskazana przez assignedTo musi mieć
+  aktywne konto, rolę AUDITEE i należeć
+  do badanego działu. Serwis sprawdza te dane
+  w bazie przy rozpoczęciu i zgłoszeniu naprawy
+  oraz powrocie do IN_REMEDIATION.
 end note
-note right of RESOLVED
-  Propozycja dla updateFindingStatus
-  • kontrola version przy każdym zapisie
-  • weryfikujący różny od assignedTo
-  • odmowa pozostawia stan bez zmian
+note right of ACCEPTED_RISK
+  **Decyzja o ryzyku**
+  ADMIN lub MANAGER inny niż wykonawca
+  musi podać niepuste riskAcceptanceReason.
+  Plan naprawczy nie zastępuje uzasadnienia.
+end note
+note left of RESOLVED
+  ADMIN, MANAGER lub prowadzący z rolą AUDITOR
+  może zmienić wyłącznie wykonawcę (assignedToId).
+  PUT /api/findings/{id} zachowuje stan RESOLVED.
+  Aby zwrócić niezgodność do poprawy, użyj
+  nowej wersji z odpowiedzi na PUT.
+  Wykonawca nie może zamknąć niezgodności.
 end note
 @enduml

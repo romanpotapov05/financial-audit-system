@@ -51,7 +51,7 @@ skinparam packageBackgroundColor #F7FAFC
 skinparam packageBorderColor #9CB6C7
 skinparam noteBackgroundColor #FFF3D9
 skinparam noteBorderColor #B58232
-title 02   /   Model klas domenowych\n<size:13><color:#497184>Atrybuty biznesowe i liczności  •  raport jest projektowanym widokiem danych</color></size>
+title 02   /   Model klas domenowych\n<size:13><color:#497184>Atrybuty biznesowe i liczności  •  jeden audyt może mieć najwyżej jeden raport PDF</color></size>
 skinparam nodesep 46
 skinparam ranksep 62
 package "Organizacja" {
@@ -60,11 +60,13 @@ package "Organizacja" {
   firstName : String
   lastName : String
   active : boolean
+  version : Long
  }
  class Department {
   code : String
   name : String
   costCenter : String
+  version : Long
  }
  class Role {
   name : RoleName
@@ -126,6 +128,7 @@ package "Ustalenia i dowody" {
   status : FindingStatus
   financialImpact : BigDecimal
   remediationPlan : String
+  riskAcceptanceReason : String
   dueDate : LocalDate
   closedAt : Instant
  }
@@ -164,15 +167,15 @@ FinancialProcedure "0..1" -- "0..*" AuditFinding : dotyczy
 AuditFinding "0..*" --> "0..1" User : assignedTo
 AuditFinding "0..*" --> "0..1" User : closedBy
 AuditEvidence "0..*" --> "1" User : uploadedBy
-class AuditReport <<projekt>> #FFF0CE {
+class AuditReport <<immutable>> {
+ fileName : String
+ fileSize : Long
+ sha256Checksum : String
+ templateVersion : String
  generatedAt : Instant
- /sumVerified : BigDecimal
- /sumImpact : BigDecimal
 }
-AuditReport ..> Audit : źródło
-AuditReport ..> FinancialProcedure
-AuditReport ..> AuditFinding
-AuditReport ..> AuditEvidence
+AuditReport "0..1" --> "1" Audit : @OneToOne
+AuditReport "0..*" --> "1" User : generatedBy
 note bottom of AuditFinding
   Wybrana procedura musi należeć
   do tego samego audytu co ustalenie.

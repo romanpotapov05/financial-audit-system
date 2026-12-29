@@ -95,13 +95,10 @@ alt Nieaktywne konto, brak obu ról AUDITOR i MANAGER albo własny dział
  S --> API : BusinessRuleViolationException
  API --> C : 409 • odrzucono wybór prowadzącego
 else Można utworzyć audyt
- S -> Audits : countByFiscalYear(fiscalYear)
- Audits --> S : liczba audytów w roku
- loop Do znalezienia wolnego kodu
-  S -> S : utwórz kod AUD-rok-numer
-  S -> Audits : existsByReferenceCode(code)
-  Audits --> S : boolean
- end
+ S -> Audits : nextReferenceNumber(fiscalYear)
+ Audits -> Audits : atomowo utwórz lub zwiększ licznik roku\nw audit_reference_counters
+ Audits --> S : kolejny numer w roku obrotowym
+ S -> S : utwórz kod AUD-rok-numer
  S -> Audits : saveAndFlush(audit w stanie PLANNED)
  Audits --> S : zapisany Audit
  S -> S : auditMapper.toResponse(saved)

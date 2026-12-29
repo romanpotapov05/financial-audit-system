@@ -51,66 +51,73 @@ skinparam packageBackgroundColor #F7FAFC
 skinparam packageBorderColor #9CB6C7
 skinparam noteBackgroundColor #FFF3D9
 skinparam noteBorderColor #B58232
-title 09   /   Generowanie raportu audytowego PDF\n<size:13><color:#497184>Projekt modułu report  •  eksport na żądanie po zatwierdzeniu audytu</color></size>
+title 09   /   Raport audytowy PDF\n<size:13><color:#497184>/api/audits/{auditId}  •  jednorazowe utworzenie, odczyt i kontrola integralności</color></size>
 hide footbox
 autonumber "<b>00</b>"
 skinparam sequenceMessageAlign center
-skinparam participantPadding 14
-skinparam responseMessageBelowArrow false
+skinparam participantPadding 10
+actor "Klient HTTP" as C
+boundary "AuditReportController" as API
+control AuditReportService as S
+entity "Repozytoria\ni PostgreSQL" as DB
+control "ReportDataService\ni ReportPdfRenderer" as PDF
+participant "ReportStorageService\ni REPORT_DIR" as FS
 
-actor "Użytkownik" as U
-boundary "Angular" as C
-control ReportController as API
-control ReportService as S
-entity "Repozytoria domenowe" as R
-participant "Thymeleaf" as T
-participant "OpenHTMLtoPDF" as PDF
-U -> C : Pobierz raport
-C -> API : GET /api/audits/{id}/report.pdf + JWT
-API -> S : generateReport(id, auth)
-activate S
-S -> R : pobierz audyt wraz z działem i osobami
-R --> S : Optional<Audit>
-break Nie znaleziono audytu
- S --> API : brak danych
+note over C,DB
+  Każde żądanie wymaga aktywnego konta i roli ADMIN, MANAGER lub AUDITOR.
+  Przed zapisaniem raportu każdy z trzech odczytów GET zwraca 404.
+end note
+== Utworzenie raportu ==
+C -> API : POST /report
+API -> S : generateReport(auditId, auth)
+S -> DB : zablokuj audyt (PESSIMISTIC_WRITE)\ni sprawdź istnienie raportu
+break Brak audytu, niedozwolony stan lub istniejący raport
+ S --> API : brak audytu lub konflikt
+ API --> C : 404 lub 409
+end
+note over S,PDF
+  Dozwolone stany • COMPLETED i ARCHIVED.
+  Raport utrwala stan z chwili wygenerowania PDF.
+end note
+S -> PDF : collect(audit) i render(data, email, generatedAt)
+PDF -> DB : procedury, niezgodności i metadane dowodów
+PDF --> S : bajty PDF
+S -> FS : store(pdf)
+FS --> S : UUID.pdf, rozmiar i SHA-256
+S -> DB : INSERT audit_reports z tym samym generatedAt
+alt Wycofanie transakcji po zapisie pliku
+ S -> FS : deleteQuietly(storagePath)
+else Zapis zatwierdzony
+ S --> API : ReportResponse
+ API --> C : 201 • metadane
+end
+
+== Odczyt zapisanego raportu ==
+C -> API : GET /report, /report.pdf\nlub /report/verify
+API -> S : odczytaj raport dla auditId
+S -> DB : findByAuditId(auditId)
+DB --> S : AuditReport lub brak wpisu
+break Raport nie został utworzony
+ S --> API : EntityNotFoundException
  API --> C : 404
 end
-S -> S : sprawdź uprawnienia do eksportu
-alt Brak roli ADMIN, MANAGER lub AUDITOR
- S --> API : odmowa dostępu
- API --> C : 403
-else Stan inny niż COMPLETED lub ARCHIVED
- S --> API : raport niedostępny
- API --> C : 409
-else Eksport dozwolony
- group Odczyt danych do raportu
-  S -> R : pobierz wszystkie procedury audytu
-  R --> S : lista procedur
-  S -> R : pobierz niezgodności według audytu
-  R --> S : również ustalenia bez procedury
-  opt Istnieją niezgodności
-   S -> R : pobierz metadane dowodów dla ustaleń
-   R --> S : wykaz dowodów
-  end
-  S -> S : zbuduj AuditReport i oblicz osobno\nsumVerified oraz sumImpact
- end
- S -> T : process(szablon, kontekst)
- T --> S : XHTML
- S -> PDF : renderuj dokument z polskimi znakami
- alt Dokument utworzony
-  PDF --> S : byte[]
-  S --> API : PDF i nazwa pliku
-  API --> C : 200 • application/pdf
-  C --> U : Zapisz plik
- else Błąd renderowania
-  PDF --> S : wyjątek
-  S --> API : błąd generowania
-  API --> C : 500 • ProblemDetail
+alt GET /report
+ S --> API : ReportResponse
+ API --> C : 200 • metadane
+else GET /report.pdf lub GET /report/verify
+ S -> FS : read(storagePath)
+ FS --> S : zapisane bajty lub brak pliku
+ S -> S : jeśli plik istnieje, sprawdź rozmiar i SHA-256
+ alt GET /report.pdf
+  S --> API : plik po poprawnej kontroli lub błąd
+  API --> C : 200 • PDF, 404 • brak pliku,\n409 • niezgodność
+ else GET /report/verify
+  S --> API : ReportIntegrityResponse
+  API --> C : 200 • valid, expectedSha256,\nactualSha256 i verifiedAt
+  note over C,S
+    Brak pliku przy istniejącym wpisie w bazie daje
+    valid=false i actualSha256=null. Odczyt nie tworzy nowego PDF.
+  end note
  end
 end
-deactivate S
-note over S,PDF
-  Wariant z bieżącymi danymi. Zachowanie treści z dnia zatwierdzenia
-  wymagałoby archiwizacji dokumentu lub danych źródłowych.
-end note
 @enduml

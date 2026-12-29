@@ -51,37 +51,43 @@ skinparam packageBackgroundColor #F7FAFC
 skinparam packageBorderColor #9CB6C7
 skinparam noteBackgroundColor #FFF3D9
 skinparam noteBorderColor #B58232
-title 03   /   Cykl życia audytu\n<size:13><color:#497184>Audit.status  •  zdarzenia AuditService i czynności uczestników procesu</color></size>
+title 03   /   Cykl życia audytu\n<size:13><color:#497184>AuditService  •  zmiany stanu, gotowość do przeglądu i niezależność</color></size>
 hide empty description
-[*] --> PLANNED : createAudit() [ADMIN lub MANAGER]\n/ nadaj referenceCode i sprawdź niezależność prowadzącego
-PLANNED : entry / status := PLANNED
-PLANNED : do / planowanie terminów i dobór procedur
-PLANNED : exit / actualStartDate := dzisiaj
-PLANNED --> IN_PROGRESS : startAudit()\n[ADMIN, MANAGER lub prowadzący]
-IN_PROGRESS : entry / status := IN_PROGRESS
-IN_PROGRESS : do / weryfikacja procedur i rejestracja ustaleń
-IN_PROGRESS : exit / zakończenie bieżącej rundy weryfikacji
-IN_PROGRESS --> REVIEW : submitForReview()\n[ADMIN lub prowadzący]
-REVIEW : entry / status := REVIEW
-REVIEW : do / ocena ustaleń przez osobę nadzorującą
-REVIEW : exit / zakończenie przeglądu
-REVIEW --> IN_PROGRESS : returnToInProgress()\n[ADMIN lub MANAGER,\ninna osoba niż leadAuditor]
-REVIEW --> COMPLETED : approveAudit() [spełniono warunki SoD]\n/ approver := bieżący użytkownik
-COMPLETED : entry / status := COMPLETED, actualEndDate := dzisiaj
-COMPLETED : do / udostępnianie zatwierdzonych wyników
-COMPLETED : exit / przekazanie do archiwum
-COMPLETED --> ARCHIVED : archiveAudit() [ADMIN lub MANAGER]
-ARCHIVED : entry / status := ARCHIVED
-ARCHIVED : do / udostępnianie historii w trybie odczytu
+[*] --> PLANNED : createAudit()  [ADMIN lub MANAGER]
+PLANNED : Planowanie terminów i wybór prowadzącego
+PLANNED : Nadanie kodu audytu w ramach roku obrotowego
+PLANNED --> IN_PROGRESS : startAudit()  [ADMIN, MANAGER lub prowadzący]\n/ actualStartDate := dzisiaj
+IN_PROGRESS : Weryfikacja procedur i obsługa niezgodności
+IN_PROGRESS --> REVIEW : submit-review\n[audyt gotowy]
+REVIEW --> IN_PROGRESS : return(version)\n[inna osoba]
+REVIEW : Ocena wyników zablokowanych do edycji
+REVIEW --> COMPLETED : approve(version)  [ponowna kontrola gotowości i SoD]\n/ approver := zatwierdzający, actualEndDate := dzisiaj
+COMPLETED : Zatwierdzone wyniki dostępne do odczytu
+COMPLETED --> ARCHIVED : archiveAudit()  [ADMIN lub MANAGER]
+ARCHIVED : Historia audytu dostępna do odczytu
+
+note right of PLANNED
+  Można rozpocząć audyt bez procedur.
+  Prowadzący musi być spoza badanego działu.
+end note
 note right of IN_PROGRESS
+  Do REVIEW przekazuje ADMIN lub prowadzący.
+  **Gotowość przed REVIEW i COMPLETED**
+  • Prowadzący nadal jest spoza badanego działu.
+  • Audyt ma co najmniej jedną procedurę.
+  • Wszystkie procedury są zweryfikowane.
+  • Każda niezgodność jest w stanie CLOSED
+    lub ACCEPTED_RISK z niepustym uzasadnieniem
+    (riskAcceptanceReason). Lista może być pusta.
   Powrót z REVIEW zachowuje actualStartDate.
-  Serwis nie wymaga procedur przy starcie
-  ani ich pełnej weryfikacji przed przeglądem.
 end note
 note right of REVIEW
-  Zatwierdzający ma aktywne konto i rolę
-  ADMIN lub MANAGER. Nie może prowadzić
-  audytu ani należeć do badanego działu.
-  Odmowa pozostawia status REVIEW.
+  **Decyzja dotyczy przeglądanej wersji**
+  Brak version daje 400, a nieaktualna wersja 409.
+  Do poprawy zwraca ADMIN lub MANAGER
+  inny niż prowadzący.
+  Zatwierdza aktywny ADMIN lub MANAGER
+  spoza badanego działu, który nigdy nie prowadził
+  tego audytu ani nie weryfikował jego procedur.
 end note
 @enduml
