@@ -14,3 +14,6 @@ databaseChangeLog:
   - include:
       file: changes/005-audit-reference-counters.yaml
       relativeToChangelogFile: true
+  - include:
+      file: changes/006-create-audit-reports.yaml
+      relativeToChangelogFile: true

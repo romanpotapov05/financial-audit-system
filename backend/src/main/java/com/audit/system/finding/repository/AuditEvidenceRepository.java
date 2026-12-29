@@ -14,5 +14,8 @@ public interface AuditEvidenceRepository extends JpaRepository<AuditEvidence, Lo
     @EntityGraph(attributePaths = "uploadedBy")
     List<AuditEvidence> findByFindingIdOrderByCreatedAtDesc(Long findingId);
 
+    @EntityGraph(attributePaths = { "finding", "uploadedBy" })
+    List<AuditEvidence> findByFindingAuditIdOrderByCreatedAtAsc(Long auditId);
+
     boolean existsByFindingId(Long findingId);
 }
