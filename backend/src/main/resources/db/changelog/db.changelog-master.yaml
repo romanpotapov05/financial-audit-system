@@ -17,3 +17,6 @@ databaseChangeLog:
   - include:
       file: changes/006-create-audit-reports.yaml
       relativeToChangelogFile: true
+  - include:
+      file: changes/007-user-history-and-risk-acceptance.yaml
+      relativeToChangelogFile: true

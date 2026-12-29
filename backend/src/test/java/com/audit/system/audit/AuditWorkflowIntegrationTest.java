@@ -38,8 +38,9 @@ class AuditWorkflowIntegrationTest extends AuditIntegrationFixture {
     }
 
     private FindingResponse transition(FindingResponse finding, FindingStatus status, User actor) {
-        return findings.updateFindingStatus(finding.id(), new UpdateFindingStatusRequest(status, null, finding.version()),
-                auth(actor));
+        String reason = status == FindingStatus.ACCEPTED_RISK ? "Low impact" : null;
+        return findings.updateFindingStatus(finding.id(),
+                new UpdateFindingStatusRequest(status, null, reason, finding.version()), auth(actor));
     }
 
     private void rejectsReview(String reason) {
@@ -84,6 +85,20 @@ class AuditWorkflowIntegrationTest extends AuditIntegrationFixture {
         rejectsReview("findings");
         transition(open, FindingStatus.ACCEPTED_RISK, manager);
         assertThat(audits.submitForReview(auditId, auth(lead)).status()).isEqualTo(AuditStatus.REVIEW);
+    }
+
+    @Test
+    void blankRiskReasonBlocksBothSubmissionAndApproval() {
+        procedures.verifyProcedure(procedure().id(), null, auth(lead));
+        var accepted = transition(finding(null), FindingStatus.ACCEPTED_RISK, manager);
+        // PostgreSQL btrim removes spaces but leaves tabs and newlines.
+        jdbc.update("update audit_findings set risk_acceptance_reason = ? where id = ?", "\t\n", accepted.id());
+        rejectsReview("with a reason");
+
+        jdbc.update("update audits set status = 'REVIEW' where id = ?", auditId);
+        assertThatThrownBy(() -> audits.approveAudit(auditId, auth(manager)))
+                .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("with a reason");
+        assertThat(audits.getAuditById(auditId, auth(manager)).status()).isEqualTo(AuditStatus.REVIEW);
     }
 
     @Test

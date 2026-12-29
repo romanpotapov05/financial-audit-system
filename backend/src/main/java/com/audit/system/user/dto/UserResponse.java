@@ -14,6 +14,7 @@ public record UserResponse(
         String departmentName,
         boolean active,
         Set<RoleName> roles,
+        Long version,
         Instant createdAt,
         Instant updatedAt
 ) {

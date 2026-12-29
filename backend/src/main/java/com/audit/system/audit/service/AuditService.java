@@ -1,8 +1,6 @@
 package com.audit.system.audit.service;
 
 import com.audit.system.user.entity.RoleName;
-import java.util.Set;
-import com.audit.system.finding.entity.FindingStatus;
 import com.audit.system.procedure.repository.FinancialProcedureRepository;
 import com.audit.system.finding.repository.AuditFindingRepository;
 import com.audit.system.audit.dto.AuditResponse;
@@ -272,8 +270,8 @@ public class AuditService {
         if (procedureRepository.countByAuditIdAndVerifiedTrue(id) != total) {
             throw new BusinessRuleViolationException("All procedures must be verified");
         }
-        if (findingRepository.existsByAuditIdAndStatusNotIn(id, Set.of(FindingStatus.CLOSED, FindingStatus.ACCEPTED_RISK))) {
-            throw new BusinessRuleViolationException("All findings must be closed or risk accepted");
+        if (findingRepository.hasUnfinishedFindings(id)) {
+            throw new BusinessRuleViolationException("All findings must be closed or have risk accepted with a reason");
         }
     }
 

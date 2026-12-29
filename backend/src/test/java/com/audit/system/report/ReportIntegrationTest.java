@@ -78,7 +78,7 @@ class ReportIntegrationTest extends AuditIntegrationFixture {
         var file = new MockMultipartFile("file", "załącznik.pdf", "application/pdf", "%PDF-1.7\n%%EOF".getBytes());
         var proof = evidence.uploadEvidence(finding.id(), file, "Faktura", auth(lead));
         findings.updateFindingStatus(finding.id(), new UpdateFindingStatusRequest(FindingStatus.ACCEPTED_RISK,
-                "Przegląd faktur", finding.version()), auth(manager));
+                "Przegląd faktur", "Koszt naprawy przewyższa stratę", finding.version()), auth(manager));
         complete();
         mvc.perform(get(URL + ".pdf", auditId).header("Authorization", token(manager)))
                 .andExpect(status().isNotFound());
@@ -108,7 +108,7 @@ class ReportIntegrationTest extends AuditIntegrationFixture {
                     "Termin " + dueDate.format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
             assertThat(text).contains("Payments", "Invoices", "125,40 PLN", "12,34 PLN",
                     "Bez powiązanej procedury", "Zażółć gęślą jaźń <test> & kontrola", "Przegląd faktur",
-                    "załącznik.pdf", proof.sha256Checksum());
+                    "Koszt naprawy przewyższa stratę", "załącznik.pdf", proof.sha256Checksum());
         }
         audits.archiveAudit(auditId, auth(manager));
         mvc.perform(get(URL + ".pdf", auditId).header("Authorization", token(user(RoleName.ADMIN, "IT"))))

@@ -79,6 +79,8 @@
     </p>
     <p class="text" th:text="${f.description}"></p>
     <p th:if="${!#strings.isEmpty(f.remediationPlan)}"><b>Plan naprawczy</b> &#160; <span class="text" th:text="${f.remediationPlan}"></span></p>
+    <p th:if="${!#strings.isEmpty(f.riskAcceptanceReason)}"><b>Uzasadnienie akceptacji ryzyka</b> &#160;
+        <span class="text" th:text="${f.riskAcceptanceReason}"></span></p>
     <p th:text="|Osoba odpowiedzialna · ${f.assignedToEmail ?: '—'} · Termin ${#temporals.format(f.dueDate, 'dd.MM.yyyy') ?: '—'}|"></p>
     <p class="meta" th:if="${f.closedAt != null}" th:text="|Zamknięcie · ${f.closedByEmail ?: '—'} · ${#temporals.format(f.closedAt, 'dd.MM.yyyy HH:mm', 'Europe/Warsaw')}|"></p>
     <p class="meta" th:if="${#lists.isEmpty(entry.evidence)}">Brak załączonych dowodów.</p>

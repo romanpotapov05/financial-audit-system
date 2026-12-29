@@ -1,12 +1,11 @@
 package com.audit.system.finding.repository;
 
-import java.util.Set;
-import com.audit.system.finding.entity.FindingStatus;
 import com.audit.system.finding.entity.AuditFinding;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
@@ -34,7 +33,16 @@ public interface AuditFindingRepository extends JpaRepository<AuditFinding, Long
 
     boolean existsByProcedureId(Long procedureId);
 
-    boolean existsByAuditIdAndStatusNotIn(Long auditId, Set<FindingStatus> statuses);
+    @Query(value = """
+            select exists (
+                select 1 from audit_findings
+                where audit_id = ?1 and (
+                    status not in ('CLOSED', 'ACCEPTED_RISK')
+                    or (status = 'ACCEPTED_RISK' and coalesce(risk_acceptance_reason, '') ~ '^[[:space:]]*$')
+                )
+            )
+            """, nativeQuery = true)
+    boolean hasUnfinishedFindings(Long auditId);
 
     boolean existsByAuditIdAndReferenceCodeIgnoreCase(Long auditId, String referenceCode);
 

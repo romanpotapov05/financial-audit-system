@@ -19,6 +19,7 @@ public record FindingResponse(
         FindingStatus status,
         BigDecimal financialImpact,
         String remediationPlan,
+        String riskAcceptanceReason,
         LocalDate dueDate,
         Long assignedToId,
         String assignedToEmail,

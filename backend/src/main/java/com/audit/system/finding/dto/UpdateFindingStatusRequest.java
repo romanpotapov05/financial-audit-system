@@ -11,6 +11,9 @@ public record UpdateFindingStatusRequest(
         @Size(max = 5000)
         String remediationPlan,
 
+        @Size(max = 5000)
+        String riskAcceptanceReason,
+
         @NotNull
         Long version
 ) {

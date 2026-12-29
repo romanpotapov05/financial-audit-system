@@ -8,6 +8,8 @@ import java.util.Set;
 
 public record UpdateUserRolesRequest(
         @NotEmpty
-        Set<@NotNull RoleName> roles
+        Set<@NotNull RoleName> roles,
+        @NotNull
+        Long version
 ) {
 }

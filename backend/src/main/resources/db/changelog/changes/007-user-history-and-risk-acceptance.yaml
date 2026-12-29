@@ -1,0 +1,106 @@
+databaseChangeLog:
+  - changeSet:
+      id: 007-user-history-and-risk-acceptance
+      author: roman
+      changes:
+        - addColumn:
+            tableName: departments
+            columns:
+              - column:
+                  name: version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+        - addColumn:
+            tableName: users
+            columns:
+              - column:
+                  name: version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: users_aud
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rev
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_users_aud_rev
+                    references: revinfo(rev)
+              - column: { name: revtype, type: SMALLINT }
+              - column: { name: email, type: VARCHAR(255) }
+              - column: { name: first_name, type: VARCHAR(100) }
+              - column: { name: last_name, type: VARCHAR(100) }
+              - column: { name: department_id, type: BIGINT }
+              - column: { name: active, type: BOOLEAN }
+              - column: { name: created_at, type: TIMESTAMP WITH TIME ZONE }
+              - column: { name: updated_at, type: TIMESTAMP WITH TIME ZONE }
+        - addPrimaryKey:
+            tableName: users_aud
+            columnNames: id, rev
+            constraintName: pk_users_aud
+        - createTable:
+            tableName: user_roles_aud
+            columns:
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rev
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_user_roles_aud_rev
+                    references: revinfo(rev)
+              - column: { name: revtype, type: SMALLINT }
+        - addPrimaryKey:
+            tableName: user_roles_aud
+            columnNames: user_id, role_id, rev
+            constraintName: pk_user_roles_aud
+        - sql:
+            comment: Record the initial membership of existing users before Envers starts tracking role changes.
+            sql: |
+              WITH baseline AS (
+                  INSERT INTO revinfo (revtstmp, username)
+                  SELECT (extract(epoch FROM current_timestamp) * 1000)::bigint, 'SYSTEM'
+                  WHERE EXISTS (SELECT 1 FROM users)
+                  RETURNING rev
+              ), profiles AS (
+                  INSERT INTO users_aud (id, rev, revtype, email, first_name, last_name, department_id,
+                                         active, created_at, updated_at)
+                  SELECT id, rev, 0, email, first_name, last_name, department_id, active, created_at, updated_at
+                  FROM users CROSS JOIN baseline
+              )
+              INSERT INTO user_roles_aud (user_id, role_id, rev, revtype)
+              SELECT user_id, role_id, rev, 0 FROM user_roles CROSS JOIN baseline
+        - addColumn:
+            tableName: audit_findings
+            columns:
+              - column: { name: risk_acceptance_reason, type: TEXT }
+        - addColumn:
+            tableName: audit_findings_aud
+            columns:
+              - column: { name: risk_acceptance_reason, type: TEXT }
+        - sql: |
+            UPDATE audit_findings
+            SET risk_acceptance_reason = 'Ryzyko zaakceptowano przed migracją 007. Nie zarejestrowano uzasadnienia.'
+            WHERE status = 'ACCEPTED_RISK' AND length(btrim(coalesce(risk_acceptance_reason, ''))) = 0;
+
+            ALTER TABLE audit_findings ADD CONSTRAINT ck_audit_findings_risk_reason
+              CHECK (status <> 'ACCEPTED_RISK' OR length(btrim(coalesce(risk_acceptance_reason, ''))) > 0);

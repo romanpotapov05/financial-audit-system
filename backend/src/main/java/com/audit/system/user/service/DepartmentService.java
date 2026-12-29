@@ -10,6 +10,7 @@ import com.audit.system.user.repository.DepartmentRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -48,6 +49,9 @@ public class DepartmentService {
 
         Department department = departmentRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Department with id " + id + " not found"));
+        if (!department.getVersion().equals(request.version())) {
+            throw new ObjectOptimisticLockingFailureException(Department.class, id);
+        }
 
         if (departmentRepository.existsByCodeAndIdNot(normalizedCode, id)) {
             throw new BusinessRuleViolationException("Department code " + normalizedCode + " already exists");
@@ -57,7 +61,7 @@ public class DepartmentService {
         department.setName(request.name());
         department.setCostCenter(request.costCenter());
 
-        Department saved = departmentRepository.save(department);
+        Department saved = departmentRepository.saveAndFlush(department);
 
         return departmentMapper.toResponse(saved);
     }

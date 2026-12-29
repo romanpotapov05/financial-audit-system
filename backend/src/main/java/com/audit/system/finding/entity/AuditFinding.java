@@ -66,6 +66,9 @@ public class AuditFinding {
     @Column(columnDefinition = "TEXT", name = "remediation_plan")
     private String remediationPlan;
 
+    @Column(name = "risk_acceptance_reason", columnDefinition = "TEXT")
+    private String riskAcceptanceReason;
+
     @Column(name = "due_date")
     private LocalDate dueDate;
 

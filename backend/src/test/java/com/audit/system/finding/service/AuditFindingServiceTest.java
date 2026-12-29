@@ -4,30 +4,33 @@ import com.audit.system.audit.entity.Audit;
 import com.audit.system.audit.entity.AuditStatus;
 import com.audit.system.audit.repository.AuditRepository;
 import com.audit.system.common.exception.BusinessRuleViolationException;
-import com.audit.system.finding.repository.AuditFindingRepository;
 import com.audit.system.finding.dto.UpdateFindingStatusRequest;
 import com.audit.system.finding.entity.AuditFinding;
 import com.audit.system.finding.entity.FindingStatus;
 import com.audit.system.finding.mapper.AuditFindingMapper;
-import org.junit.jupiter.params.provider.CsvSource;
-import org.springframework.security.access.AccessDeniedException;
+import com.audit.system.finding.repository.AuditFindingRepository;
 import com.audit.system.user.entity.Department;
+import com.audit.system.user.entity.Role;
+import com.audit.system.user.entity.RoleName;
 import com.audit.system.user.entity.User;
 import com.audit.system.user.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -44,7 +47,8 @@ class AuditFindingServiceTest {
 
     @Mock AuditFindingMapper mapper;
 
-    private final User assignee = User.builder().id(3L).department(department).build();
+    private final User assignee = User.builder().id(3L).department(department)
+            .roles(Set.of(new Role(1L, RoleName.AUDITEE))).build();
     private final User manager = User.builder().id(4L).build();
     private final AuditFinding finding = AuditFinding.builder()
             .id(5L).audit(audit).assignedTo(assignee).version(1L).build();
@@ -59,7 +63,7 @@ class AuditFindingServiceTest {
         when(users.findByEmail("actor")).thenReturn(Optional.of(actor));
         var auth = UsernamePasswordAuthenticationToken.authenticated("actor", null,
                 List.of(new SimpleGrantedAuthority("ROLE_" + role)));
-        service.updateFindingStatus(5L, new UpdateFindingStatusRequest(target, null, 1L), auth);
+        service.updateFindingStatus(5L, new UpdateFindingStatusRequest(target, null, "Low impact", 1L), auth);
     }
 
     @ParameterizedTest

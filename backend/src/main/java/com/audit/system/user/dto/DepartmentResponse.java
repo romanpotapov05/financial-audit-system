@@ -7,6 +7,7 @@ public record DepartmentResponse(
         String code,
         String name,
         String costCenter,
+        Long version,
         Instant createdAt
 ) {
 }

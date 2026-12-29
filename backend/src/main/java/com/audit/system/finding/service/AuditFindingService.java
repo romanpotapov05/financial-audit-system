@@ -27,8 +27,11 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Comparator;
 import java.util.Locale;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -91,13 +94,13 @@ public class AuditFindingService {
         Audit audit = finding.getAudit();
         assertCanModify(audit, auth);
         assertAuditInProgress(audit);
-        assertFindingEditable(finding);
 
         if (!request.version().equals(finding.getVersion())) {
             throw new ObjectOptimisticLockingFailureException(AuditFinding.class, id);
         }
 
         String code = request.referenceCode().strip().toUpperCase(Locale.ROOT);
+        assertFindingEditable(finding, request, code);
         if (findingRepository.existsByAuditIdAndReferenceCodeIgnoreCaseAndIdNot(audit.getId(), code, id)) {
             throw new BusinessRuleViolationException("Finding code is already registered in this audit: " + code);
         }
@@ -153,6 +156,12 @@ public class AuditFindingService {
 
         validateStatusTransition(finding, audit, currentStatus, targetStatus, currentUser, auth);
 
+        if (targetStatus == FindingStatus.ACCEPTED_RISK) {
+            if (request.riskAcceptanceReason() == null || request.riskAcceptanceReason().isBlank()) {
+                throw new BusinessRuleViolationException("Risk acceptance requires a reason");
+            }
+            finding.setRiskAcceptanceReason(request.riskAcceptanceReason().strip());
+        }
         finding.setStatus(targetStatus);
         if (request.remediationPlan() != null) {
             finding.setRemediationPlan(request.remediationPlan());
@@ -185,7 +194,7 @@ public class AuditFindingService {
     public Page<FindingResponse> getMyFindings(Pageable pageable, Authentication auth) {
         User currentUser = findUserByEmail(auth.getName());
 
-        if (currentUser.getDepartment() == null) {
+        if (!currentUser.isActive() || !hasAuditeeRole(currentUser) || currentUser.getDepartment() == null) {
             return Page.empty(pageable);
         }
         return findingRepository.findByAssignedToIdAndAuditDepartmentId(
@@ -226,6 +235,7 @@ public class AuditFindingService {
                     assertNotSelfClosing(finding, currentUser);
                 } else if (targetStatus == FindingStatus.IN_REMEDIATION) {
                     assertCanModify(audit, auth);
+                    validateAssignee(finding.getAssignedTo(), audit);
                 } else {
                     throw invalidTransition(currentStatus, targetStatus);
                 }
@@ -242,6 +252,7 @@ public class AuditFindingService {
         if (!finding.getAssignedTo().getId().equals(currentUser.getId())) {
             throw new AccessDeniedException("Only the assigned user can perform this status transition");
         }
+        validateAssignee(currentUser, finding.getAudit());
     }
 
     private void assertCanAcceptRisk(AuditFinding finding, User currentUser, Authentication auth) {
@@ -297,9 +308,27 @@ public class AuditFindingService {
         }
     }
 
-    private void assertFindingEditable(AuditFinding finding) {
-        if (finding.getStatus() != FindingStatus.OPEN && finding.getStatus() != FindingStatus.IN_REMEDIATION) {
+    private void assertFindingEditable(AuditFinding finding, UpdateFindingRequest request, String code) {
+        if (finding.getStatus() == FindingStatus.OPEN || finding.getStatus() == FindingStatus.IN_REMEDIATION) {
+            return;
+        }
+        if (finding.getStatus() != FindingStatus.RESOLVED) {
             throw new BusinessRuleViolationException("Finding cannot be edited in status: " + finding.getStatus());
+        }
+
+        Long procedureId = finding.getProcedure() == null ? null : finding.getProcedure().getId();
+        Long assigneeId = finding.getAssignedTo() == null ? null : finding.getAssignedTo().getId();
+        if (request.assignedToId() == null || request.assignedToId().equals(assigneeId)
+                || !Objects.equals(request.procedureId(), procedureId)
+                || !code.equals(finding.getReferenceCode())
+                || !Objects.equals(request.title(), finding.getTitle())
+                || !Objects.equals(request.description(), finding.getDescription())
+                || request.severity() != finding.getSeverity()
+                || Objects.compare(request.financialImpact(), finding.getFinancialImpact(),
+                        Comparator.nullsFirst(BigDecimal::compareTo)) != 0
+                || !Objects.equals(request.remediationPlan(), finding.getRemediationPlan())
+                || !Objects.equals(request.dueDate(), finding.getDueDate())) {
+            throw new BusinessRuleViolationException("Only reassignment is allowed for a RESOLVED finding");
         }
     }
 
@@ -312,13 +341,14 @@ public class AuditFindingService {
     }
 
     private void validateAssignee(User user, Audit audit) {
+        if (user == null) {
+            throw new BusinessRuleViolationException("Finding must have an assigned user before remediation");
+        }
         if (!user.isActive()) {
             throw new BusinessRuleViolationException("Assigned user must be active: " + user.getId());
         }
 
-        boolean hasAuditeeRole = user.getRoles().stream()
-                .anyMatch(role -> role.getName() == RoleName.AUDITEE);
-        if (!hasAuditeeRole) {
+        if (!hasAuditeeRole(user)) {
             throw new BusinessRuleViolationException("Assigned user must have AUDITEE role: " + user.getId());
         }
 
@@ -331,6 +361,10 @@ public class AuditFindingService {
                 && audit.getLeadAuditor().getId().equals(user.getId())) {
             throw new BusinessRuleViolationException("Lead auditor cannot be assigned to a finding");
         }
+    }
+
+    private boolean hasAuditeeRole(User user) {
+        return user.getRoles().stream().anyMatch(role -> role.getName() == RoleName.AUDITEE);
     }
 
     private AuditFinding findFindingForUpdate(Long id) {

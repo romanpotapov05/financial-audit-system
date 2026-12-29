@@ -17,12 +17,12 @@ import com.audit.system.user.repository.UserSpecifications;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import org.springframework.data.domain.Pageable;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -38,7 +38,7 @@ public class UserService {
 
     @Transactional
     public UserResponse updateUser(Long id, UpdateUserRequest request) {
-        User user = findWithDetailsById(id);
+        User user = findForUpdate(id, request.version());
 
         user.setFirstName(request.firstName());
         user.setLastName(request.lastName());
@@ -59,7 +59,7 @@ public class UserService {
 
     @Transactional
     public UserResponse updateUserRoles(Long id, UpdateUserRolesRequest request, Authentication auth) {
-        User user = findWithDetailsById(id);
+        User user = findForUpdate(id, request.version());
 
         if (user.getEmail().equalsIgnoreCase(auth.getName()) && !request.roles().contains(RoleName.ADMIN)) {
             throw new BusinessRuleViolationException("Admins cannot remove their own ADMIN role");
@@ -71,7 +71,8 @@ public class UserService {
             throw new EntityNotFoundException("One or more requested roles were not found");
         }
 
-        user.setRoles(roles);
+        user.getRoles().clear();
+        user.getRoles().addAll(roles);
 
         User saved = userRepository.saveAndFlush(user);
 
@@ -80,7 +81,7 @@ public class UserService {
 
     @Transactional
     public UserResponse updateUserStatus(Long id, UpdateUserStatusRequest request, Authentication auth) {
-        User user = findWithDetailsById(id);
+        User user = findForUpdate(id, request.version());
 
         if (user.getEmail().equalsIgnoreCase(auth.getName()) && Boolean.FALSE.equals(request.active())) {
             throw new BusinessRuleViolationException("Admins cannot deactivate their own account");
@@ -112,8 +113,12 @@ public class UserService {
                 .orElseThrow(() -> new EntityNotFoundException("User not found with email: " + auth.getName()));
     }
 
-    private User findWithDetailsById(Long id) {
-        return userRepository.findWithDetailsById(id)
+    private User findForUpdate(Long id, Long version) {
+        User user = userRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new EntityNotFoundException("User not found with id: " + id));
+        if (!user.getVersion().equals(version)) {
+            throw new ObjectOptimisticLockingFailureException(User.class, id);
+        }
+        return user;
     }
 }
