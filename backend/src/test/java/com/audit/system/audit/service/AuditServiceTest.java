@@ -8,22 +8,22 @@ import com.audit.system.audit.entity.Audit;
 import com.audit.system.audit.entity.AuditStatus;
 import com.audit.system.audit.mapper.AuditMapper;
 import com.audit.system.audit.repository.AuditRepository;
+import com.audit.system.audit.repository.FindingChecks;
+import com.audit.system.audit.repository.ProcedureChecks;
 import com.audit.system.common.exception.BusinessRuleViolationException;
-import com.audit.system.finding.repository.AuditFindingRepository;
-import com.audit.system.procedure.repository.FinancialProcedureRepository;
 import com.audit.system.user.entity.Department;
 import com.audit.system.user.entity.Role;
 import com.audit.system.user.entity.RoleName;
 import com.audit.system.user.entity.User;
 import com.audit.system.user.repository.DepartmentRepository;
 import com.audit.system.user.repository.UserRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.ArgumentMatchers;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
@@ -60,13 +60,18 @@ class AuditServiceTest {
     @Mock
     private AuditMapper auditMapper;
     @Mock
-    private FinancialProcedureRepository procedureRepository;
+    private ProcedureChecks procedureChecks;
     @Mock
-    private AuditFindingRepository findingRepository;
+    private FindingChecks findingChecks;
     @Mock
     private AuditHistoryService historyService;
-    @InjectMocks
     private AuditService auditService;
+
+    @BeforeEach
+    void prepare() {
+        auditService = new AuditService(procedureChecks, findingChecks, auditRepository, departmentRepository,
+                userRepository, auditMapper, historyService, new AuditAccess(userRepository));
+    }
 
     @Test
     void createAudit_whenPlannedEndDateBeforeStartDate_throwsBusinessRuleViolation() {
@@ -258,8 +263,8 @@ class AuditServiceTest {
         Authentication auth = createAuth("auditor@test.audit", RoleName.AUDITOR);
         AuditResponse expectedResponse = mock(AuditResponse.class);
 
-        when(procedureRepository.countByAuditId(1L)).thenReturn(1L);
-        when(procedureRepository.countByAuditIdAndVerifiedTrue(1L)).thenReturn(1L);
+        when(procedureChecks.countByAuditId(1L)).thenReturn(1L);
+        when(procedureChecks.countByAuditIdAndVerifiedTrue(1L)).thenReturn(1L);
         when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
         when(auditRepository.saveAndFlush(audit)).thenReturn(audit);
         when(auditMapper.toResponse(audit)).thenReturn(expectedResponse);
@@ -403,8 +408,8 @@ class AuditServiceTest {
         Authentication auth = createAuth("manager@test.audit", RoleName.MANAGER);
         AuditResponse expectedResponse = mock(AuditResponse.class);
 
-        when(procedureRepository.countByAuditId(1L)).thenReturn(1L);
-        when(procedureRepository.countByAuditIdAndVerifiedTrue(1L)).thenReturn(1L);
+        when(procedureChecks.countByAuditId(1L)).thenReturn(1L);
+        when(procedureChecks.countByAuditIdAndVerifiedTrue(1L)).thenReturn(1L);
         when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
         when(userRepository.findByEmail("manager@test.audit")).thenReturn(Optional.of(approver));
         when(auditRepository.saveAndFlush(audit)).thenReturn(audit);

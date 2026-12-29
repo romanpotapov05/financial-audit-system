@@ -3,14 +3,15 @@ package com.audit.system.procedure.service;
 import com.audit.system.audit.entity.Audit;
 import com.audit.system.audit.entity.AuditStatus;
 import com.audit.system.audit.repository.AuditRepository;
+import com.audit.system.audit.service.AuditAccess;
 import com.audit.system.common.exception.BusinessRuleViolationException;
-import com.audit.system.finding.repository.AuditFindingRepository;
 import com.audit.system.procedure.dto.UpdateProcedureRequest;
 import com.audit.system.procedure.dto.VerifyProcedureRequest;
 import com.audit.system.procedure.entity.FinancialProcedure;
 import com.audit.system.procedure.entity.RiskLevel;
 import com.audit.system.procedure.mapper.FinancialProcedureMapper;
 import com.audit.system.procedure.repository.FinancialProcedureRepository;
+import com.audit.system.procedure.repository.ProcedureUsage;
 import com.audit.system.user.entity.Department;
 import com.audit.system.user.entity.User;
 import com.audit.system.user.repository.UserRepository;
@@ -19,7 +20,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
@@ -35,9 +35,9 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class ProcedureServiceTest {
     @Mock AuditRepository audits;
-    @Mock AuditFindingRepository findings;
+    @Mock ProcedureUsage findings;
     @Mock UserRepository users;
-    @InjectMocks ProcedureService service;
+    private ProcedureService service;
 
     private final Department department = Department.builder().id(1L).build();
     private final Audit audit = Audit.builder().id(2L).department(department).status(AuditStatus.IN_PROGRESS).build();
@@ -53,6 +53,7 @@ class ProcedureServiceTest {
 
     @BeforeEach
     void prepare() {
+        service = new ProcedureService(procedures, mapper, new AuditAccess(users), findings, audits);
         when(audits.lockByProcedureId(3L)).thenReturn(Optional.of(audit));
         when(procedures.findWithDetailsById(3L)).thenReturn(Optional.of(procedure));
     }

@@ -3,12 +3,14 @@ package com.audit.system.finding.service;
 import com.audit.system.audit.entity.Audit;
 import com.audit.system.audit.entity.AuditStatus;
 import com.audit.system.audit.repository.AuditRepository;
+import com.audit.system.audit.service.AuditAccess;
 import com.audit.system.common.exception.BusinessRuleViolationException;
 import com.audit.system.finding.dto.UpdateFindingStatusRequest;
 import com.audit.system.finding.entity.AuditFinding;
 import com.audit.system.finding.entity.FindingStatus;
 import com.audit.system.finding.mapper.AuditFindingMapper;
 import com.audit.system.finding.repository.AuditFindingRepository;
+import com.audit.system.procedure.repository.FinancialProcedureRepository;
 import com.audit.system.user.entity.Department;
 import com.audit.system.user.entity.Role;
 import com.audit.system.user.entity.RoleName;
@@ -20,7 +22,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
@@ -40,7 +41,8 @@ class AuditFindingServiceTest {
     @Mock AuditRepository audits;
     @Mock AuditFindingRepository findings;
     @Mock UserRepository users;
-    @InjectMocks AuditFindingService service;
+    @Mock FinancialProcedureRepository procedures;
+    private AuditFindingService service;
 
     private final Department department = Department.builder().id(1L).build();
     private final Audit audit = Audit.builder().id(2L).department(department).status(AuditStatus.IN_PROGRESS).build();
@@ -55,6 +57,7 @@ class AuditFindingServiceTest {
 
     @BeforeEach
     void prepare() {
+        service = new AuditFindingService(findings, mapper, audits, procedures, users, new AuditAccess(users));
         when(audits.lockByFindingId(5L)).thenReturn(Optional.of(audit));
         when(findings.findWithDetailsById(5L)).thenReturn(Optional.of(finding));
     }

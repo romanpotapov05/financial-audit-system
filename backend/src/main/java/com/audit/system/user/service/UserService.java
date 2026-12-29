@@ -4,6 +4,7 @@ import com.audit.system.common.exception.BusinessRuleViolationException;
 import com.audit.system.user.dto.UpdateUserRequest;
 import com.audit.system.user.dto.UpdateUserRolesRequest;
 import com.audit.system.user.dto.UpdateUserStatusRequest;
+import com.audit.system.user.dto.UserDirectoryEntry;
 import com.audit.system.user.dto.UserResponse;
 import com.audit.system.user.entity.Department;
 import com.audit.system.user.entity.Role;
@@ -25,6 +26,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Service
@@ -99,6 +101,12 @@ public class UserService {
 
         return userRepository.findAll(spec, pageable)
                 .map(userMapper::toResponse);
+    }
+
+    public List<UserDirectoryEntry> getDirectory() {
+        return userRepository.findByActiveTrueOrderByLastNameAscFirstNameAscIdAsc().stream()
+                .map(userMapper::toDirectoryEntry)
+                .toList();
     }
 
     public UserResponse getUserById(Long id) {

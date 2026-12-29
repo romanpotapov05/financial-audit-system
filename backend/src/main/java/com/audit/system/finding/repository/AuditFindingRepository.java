@@ -1,6 +1,8 @@
 package com.audit.system.finding.repository;
 
+import com.audit.system.audit.repository.FindingChecks;
 import com.audit.system.finding.entity.AuditFinding;
+import com.audit.system.procedure.repository.ProcedureUsage;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
@@ -10,7 +12,7 @@ import org.springframework.data.jpa.repository.Query;
 import java.util.List;
 import java.util.Optional;
 
-public interface AuditFindingRepository extends JpaRepository<AuditFinding, Long> {
+public interface AuditFindingRepository extends JpaRepository<AuditFinding, Long>, FindingChecks, ProcedureUsage {
 
     @EntityGraph(attributePaths = {
             "audit",
@@ -31,8 +33,7 @@ public interface AuditFindingRepository extends JpaRepository<AuditFinding, Long
     @EntityGraph(attributePaths = {"audit", "procedure", "assignedTo", "closedBy"})
     Page<AuditFinding> findByAssignedToIdAndAuditDepartmentId(Long assignedToId, Long departmentId, Pageable pageable);
 
-    boolean existsByProcedureId(Long procedureId);
-
+    @Override
     @Query(value = """
             select exists (
                 select 1 from audit_findings

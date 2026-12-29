@@ -9,9 +9,9 @@ import com.audit.system.audit.entity.AuditStatus;
 import com.audit.system.audit.mapper.AuditMapper;
 import com.audit.system.audit.repository.AuditRepository;
 import com.audit.system.audit.repository.AuditSpecifications;
+import com.audit.system.audit.repository.FindingChecks;
+import com.audit.system.audit.repository.ProcedureChecks;
 import com.audit.system.common.exception.BusinessRuleViolationException;
-import com.audit.system.finding.repository.AuditFindingRepository;
-import com.audit.system.procedure.repository.FinancialProcedureRepository;
 import com.audit.system.user.entity.Department;
 import com.audit.system.user.entity.RoleName;
 import com.audit.system.user.entity.User;
@@ -28,18 +28,20 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.Locale;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class AuditService {
-    private final FinancialProcedureRepository procedureRepository;
-    private final AuditFindingRepository findingRepository;
+    private final ProcedureChecks procedureChecks;
+    private final FindingChecks findingChecks;
     private final AuditRepository auditRepository;
     private final DepartmentRepository departmentRepository;
     private final UserRepository userRepository;
     private final AuditMapper auditMapper;
     private final AuditHistoryService historyService;
+    private final AuditAccess access;
 
     @Transactional
     public AuditResponse createAudit(CreateAuditRequest request) {
@@ -74,8 +76,8 @@ public class AuditService {
     ) {
         Long effectiveDepartmentId = departmentId;
 
-        if (isAuditeeOnly(auth)) {
-            User currentUser = findCurrentUserOrThrow(auth);
+        if (access.isAuditeeOnly(auth)) {
+            User currentUser = access.activeUser(auth);
 
             if (currentUser.getDepartment() == null) {
                 return Page.empty(pageable);
@@ -94,13 +96,7 @@ public class AuditService {
 
     public AuditResponse getAuditById(Long id, Authentication auth) {
         Audit audit = findAuditOrThrow(id);
-        if (isAuditeeOnly(auth)) {
-            User currentUser = findCurrentUserOrThrow(auth);
-            if (currentUser.getDepartment() == null
-                    || !currentUser.getDepartment().getId().equals(audit.getDepartment().getId())) {
-                throw new AccessDeniedException("Auditee cannot access audits of another department");
-            }
-        }
+        access.assertCanRead(audit, auth);
         return auditMapper.toResponse(audit);
     }
 
@@ -108,15 +104,16 @@ public class AuditService {
     public AuditResponse updateAudit(Long id, UpdateAuditRequest request, Authentication auth) {
         Audit audit = findAuditForUpdate(id);
 
-        if (!hasRole(auth, "ADMIN") && !hasRole(auth, "MANAGER") && !isLeadAuditor(audit, auth)) {
+        if (!access.isManagerOrAdmin(auth) && !access.isLeadAuditor(audit, auth)) {
             throw new AccessDeniedException("Only ADMIN, MANAGER, or the assigned lead auditor can edit this audit");
         }
-        if (audit.getStatus() == AuditStatus.COMPLETED || audit.getStatus() == AuditStatus.ARCHIVED || audit.getStatus() == AuditStatus.REVIEW) {
+        if (audit.getStatus() == AuditStatus.COMPLETED || audit.getStatus() == AuditStatus.ARCHIVED
+                || audit.getStatus() == AuditStatus.REVIEW) {
             throw new BusinessRuleViolationException("Audit cannot be modified in status: " + audit.getStatus());
         }
         checkVersion(audit, request.version());
-        if (isLeadAuditor(audit, auth)) {
-            assertIndependentLead(audit.getLeadAuditor(), audit.getDepartment());
+        if (access.isLeadAuditor(audit, auth)) {
+            access.assertIndependentLead(audit.getLeadAuditor(), audit.getDepartment());
         }
 
         if (!audit.getFiscalYear().equals(request.fiscalYear())) {
@@ -133,7 +130,7 @@ public class AuditService {
         validateLeadAuditor(leadAuditor, department);
 
         if (!leadAuditor.getId().equals(audit.getLeadAuditor().getId())
-                && leadAuditor.getRoles().stream().noneMatch(role -> role.getName() == RoleName.AUDITOR)) {
+                && !access.hasRole(leadAuditor, RoleName.AUDITOR)) {
             throw new BusinessRuleViolationException("New lead auditor must have AUDITOR role");
         }
 
@@ -153,7 +150,7 @@ public class AuditService {
     public AuditResponse startAudit(Long id, Authentication auth) {
         Audit audit = findAuditForUpdate(id);
 
-        if (!hasRole(auth, "ADMIN") && !hasRole(auth, "MANAGER") && !isLeadAuditor(audit, auth)) {
+        if (!access.isManagerOrAdmin(auth) && !access.isLeadAuditor(audit, auth)) {
             throw new AccessDeniedException("Only ADMIN, MANAGER, or the assigned lead auditor can start this audit");
         }
 
@@ -163,7 +160,7 @@ public class AuditService {
             );
         }
 
-        assertIndependentLead(audit.getLeadAuditor(), audit.getDepartment());
+        access.assertIndependentLead(audit.getLeadAuditor(), audit.getDepartment());
         audit.setStatus(AuditStatus.IN_PROGRESS);
         audit.setActualStartDate(LocalDate.now());
 
@@ -175,7 +172,7 @@ public class AuditService {
     public AuditResponse submitForReview(Long id, Authentication auth) {
         Audit audit = findAuditForUpdate(id);
 
-        if (!hasRole(auth, "ADMIN") && !isLeadAuditor(audit, auth)) {
+        if (!access.hasRole(auth, RoleName.ADMIN) && !access.isLeadAuditor(audit, auth)) {
             throw new AccessDeniedException("Only ADMIN or the assigned lead auditor can submit this audit for review");
         }
         if (audit.getStatus() != AuditStatus.IN_PROGRESS) {
@@ -184,7 +181,7 @@ public class AuditService {
             );
         }
 
-        assertIndependentLead(audit.getLeadAuditor(), audit.getDepartment());
+        access.assertIndependentLead(audit.getLeadAuditor(), audit.getDepartment());
         validateAuditReadiness(id);
         audit.setStatus(AuditStatus.REVIEW);
 
@@ -197,10 +194,10 @@ public class AuditService {
         Audit audit = findAuditForUpdate(id);
         checkVersion(audit, version);
 
-        if (!hasRole(auth, "ADMIN") && !hasRole(auth, "MANAGER")) {
+        if (!access.isManagerOrAdmin(auth)) {
             throw new AccessDeniedException("Only ADMIN or MANAGER can return this audit");
         }
-        if (isLeadAuditor(audit, auth)) {
+        if (access.isLeadAuditor(audit, auth)) {
             throw new BusinessRuleViolationException("Lead auditor cannot return their own audit (SoD violation)");
         }
         if (audit.getStatus() != AuditStatus.REVIEW) {
@@ -220,10 +217,10 @@ public class AuditService {
         Audit audit = findAuditForUpdate(id);
         checkVersion(audit, version);
 
-        if (!hasRole(auth, "ADMIN") && !hasRole(auth, "MANAGER")) {
+        if (!access.isManagerOrAdmin(auth)) {
             throw new AccessDeniedException("Only ADMIN or MANAGER can approve this audit");
         }
-        if (isLeadAuditor(audit, auth)) {
+        if (access.isLeadAuditor(audit, auth)) {
             throw new BusinessRuleViolationException("Lead auditor cannot approve their own audit (SoD violation)");
         }
         if (audit.getStatus() != AuditStatus.REVIEW) {
@@ -232,12 +229,8 @@ public class AuditService {
             );
         }
 
-        User approver = findCurrentUserOrThrow(auth);
-        if (!approver.isActive()) {
-            throw new AccessDeniedException("User account is deactivated");
-        }
-        if (approver.getDepartment() != null
-                && approver.getDepartment().getId().equals(audit.getDepartment().getId())) {
+        User approver = access.activeUser(auth);
+        if (access.sameDepartment(approver, audit.getDepartment())) {
             throw new BusinessRuleViolationException(
                     "Approver cannot approve an audit of their own department (SoD violation)"
             );
@@ -246,10 +239,10 @@ public class AuditService {
         if (historyService.wasLeadAuditor(id, approver.getId())) {
             throw new BusinessRuleViolationException("Former lead auditor cannot approve this audit (SoD violation)");
         }
-        if (procedureRepository.hasVerifiedProcedure(id, approver.getId())) {
+        if (procedureChecks.hasVerifiedProcedure(id, approver.getId())) {
             throw new BusinessRuleViolationException("Procedure verifier cannot approve this audit (SoD violation)");
         }
-        assertIndependentLead(audit.getLeadAuditor(), audit.getDepartment());
+        access.assertIndependentLead(audit.getLeadAuditor(), audit.getDepartment());
         validateAuditReadiness(id);
         audit.setApprover(approver);
         audit.setStatus(AuditStatus.COMPLETED);
@@ -263,7 +256,7 @@ public class AuditService {
     public AuditResponse archiveAudit(Long id, Authentication auth) {
         Audit audit = findAuditForUpdate(id);
 
-        if (!hasRole(auth, "ADMIN") && !hasRole(auth, "MANAGER")) {
+        if (!access.isManagerOrAdmin(auth)) {
             throw new AccessDeniedException("Only ADMIN, MANAGER can archive this audit");
         }
         if (audit.getStatus() != AuditStatus.COMPLETED) {
@@ -285,14 +278,14 @@ public class AuditService {
     }
 
     private void validateAuditReadiness(Long id) {
-        long total = procedureRepository.countByAuditId(id);
+        long total = procedureChecks.countByAuditId(id);
         if (total == 0) {
             throw new BusinessRuleViolationException("Audit requires at least one procedure");
         }
-        if (procedureRepository.countByAuditIdAndVerifiedTrue(id) != total) {
+        if (procedureChecks.countByAuditIdAndVerifiedTrue(id) != total) {
             throw new BusinessRuleViolationException("All procedures must be verified");
         }
-        if (findingRepository.hasUnfinishedFindings(id)) {
+        if (findingChecks.hasUnfinishedFindings(id)) {
             throw new BusinessRuleViolationException("All findings must be closed or have risk accepted with a reason");
         }
     }
@@ -304,42 +297,19 @@ public class AuditService {
     }
 
     private String generateReferenceCode(Integer fiscalYear) {
-        return String.format(java.util.Locale.ROOT, "AUD-%d-%04d", fiscalYear, auditRepository.nextReferenceNumber(fiscalYear));
+        return String.format(Locale.ROOT, "AUD-%d-%04d", fiscalYear, auditRepository.nextReferenceNumber(fiscalYear));
     }
 
     private void validateLeadAuditor(User leadAuditor, Department department) {
         if (!leadAuditor.isActive()) {
             throw new BusinessRuleViolationException("Lead auditor account is inactive");
         }
-        boolean hasAuditRole = leadAuditor.getRoles().stream()
-                .map(role -> role.getName().toString())
-                .anyMatch(name -> name.equals("AUDITOR") || name.equals("MANAGER"));
-        if (!hasAuditRole) {
+        if (!access.hasRole(leadAuditor, RoleName.AUDITOR) && !access.hasRole(leadAuditor, RoleName.MANAGER)) {
             throw new BusinessRuleViolationException(
                     "Assigned lead auditor must have AUDITOR or MANAGER role"
             );
         }
-        assertIndependentLead(leadAuditor, department);
-    }
-
-    private void assertIndependentLead(User leadAuditor, Department department) {
-        if (leadAuditor.getDepartment() != null
-                && leadAuditor.getDepartment().getId().equals(department.getId())) {
-            throw new BusinessRuleViolationException(
-                    "Lead auditor cannot audit their own department (SoD violation)"
-            );
-        }
-    }
-
-    private boolean isAuditeeOnly(Authentication auth) {
-        return !hasRole(auth, "ADMIN")
-                && !hasRole(auth, "MANAGER")
-                && !hasRole(auth, "AUDITOR");
-    }
-
-    private User findCurrentUserOrThrow(Authentication auth) {
-        return userRepository.findByEmail(auth.getName())
-                .orElseThrow(() -> new EntityNotFoundException("User not found: " + auth.getName()));
+        access.assertIndependentLead(leadAuditor, department);
     }
 
     private Audit findAuditForUpdate(Long id) {
@@ -360,15 +330,5 @@ public class AuditService {
     private Department findDepartmentOrThrow(Long id) {
         return departmentRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Department not found with id: " + id));
-    }
-
-    private boolean hasRole(Authentication auth, String roleName) {
-        String authority = "ROLE_" + roleName;
-        return auth.getAuthorities().stream()
-                .anyMatch(a -> authority.equals(a.getAuthority()));
-    }
-
-    private boolean isLeadAuditor(Audit audit, Authentication auth) {
-        return audit.getLeadAuditor() != null && audit.getLeadAuditor().getEmail().equalsIgnoreCase(auth.getName());
     }
 }

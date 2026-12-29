@@ -2,6 +2,7 @@ package com.audit.system.finding.service;
 
 import com.audit.system.audit.entity.Audit;
 import com.audit.system.audit.entity.AuditStatus;
+import com.audit.system.audit.service.AuditAccess;
 import com.audit.system.common.exception.BusinessRuleViolationException;
 import com.audit.system.finding.dto.EvidenceDownload;
 import com.audit.system.finding.dto.EvidenceIntegrityResponse;
@@ -14,7 +15,6 @@ import com.audit.system.finding.repository.AuditEvidenceRepository;
 import com.audit.system.finding.repository.AuditFindingRepository;
 import com.audit.system.user.entity.RoleName;
 import com.audit.system.user.entity.User;
-import com.audit.system.user.repository.UserRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.LockModeType;
@@ -31,7 +31,6 @@ import org.springframework.web.multipart.MultipartFile;
 import java.time.Instant;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -43,7 +42,7 @@ public class AuditEvidenceService {
     private final EntityManager entityManager;
     private final AuditEvidenceRepository evidenceRepository;
     private final AuditFindingRepository findingRepository;
-    private final UserRepository userRepository;
+    private final AuditAccess access;
     private final AuditEvidenceMapper evidenceMapper;
     private final FileStorageService fileStorageService;
 
@@ -57,8 +56,8 @@ public class AuditEvidenceService {
         AuditFinding finding = findFindingById(findingId);
         Audit audit = finding.getAudit();
 
-        User currentUser = currentUser(auth);
-        Set<RoleName> roles = currentRoles(currentUser, auth);
+        User currentUser = access.activeUser(auth);
+        Set<RoleName> roles = access.currentRoles(currentUser, auth);
         assertCanUpload(finding, currentUser, roles);
         assertAuditInProgress(audit);
         assertFindingOpenForEvidence(finding);
@@ -153,13 +152,16 @@ public class AuditEvidenceService {
 
     private void assertCanUpload(AuditFinding finding, User user, Set<RoleName> roles) {
         Audit audit = finding.getAudit();
+        if (user.getId().equals(audit.getLeadAuditor().getId())) {
+            access.assertIndependentLead(user, audit.getDepartment());
+        }
         if (roles.contains(RoleName.ADMIN) || roles.contains(RoleName.MANAGER)) {
             return;
         }
         if (roles.contains(RoleName.AUDITOR) && user.getId().equals(audit.getLeadAuditor().getId())) {
             return;
         }
-        if (roles.contains(RoleName.AUDITEE) && sameDepartment(user, audit)
+        if (roles.contains(RoleName.AUDITEE) && access.sameDepartment(user, audit.getDepartment())
                 && finding.getAssignedTo() != null && user.getId().equals(finding.getAssignedTo().getId())) {
             return;
         }
@@ -167,33 +169,14 @@ public class AuditEvidenceService {
     }
 
     private void assertCanRead(Audit audit, Authentication auth) {
-        User user = currentUser(auth);
-        Set<RoleName> roles = currentRoles(user, auth);
+        User user = access.activeUser(auth);
+        Set<RoleName> roles = access.currentRoles(user, auth);
         if (roles.contains(RoleName.ADMIN) || roles.contains(RoleName.MANAGER)
                 || roles.contains(RoleName.AUDITOR)
-                || (roles.contains(RoleName.AUDITEE) && sameDepartment(user, audit))) {
+                || (roles.contains(RoleName.AUDITEE) && access.sameDepartment(user, audit.getDepartment()))) {
             return;
         }
         throw new AccessDeniedException("Access to this evidence is denied");
-    }
-
-    private boolean sameDepartment(User user, Audit audit) {
-        return user.getDepartment() != null && audit.getDepartment().getId().equals(user.getDepartment().getId());
-    }
-
-    private User currentUser(Authentication auth) {
-        return userRepository.findByEmail(auth.getName())
-                .filter(User::isActive)
-                .orElseThrow(() -> new AccessDeniedException("Active account required"));
-    }
-
-    // Revoked roles must stop working even before the JWT expires.
-    private Set<RoleName> currentRoles(User user, Authentication auth) {
-        return user.getRoles().stream()
-                .map(role -> role.getName())
-                .filter(role -> auth.getAuthorities().stream()
-                        .anyMatch(a -> a.getAuthority().equals("ROLE_" + role.name())))
-                .collect(Collectors.toSet());
     }
 
     private void assertAuditInProgress(Audit audit) {

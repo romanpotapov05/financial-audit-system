@@ -1,8 +1,8 @@
 package com.audit.system.auth;
 
 import com.audit.system.AbstractIntegrationTest;
+import com.audit.system.auth.config.DataInitializer;
 import com.audit.system.auth.service.JwtService;
-import com.audit.system.common.config.DataInitializer;
 import com.audit.system.user.entity.RoleName;
 import com.audit.system.user.entity.User;
 import com.audit.system.user.repository.RoleRepository;

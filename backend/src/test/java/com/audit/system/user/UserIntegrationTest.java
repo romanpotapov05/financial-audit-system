@@ -20,11 +20,17 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.hamcrest.Matchers.aMapWithSize;
+import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.everyItem;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -51,13 +57,39 @@ class UserIntegrationTest extends AuditIntegrationFixture {
     }
 
     @Test
+    void directoryOnlyExposesActiveCandidatesToManagersAndAdmins() throws Exception {
+        service.updateUserStatus(assignee.getId(), new UpdateUserStatusRequest(false, assignee.getVersion()), auth(admin));
+        String managerToken = "Bearer " + jwt.generateToken(auth(manager));
+        String directory = "/api/users/directory";
+        String candidate = "$[?(@.id == " + lead.getId() + ")]";
+        for (String token : List.of(bearer, managerToken)) {
+            mvc.perform(get(directory).header("Authorization", token))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$[*]").value(everyItem(aMapWithSize(5))))
+                    .andExpect(jsonPath(candidate + ".email").value(contains(lead.getEmail())))
+                    .andExpect(jsonPath(candidate + ".fullName").value(contains("Test User")))
+                    .andExpect(jsonPath(candidate + ".departmentId").value(contains(lead.getDepartment().getId().intValue())))
+                    .andExpect(jsonPath(candidate + ".roles[0]").value(contains("AUDITOR")))
+                    .andExpect(jsonPath("$[?(@.id == " + assignee.getId() + ")]").isEmpty());
+        }
+        mvc.perform(get("/api/users").header("Authorization", managerToken)).andExpect(status().isForbidden());
+        mvc.perform(get("/api/users").header("Authorization", bearer)).andExpect(status().isOk());
+        mvc.perform(get(directory)).andExpect(status().isUnauthorized());
+        for (User denied : List.of(lead, user(RoleName.AUDITEE, "FIN"))) {
+            mvc.perform(get(directory).header("Authorization", "Bearer " + jwt.generateToken(auth(denied))))
+                    .andExpect(status().isForbidden());
+        }
+    }
+
+    @Test
     void profileEditDoesNotOverwriteConcurrentStatusChange() throws Exception {
         Long id = assignee.getId();
         try (var pool = Executors.newSingleThreadExecutor()) {
             assertThatThrownBy(() -> transactions.executeWithoutResult(tx -> {
                 var profile = service.getUserById(id);
                 CompletableFuture.runAsync(() -> service.updateUserStatus(id,
-                        new UpdateUserStatusRequest(false, profile.version()), auth(admin)), pool).join();
+                        new UpdateUserStatusRequest(false, profile.version()), auth(admin)), pool)
+                        .orTimeout(10, TimeUnit.SECONDS).join();
                 service.updateUser(id, new UpdateUserRequest("New", "Name", null, profile.version()));
             })).isInstanceOf(OptimisticLockingFailureException.class);
         }

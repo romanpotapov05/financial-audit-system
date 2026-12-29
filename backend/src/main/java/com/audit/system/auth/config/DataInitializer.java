@@ -1,4 +1,4 @@
-package com.audit.system.common.config;
+package com.audit.system.auth.config;
 
 import com.audit.system.auth.dto.RegisterRequest;
 import com.audit.system.user.entity.Role;

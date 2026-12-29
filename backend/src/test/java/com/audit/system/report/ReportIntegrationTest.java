@@ -24,6 +24,7 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import java.math.BigDecimal;
@@ -128,6 +129,24 @@ class ReportIntegrationTest extends AuditIntegrationFixture {
         try (PDDocument document = PDDocument.load(download.resource().getInputStream())) {
             assertThat(new PDFTextStripper().getText(document)).contains("Invoices", "Zweryfikowana kwota —",
                     "0,00 PLN", "Nie stwierdzono niezgodności.");
+        }
+    }
+
+    @Test
+    @Transactional
+    void freezesDepartmentNameAtGeneration() throws Exception {
+        complete();
+        var department = departments.findById(assignee.getDepartment().getId()).orElseThrow();
+        department.setName("Finance at generation");
+        departments.flush();
+        service.generateReport(auditId, auth(manager));
+        department.setName("Finance after generation");
+        departments.flush();
+
+        var download = service.downloadReport(auditId, auth(lead));
+        try (PDDocument document = PDDocument.load(download.resource().getInputStream())) {
+            assertThat(new PDFTextStripper().getText(document))
+                    .contains("Finance at generation").doesNotContain("Finance after generation");
         }
     }
 

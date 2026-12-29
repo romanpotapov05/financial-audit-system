@@ -3,6 +3,7 @@ package com.audit.system.finding.service;
 import com.audit.system.audit.entity.Audit;
 import com.audit.system.audit.entity.AuditStatus;
 import com.audit.system.audit.repository.AuditRepository;
+import com.audit.system.audit.service.AuditAccess;
 import com.audit.system.common.exception.BusinessRuleViolationException;
 import com.audit.system.finding.dto.CreateFindingRequest;
 import com.audit.system.finding.dto.FindingResponse;
@@ -40,16 +41,16 @@ public class AuditFindingService {
 
     private final AuditFindingRepository findingRepository;
     private final AuditFindingMapper findingMapper;
-
     private final AuditRepository auditRepository;
     private final FinancialProcedureRepository procedureRepository;
     private final UserRepository userRepository;
+    private final AuditAccess access;
 
     @Transactional
     public FindingResponse createFinding(Long auditId, CreateFindingRequest request, Authentication auth) {
         Audit audit = auditRepository.findForUpdateById(auditId)
                 .orElseThrow(() -> new EntityNotFoundException("Audit not found with id: " + auditId));
-        assertCanModify(audit, auth);
+        access.assertCanModify(audit, auth);
         assertAuditInProgress(audit);
 
         String code = request.referenceCode().strip().toUpperCase(Locale.ROOT);
@@ -92,7 +93,7 @@ public class AuditFindingService {
         AuditFinding finding = findFindingForUpdate(id);
 
         Audit audit = finding.getAudit();
-        assertCanModify(audit, auth);
+        access.assertCanModify(audit, auth);
         assertAuditInProgress(audit);
 
         if (!request.version().equals(finding.getVersion())) {
@@ -137,9 +138,9 @@ public class AuditFindingService {
     public FindingResponse updateFindingStatus(Long id, UpdateFindingStatusRequest request, Authentication auth) {
         AuditFinding finding = findFindingForUpdate(id);
         Audit audit = finding.getAudit();
-        User currentUser = findUserByEmail(auth.getName());
-        if (isAuditeeOnly(auth)) {
-            assertSameDepartment(currentUser, audit);
+        User currentUser = access.activeUser(auth);
+        if (access.isAuditeeOnly(auth)) {
+            access.assertSameDepartment(currentUser, audit);
         }
         assertAuditInProgress(audit);
 
@@ -178,7 +179,7 @@ public class AuditFindingService {
 
     public Page<FindingResponse> getFindingsByAudit(Long auditId, Pageable pageable, Authentication auth) {
         Audit audit = findAuditById(auditId);
-        assertCanRead(audit, auth);
+        access.assertCanRead(audit, auth);
 
         return findingRepository.findByAuditId(auditId, pageable)
                 .map(findingMapper::toResponse);
@@ -186,15 +187,15 @@ public class AuditFindingService {
 
     public FindingResponse getFindingById(Long id, Authentication auth) {
         AuditFinding finding = findFindingById(id);
-        assertCanRead(finding.getAudit(), auth);
+        access.assertCanRead(finding.getAudit(), auth);
 
         return findingMapper.toResponse(finding);
     }
 
     public Page<FindingResponse> getMyFindings(Pageable pageable, Authentication auth) {
-        User currentUser = findUserByEmail(auth.getName());
+        User currentUser = access.activeUser(auth);
 
-        if (!currentUser.isActive() || !hasAuditeeRole(currentUser) || currentUser.getDepartment() == null) {
+        if (!access.hasRole(currentUser, RoleName.AUDITEE) || currentUser.getDepartment() == null) {
             return Page.empty(pageable);
         }
         return findingRepository.findByAssignedToIdAndAuditDepartmentId(
@@ -231,10 +232,10 @@ public class AuditFindingService {
             }
             case RESOLVED -> {
                 if (targetStatus == FindingStatus.CLOSED) {
-                    assertCanModify(audit, auth);
+                    access.assertCanModify(audit, auth);
                     assertNotSelfClosing(finding, currentUser);
                 } else if (targetStatus == FindingStatus.IN_REMEDIATION) {
-                    assertCanModify(audit, auth);
+                    access.assertCanModify(audit, auth);
                     validateAssignee(finding.getAssignedTo(), audit);
                 } else {
                     throw invalidTransition(currentStatus, targetStatus);
@@ -245,7 +246,7 @@ public class AuditFindingService {
     }
 
     private void assertIsAssignedUser(AuditFinding finding, User currentUser) {
-        assertSameDepartment(currentUser, finding.getAudit());
+        access.assertSameDepartment(currentUser, finding.getAudit());
         if (finding.getAssignedTo() == null) {
             throw new BusinessRuleViolationException("Finding must have an assigned user before remediation");
         }
@@ -256,7 +257,7 @@ public class AuditFindingService {
     }
 
     private void assertCanAcceptRisk(AuditFinding finding, User currentUser, Authentication auth) {
-        if (!hasRole(auth, "ADMIN") && !hasRole(auth, "MANAGER")) {
+        if (!access.isManagerOrAdmin(auth)) {
             throw new AccessDeniedException("Only ADMIN or MANAGER can accept risk on a finding");
         }
         assertNotSelfClosing(finding, currentUser);
@@ -271,35 +272,6 @@ public class AuditFindingService {
 
     private BusinessRuleViolationException invalidTransition(FindingStatus from, FindingStatus to) {
         return new BusinessRuleViolationException("Invalid finding status transition from " + from + " to " + to);
-    }
-
-    private void assertCanModify(Audit audit, Authentication auth) {
-        if (hasRole(auth, "ADMIN") || hasRole(auth, "MANAGER")) {
-            return;
-        }
-
-        if (hasRole(auth, "AUDITOR")
-                && audit.getLeadAuditor() != null
-                && audit.getLeadAuditor().getEmail().equalsIgnoreCase(auth.getName())) {
-            return;
-        }
-
-        throw new AccessDeniedException("Only ADMIN, MANAGER, or assigned lead auditor can modify audit findings");
-    }
-
-    private void assertCanRead(Audit audit, Authentication auth) {
-        if (!isAuditeeOnly(auth)) {
-            return;
-        }
-
-        assertSameDepartment(findUserByEmail(auth.getName()), audit);
-    }
-
-    private void assertSameDepartment(User user, Audit audit) {
-        if (user.getDepartment() == null
-                || !audit.getDepartment().getId().equals(user.getDepartment().getId())) {
-            throw new AccessDeniedException("Auditee can only access findings of their own department");
-        }
     }
 
     private void assertAuditInProgress(Audit audit) {
@@ -348,12 +320,11 @@ public class AuditFindingService {
             throw new BusinessRuleViolationException("Assigned user must be active: " + user.getId());
         }
 
-        if (!hasAuditeeRole(user)) {
+        if (!access.hasRole(user, RoleName.AUDITEE)) {
             throw new BusinessRuleViolationException("Assigned user must have AUDITEE role: " + user.getId());
         }
 
-        if (user.getDepartment() == null
-                || !user.getDepartment().getId().equals(audit.getDepartment().getId())) {
+        if (!access.sameDepartment(user, audit.getDepartment())) {
             throw new BusinessRuleViolationException("Assigned user must belong to the audited department");
         }
 
@@ -361,10 +332,6 @@ public class AuditFindingService {
                 && audit.getLeadAuditor().getId().equals(user.getId())) {
             throw new BusinessRuleViolationException("Lead auditor cannot be assigned to a finding");
         }
-    }
-
-    private boolean hasAuditeeRole(User user) {
-        return user.getRoles().stream().anyMatch(role -> role.getName() == RoleName.AUDITEE);
     }
 
     private AuditFinding findFindingForUpdate(Long id) {
@@ -388,25 +355,8 @@ public class AuditFindingService {
                 .orElseThrow(() -> new EntityNotFoundException("User not found with id: " + id));
     }
 
-    private User findUserByEmail(String email) {
-        return userRepository.findByEmail(email)
-                .orElseThrow(() -> new EntityNotFoundException("User not found with email: " + email));
-    }
-
     private FinancialProcedure findProcedureById(Long id) {
         return procedureRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Procedure not found with id: " + id));
-    }
-
-    private boolean isAuditeeOnly(Authentication auth) {
-        return !hasRole(auth, "ADMIN")
-                && !hasRole(auth, "MANAGER")
-                && !hasRole(auth, "AUDITOR");
-    }
-
-    private boolean hasRole(Authentication auth, String roleName) {
-        String authority = "ROLE_" + roleName;
-        return auth.getAuthorities().stream()
-                .anyMatch(a -> authority.equals(a.getAuthority()));
     }
 }

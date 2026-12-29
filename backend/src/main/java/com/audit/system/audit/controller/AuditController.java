@@ -33,7 +33,13 @@ public class AuditController {
 
     @GetMapping
     @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<Page<AuditSummaryResponse>> getAudits(@RequestParam(required = false) AuditStatus status, @RequestParam(required = false) Integer fiscalYear, @RequestParam(required = false) Long departmentId, @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable, Authentication auth) {
+    public ResponseEntity<Page<AuditSummaryResponse>> getAudits(
+            @RequestParam(required = false) AuditStatus status,
+            @RequestParam(required = false) Integer fiscalYear,
+            @RequestParam(required = false) Long departmentId,
+            @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable,
+            Authentication auth
+    ) {
         return ResponseEntity.ok(auditService.getAudits(status, fiscalYear, departmentId, pageable, auth));
     }
 
@@ -45,7 +51,11 @@ public class AuditController {
 
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'AUDITOR')")
-    public ResponseEntity<AuditResponse> updateAudit(@PathVariable Long id, @Valid @RequestBody UpdateAuditRequest request, Authentication auth) {
+    public ResponseEntity<AuditResponse> updateAudit(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateAuditRequest request,
+            Authentication auth
+    ) {
         return ResponseEntity.ok(auditService.updateAudit(id, request, auth));
     }
 

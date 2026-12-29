@@ -3,7 +3,7 @@ package com.audit.system.report.service;
 import com.audit.system.audit.entity.Audit;
 import com.audit.system.audit.entity.AuditStatus;
 import com.audit.system.audit.repository.AuditRepository;
-import com.audit.system.auth.service.JwtService;
+import com.audit.system.audit.service.AuditAccess;
 import com.audit.system.common.exception.BusinessRuleViolationException;
 import com.audit.system.report.dto.ReportDownload;
 import com.audit.system.report.dto.ReportIntegrityResponse;
@@ -11,10 +11,8 @@ import com.audit.system.report.dto.ReportResponse;
 import com.audit.system.report.entity.AuditReport;
 import com.audit.system.report.mapper.AuditReportMapper;
 import com.audit.system.report.repository.AuditReportRepository;
-import com.audit.system.user.entity.Role;
 import com.audit.system.user.entity.RoleName;
 import com.audit.system.user.entity.User;
-import com.audit.system.user.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.ByteArrayResource;
@@ -36,7 +34,7 @@ public class AuditReportService {
 
     private final AuditRepository auditRepository;
     private final AuditReportRepository reportRepository;
-    private final UserRepository userRepository;
+    private final AuditAccess access;
     private final AuditReportMapper reportMapper;
     private final ReportDataService dataService;
     private final ReportPdfRenderer renderer;
@@ -128,11 +126,10 @@ public class AuditReportService {
     }
 
     private User currentUser(Authentication auth) {
-        var authorities = JwtService.roleNames(auth.getAuthorities());
-        return userRepository.findByEmail(auth.getName())
-                .filter(User::isActive)
-                .filter(user -> user.getRoles().stream().map(Role::getName)
-                        .anyMatch(role -> REPORT_ROLES.contains(role) && authorities.contains(role.name())))
-                .orElseThrow(() -> new AccessDeniedException("Report access denied"));
+        User user = access.activeUser(auth);
+        if (access.currentRoles(user, auth).stream().noneMatch(REPORT_ROLES::contains)) {
+            throw new AccessDeniedException("Report access denied");
+        }
+        return user;
     }
 }

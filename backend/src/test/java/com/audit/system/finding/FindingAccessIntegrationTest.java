@@ -15,6 +15,7 @@ import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
@@ -126,7 +127,7 @@ class FindingAccessIntegrationTest extends AuditIntegrationFixture {
         users.saveAndFlush(assignee);
         var request = new UpdateFindingStatusRequest(FindingStatus.RESOLVED, null, null, active.version());
         assertThatThrownBy(() -> findings.updateFindingStatus(open.id(), request, auth(assignee)))
-                .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("active");
+                .isInstanceOf(AccessDeniedException.class);
     }
 
     @Test
