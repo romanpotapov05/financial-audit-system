@@ -73,9 +73,7 @@ public class ProcedureService {
         if (procedure.isVerified()) {
             throw new BusinessRuleViolationException("Unverify the procedure before editing");
         }
-        if (!request.version().equals(procedure.getVersion())) {
-            throw new ObjectOptimisticLockingFailureException(FinancialProcedure.class, id);
-        }
+        checkVersion(procedure, request.version());
 
         String code = request.code().strip().toUpperCase();
 
@@ -123,6 +121,7 @@ public class ProcedureService {
         assertCanModify(audit, auth);
         assertAuditInProgress(audit);
 
+        checkVersion(procedure, request.version());
         if (procedure.isVerified()) {
             throw new BusinessRuleViolationException("Procedure is already verified: " + procedure.getCode());
         }
@@ -134,7 +133,7 @@ public class ProcedureService {
         }
 
         procedure.setVerified(true);
-        procedure.setVerifiedAmount(request != null ? request.verifiedAmount() : null);
+        procedure.setVerifiedAmount(request.verifiedAmount());
         procedure.setVerifiedBy(currentUser);
         procedure.setVerifiedAt(Instant.now());
 
@@ -176,6 +175,12 @@ public class ProcedureService {
         assertCanRead(procedure.getAudit(), auth);
 
         return procedureMapper.toResponse(procedure);
+    }
+
+    private void checkVersion(FinancialProcedure procedure, Long version) {
+        if (!procedure.getVersion().equals(version)) {
+            throw new ObjectOptimisticLockingFailureException(FinancialProcedure.class, procedure.getId());
+        }
     }
 
     private FinancialProcedure findProcedureForUpdate(Long id) {

@@ -6,6 +6,7 @@ import com.audit.system.audit.repository.AuditRepository;
 import com.audit.system.common.exception.BusinessRuleViolationException;
 import com.audit.system.finding.repository.AuditFindingRepository;
 import com.audit.system.procedure.dto.UpdateProcedureRequest;
+import com.audit.system.procedure.dto.VerifyProcedureRequest;
 import com.audit.system.procedure.entity.FinancialProcedure;
 import com.audit.system.procedure.entity.RiskLevel;
 import com.audit.system.procedure.mapper.FinancialProcedureMapper;
@@ -121,7 +122,7 @@ class ProcedureServiceTest {
     @Test
     void cannotVerifyOwnDepartment() {
         when(users.findByEmail("manager")).thenReturn(Optional.of(User.builder().department(department).build()));
-        assertThatThrownBy(() -> service.verifyProcedure(3L, null, manager))
+        assertThatThrownBy(() -> service.verifyProcedure(3L, new VerifyProcedureRequest(null, 1L), manager))
                 .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("own department");
     }
 }

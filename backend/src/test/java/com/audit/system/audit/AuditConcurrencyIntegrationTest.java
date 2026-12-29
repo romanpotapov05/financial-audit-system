@@ -25,7 +25,7 @@ class AuditConcurrencyIntegrationTest extends AuditIntegrationFixture {
     @ParameterizedTest
     @ValueSource(booleans = {true, false})
     void reviewAndUnverifySerializeOnAudit(boolean reviewFirst) {
-        var p = procedures.verifyProcedure(procedure().id(), null, auth(lead));
+        var p = verify(procedure(), lead);
         Runnable review = () -> audits.submitForReview(auditId, auth(lead));
         Runnable unverify = () -> procedures.unverifyProcedure(p.id(), auth(lead));
 

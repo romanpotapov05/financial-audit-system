@@ -42,7 +42,7 @@ public class ProcedureController {
 
     @PatchMapping("/procedures/{id}/verify")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'AUDITOR')")
-    public ResponseEntity<ProcedureResponse> verifyProcedure(@PathVariable Long id, @Valid @RequestBody(required = false) VerifyProcedureRequest request, Authentication auth) {
+    public ResponseEntity<ProcedureResponse> verifyProcedure(@PathVariable Long id, @Valid @RequestBody VerifyProcedureRequest request, Authentication auth) {
         return ResponseEntity.ok(procedureService.verifyProcedure(id, request, auth));
     }
 

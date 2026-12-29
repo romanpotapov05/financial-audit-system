@@ -1,7 +1,5 @@
 package com.audit.system.audit.service;
 
-import com.audit.system.procedure.repository.FinancialProcedureRepository;
-import com.audit.system.finding.repository.AuditFindingRepository;
 import com.audit.system.audit.dto.AuditResponse;
 import com.audit.system.audit.dto.AuditSummaryResponse;
 import com.audit.system.audit.dto.CreateAuditRequest;
@@ -11,6 +9,8 @@ import com.audit.system.audit.entity.AuditStatus;
 import com.audit.system.audit.mapper.AuditMapper;
 import com.audit.system.audit.repository.AuditRepository;
 import com.audit.system.common.exception.BusinessRuleViolationException;
+import com.audit.system.finding.repository.AuditFindingRepository;
+import com.audit.system.procedure.repository.FinancialProcedureRepository;
 import com.audit.system.user.entity.Department;
 import com.audit.system.user.entity.Role;
 import com.audit.system.user.entity.RoleName;
@@ -63,6 +63,8 @@ class AuditServiceTest {
     private FinancialProcedureRepository procedureRepository;
     @Mock
     private AuditFindingRepository findingRepository;
+    @Mock
+    private AuditHistoryService historyService;
     @InjectMocks
     private AuditService auditService;
 
@@ -322,7 +324,7 @@ class AuditServiceTest {
         when(auditRepository.saveAndFlush(audit)).thenReturn(audit);
         when(auditMapper.toResponse(audit)).thenReturn(expectedResponse);
 
-        AuditResponse actual = auditService.returnToInProgress(1L, auth);
+        AuditResponse actual = auditService.returnToInProgress(1L, 1L, auth);
 
         assertThat(actual).isSameAs(expectedResponse);
         assertThat(audit.getStatus()).isEqualTo(AuditStatus.IN_PROGRESS);
@@ -340,7 +342,7 @@ class AuditServiceTest {
 
         when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
-        assertThatThrownBy(() -> auditService.returnToInProgress(1L, auth))
+        assertThatThrownBy(() -> auditService.returnToInProgress(1L, 1L, auth))
                 .isInstanceOf(AccessDeniedException.class)
                 .hasMessageContaining("Only ADMIN or MANAGER can return this audit");
 
@@ -359,7 +361,7 @@ class AuditServiceTest {
 
         when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
-        assertThatThrownBy(() -> auditService.returnToInProgress(1L, auth))
+        assertThatThrownBy(() -> auditService.returnToInProgress(1L, 1L, auth))
                 .isInstanceOf(BusinessRuleViolationException.class)
                 .hasMessageContaining("Lead auditor cannot return their own audit (SoD violation)");
 
@@ -379,7 +381,7 @@ class AuditServiceTest {
 
         when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
-        assertThatThrownBy(() -> auditService.returnToInProgress(1L, auth))
+        assertThatThrownBy(() -> auditService.returnToInProgress(1L, 1L, auth))
                 .isInstanceOf(BusinessRuleViolationException.class)
                 .hasMessageContaining("Only REVIEW audits can be returned to IN_PROGRESS. Current status: " + status);
 
@@ -408,7 +410,7 @@ class AuditServiceTest {
         when(auditRepository.saveAndFlush(audit)).thenReturn(audit);
         when(auditMapper.toResponse(audit)).thenReturn(expectedResponse);
 
-        AuditResponse actual = auditService.approveAudit(1L, auth);
+        AuditResponse actual = auditService.approveAudit(1L, 1L, auth);
 
         assertThat(actual).isSameAs(expectedResponse);
         assertThat(audit.getStatus()).isEqualTo(AuditStatus.COMPLETED);
@@ -428,7 +430,7 @@ class AuditServiceTest {
 
         when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
-        assertThatThrownBy(() -> auditService.approveAudit(1L, auth))
+        assertThatThrownBy(() -> auditService.approveAudit(1L, 1L, auth))
                 .isInstanceOf(AccessDeniedException.class)
                 .hasMessageContaining("Only ADMIN or MANAGER can approve this audit");
 
@@ -447,7 +449,7 @@ class AuditServiceTest {
 
         when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
-        assertThatThrownBy(() -> auditService.approveAudit(1L, auth))
+        assertThatThrownBy(() -> auditService.approveAudit(1L, 1L, auth))
                 .isInstanceOf(BusinessRuleViolationException.class)
                 .hasMessageContaining("Lead auditor cannot approve their own audit (SoD violation)");
 
@@ -467,7 +469,7 @@ class AuditServiceTest {
 
         when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
 
-        assertThatThrownBy(() -> auditService.approveAudit(1L, auth))
+        assertThatThrownBy(() -> auditService.approveAudit(1L, 1L, auth))
                 .isInstanceOf(BusinessRuleViolationException.class)
                 .hasMessageContaining("Only REVIEW audits can be approved. Current status: " + status);
 
@@ -491,7 +493,7 @@ class AuditServiceTest {
         when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
         when(userRepository.findByEmail("manager@test.audit")).thenReturn(Optional.of(inactiveApprover));
 
-        assertThatThrownBy(() -> auditService.approveAudit(1L, auth))
+        assertThatThrownBy(() -> auditService.approveAudit(1L, 1L, auth))
                 .isInstanceOf(AccessDeniedException.class)
                 .hasMessageContaining("User account is deactivated");
 
@@ -514,7 +516,7 @@ class AuditServiceTest {
         when(auditRepository.findForUpdateById(1L)).thenReturn(Optional.of(audit));
         when(userRepository.findByEmail("manager@test.audit")).thenReturn(Optional.of(sameDeptApprover));
 
-        assertThatThrownBy(() -> auditService.approveAudit(1L, auth))
+        assertThatThrownBy(() -> auditService.approveAudit(1L, 1L, auth))
                 .isInstanceOf(BusinessRuleViolationException.class)
                 .hasMessageContaining("Approver cannot approve an audit of their own department (SoD violation)");
 
@@ -863,6 +865,7 @@ class AuditServiceTest {
 
     private Audit createAudit(User leadAuditor, Department department, AuditStatus auditStatus) {
         return Audit.builder()
+                .version(1L)
                 .status(auditStatus)
                 .leadAuditor(leadAuditor)
                 .department(department)

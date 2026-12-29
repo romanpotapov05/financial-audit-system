@@ -1,14 +1,12 @@
 package com.audit.system.audit;
 
 import com.audit.system.AuditIntegrationFixture;
-import com.audit.system.audit.dto.UpdateAuditRequest;
 import com.audit.system.audit.entity.AuditStatus;
 import com.audit.system.common.exception.BusinessRuleViolationException;
 import com.audit.system.finding.dto.FindingResponse;
 import com.audit.system.finding.dto.UpdateFindingStatusRequest;
 import com.audit.system.finding.entity.FindingStatus;
 import com.audit.system.finding.service.AuditEvidenceService;
-import com.audit.system.procedure.dto.CreateProcedureRequest;
 import com.audit.system.procedure.dto.UpdateProcedureRequest;
 import com.audit.system.procedure.dto.VerifyProcedureRequest;
 import com.audit.system.procedure.entity.RiskLevel;
@@ -54,7 +52,8 @@ class AuditWorkflowIntegrationTest extends AuditIntegrationFixture {
         rejectsReview("at least one");
         var p = procedure();
         rejectsReview("verified");
-        var verified = procedures.verifyProcedure(p.id(), new VerifyProcedureRequest(new BigDecimal("125.40")), auth(lead));
+        var verified = procedures.verifyProcedure(p.id(),
+                new VerifyProcedureRequest(new BigDecimal("125.40"), p.version()), auth(lead));
         var edit = new UpdateProcedureRequest("P2", "Payroll", null, RiskLevel.LOW, verified.version());
         assertThatThrownBy(() -> procedures.updateProcedure(p.id(), edit, auth(lead)))
                 .isInstanceOf(BusinessRuleViolationException.class).hasMessage("Unverify the procedure before editing");
@@ -70,8 +69,9 @@ class AuditWorkflowIntegrationTest extends AuditIntegrationFixture {
         rejectsReview("findings");
         var closed = transition(resolved, FindingStatus.CLOSED, lead);
         assertThat(closed.closedById()).isEqualTo(lead.getId());
-        assertThat(audits.submitForReview(auditId, auth(lead)).status()).isEqualTo(AuditStatus.REVIEW);
-        var completed = audits.approveAudit(auditId, auth(manager));
+        var review = audits.submitForReview(auditId, auth(lead));
+        assertThat(review.status()).isEqualTo(AuditStatus.REVIEW);
+        var completed = audits.approveAudit(auditId, review.version(), auth(manager));
         assertThat(completed.status()).isEqualTo(AuditStatus.COMPLETED);
         assertThat(completed.approverId()).isEqualTo(manager.getId());
         assertThat(audits.archiveAudit(auditId, auth(manager)).status()).isEqualTo(AuditStatus.ARCHIVED);
@@ -80,7 +80,7 @@ class AuditWorkflowIntegrationTest extends AuditIntegrationFixture {
 
     @Test
     void acceptedRiskWithoutProcedureAllowsReview() {
-        procedures.verifyProcedure(procedure().id(), null, auth(lead));
+        verify(procedure(), lead);
         var open = finding(null);
         rejectsReview("findings");
         transition(open, FindingStatus.ACCEPTED_RISK, manager);
@@ -89,14 +89,15 @@ class AuditWorkflowIntegrationTest extends AuditIntegrationFixture {
 
     @Test
     void blankRiskReasonBlocksBothSubmissionAndApproval() {
-        procedures.verifyProcedure(procedure().id(), null, auth(lead));
+        verify(procedure(), lead);
         var accepted = transition(finding(null), FindingStatus.ACCEPTED_RISK, manager);
         // PostgreSQL btrim removes spaces but leaves tabs and newlines.
         jdbc.update("update audit_findings set risk_acceptance_reason = ? where id = ?", "\t\n", accepted.id());
         rejectsReview("with a reason");
 
         jdbc.update("update audits set status = 'REVIEW' where id = ?", auditId);
-        assertThatThrownBy(() -> audits.approveAudit(auditId, auth(manager)))
+        Long version = audits.getAuditById(auditId, auth(manager)).version();
+        assertThatThrownBy(() -> audits.approveAudit(auditId, version, auth(manager)))
                 .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("with a reason");
         assertThat(audits.getAuditById(auditId, auth(manager)).status()).isEqualTo(AuditStatus.REVIEW);
     }
@@ -104,32 +105,22 @@ class AuditWorkflowIntegrationTest extends AuditIntegrationFixture {
     @Test
     void rechecksReadinessForLegacyReview() {
         jdbc.update("update audits set status = 'REVIEW' where id = ?", auditId);
-        assertThatThrownBy(() -> audits.approveAudit(auditId, auth(manager)))
+        Long version = audits.getAuditById(auditId, auth(manager)).version();
+        assertThatThrownBy(() -> audits.approveAudit(auditId, version, auth(manager)))
                 .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("at least one");
     }
 
     @Test
-    void formerLeadCannotApproveAfterAnotherAuditorReverifies() {
-        var original = createAudit(manager);
-        var started = audits.startAudit(original.id(), auth(manager));
-        auditId = started.id();
-        var p = procedures.createProcedure(auditId,
-                new CreateProcedureRequest("P1", "Payments", null, RiskLevel.HIGH),
-                auth(manager));
-        procedures.verifyProcedure(p.id(), null, auth(manager));
-        audits.submitForReview(auditId, auth(manager));
-        assertThatThrownBy(() -> audits.approveAudit(auditId, auth(manager)))
-                .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("Lead auditor");
-
-        var independent = user(RoleName.MANAGER, "OPS");
-        var returned = audits.returnToInProgress(auditId, auth(independent));
-        audits.updateAudit(auditId, new UpdateAuditRequest(started.title(), null, started.departmentId(), lead.getId(),
-                started.fiscalYear(), started.plannedStartDate(), started.plannedEndDate(), returned.version()), auth(independent));
-        procedures.unverifyProcedure(p.id(), auth(lead));
-        procedures.verifyProcedure(p.id(), null, auth(lead));
-        audits.submitForReview(auditId, auth(lead));
-        assertThatThrownBy(() -> audits.approveAudit(auditId, auth(manager)))
+    void formerVerifierCannotApproveAfterAnotherAuditorReverifies() {
+        var p = procedure();
+        verify(p, manager);
+        var unverified = procedures.unverifyProcedure(p.id(), auth(lead));
+        verify(unverified, lead);
+        var review = audits.submitForReview(auditId, auth(lead));
+        assertThatThrownBy(() -> audits.approveAudit(auditId, review.version(), auth(manager)))
                 .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("verifier");
-        assertThat(audits.approveAudit(auditId, auth(independent)).status()).isEqualTo(AuditStatus.COMPLETED);
+        var independent = user(RoleName.MANAGER, "OPS");
+        assertThat(audits.approveAudit(auditId, review.version(), auth(independent)).status())
+                .isEqualTo(AuditStatus.COMPLETED);
     }
 }

@@ -64,9 +64,10 @@ class ReportIntegrationTest extends AuditIntegrationFixture {
     }
 
     private void complete() {
-        procedures.verifyProcedure(procedure().id(), new VerifyProcedureRequest(new BigDecimal("125.40")), auth(lead));
-        audits.submitForReview(auditId, auth(lead));
-        audits.approveAudit(auditId, auth(manager));
+        var p = procedure();
+        procedures.verifyProcedure(p.id(), new VerifyProcedureRequest(new BigDecimal("125.40"), p.version()), auth(lead));
+        var review = audits.submitForReview(auditId, auth(lead));
+        audits.approveAudit(auditId, review.version(), auth(manager));
     }
 
     @Test
@@ -119,9 +120,9 @@ class ReportIntegrationTest extends AuditIntegrationFixture {
 
     @Test
     void generatesReportWithoutFindingsOrVerifiedAmount() throws Exception {
-        procedures.verifyProcedure(procedure().id(), new VerifyProcedureRequest(null), auth(lead));
-        audits.submitForReview(auditId, auth(lead));
-        audits.approveAudit(auditId, auth(manager));
+        verify(procedure(), lead);
+        var review = audits.submitForReview(auditId, auth(lead));
+        audits.approveAudit(auditId, review.version(), auth(manager));
         service.generateReport(auditId, auth(lead));
         var download = service.downloadReport(auditId, auth(manager));
         try (PDDocument document = PDDocument.load(download.resource().getInputStream())) {

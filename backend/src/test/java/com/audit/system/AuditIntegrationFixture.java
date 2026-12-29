@@ -9,6 +9,7 @@ import com.audit.system.finding.entity.FindingSeverity;
 import com.audit.system.finding.service.AuditFindingService;
 import com.audit.system.procedure.dto.CreateProcedureRequest;
 import com.audit.system.procedure.dto.ProcedureResponse;
+import com.audit.system.procedure.dto.VerifyProcedureRequest;
 import com.audit.system.procedure.entity.RiskLevel;
 import com.audit.system.procedure.service.ProcedureService;
 import com.audit.system.user.entity.RoleName;
@@ -57,6 +58,10 @@ public abstract class AuditIntegrationFixture extends AbstractIntegrationTest {
     protected ProcedureResponse procedure() {
         return procedures.createProcedure(auditId, new CreateProcedureRequest("P1", "Invoices", null, RiskLevel.HIGH),
                 auth(lead));
+    }
+
+    protected ProcedureResponse verify(ProcedureResponse procedure, User verifier) {
+        return procedures.verifyProcedure(procedure.id(), new VerifyProcedureRequest(null, procedure.version()), auth(verifier));
     }
 
     protected FindingResponse finding(Long procedureId) {

@@ -26,6 +26,17 @@ public class AuditHistoryService {
     private final EntityManager entityManager;
     private final AuditRepository auditRepository;
 
+    public boolean wasLeadAuditor(Long auditId, Long userId) {
+        AuditReader reader = AuditReaderFactory.get(entityManager);
+        return !reader.createQuery()
+                .forRevisionsOfEntity(Audit.class, false, false)
+                .add(AuditEntity.id().eq(auditId))
+                .add(AuditEntity.relatedId("leadAuditor").eq(userId))
+                .addProjection(AuditEntity.revisionNumber())
+                .setMaxResults(1)
+                .getResultList().isEmpty();
+    }
+
     @SuppressWarnings("unchecked")
     public List<AuditRevisionResponse> getAuditHistory(Long auditId) {
         if (!auditRepository.existsById(auditId)) {
